@@ -1,0 +1,429 @@
+<!-- ... existing code ... -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Stock Guide">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Cpath d='M22 68 L40 48 L56 58 L78 30' fill='none' stroke='%2334d399' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='30' r='6' fill='%2334d399'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Cpath d='M22 68 L40 48 L56 58 L78 30' fill='none' stroke='%2334d399' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='30' r='6' fill='%2334d399'/%3E%3C/svg%3E">
+    <title>Indian Share Market — Nifty 500 & Sector Master Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Mobile-First Touch & iOS Safari Polish */
+        @media (max-width: 767px) {
+            body {
+                padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+            }
+            input, select, textarea {
+                font-size: 16px !important; /* Prevents iOS Safari auto-zoom on focus */
+            }
+            .touch-target {
+                min-height: 44px;
+            }
+            .mobile-sheet {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            .mobile-sheet-content {
+                border-bottom-left-radius: 0 !important;
+                border-bottom-right-radius: 0 !important;
+                max-height: 88vh !important;
+                padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)) !important;
+            }
+        }
+        .safe-bottom-bar {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<!-- ... existing code ... -->
+                <!-- Add Single Company Button -->
+                <button onclick="openAddCustomModal()" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold transition">
+                    <i class="fa-solid fa-plus text-emerald-600"></i>
+                    <span class="hidden sm:inline">Add Stock</span>
+                </button>
+
+                <!-- Backup / Sync Button -->
+                <button onclick="openBackupModal()" class="hidden sm:inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold transition" title="Sync data between Laptop & Mobile">
+                    <i class="fa-solid fa-cloud-arrow-up text-indigo-600"></i>
+                    <span class="hidden lg:inline">Backup / Sync</span>
+                </button>
+
+                <!-- Watchlist Trigger -->
+<!-- ... existing code ... -->
+    <!-- Cascading Filter & View Toolbar -->
+    <section id="filterToolbarSection" class="bg-white border-b border-slate-200/80 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 space-y-3">
+            
+            <!-- Mobile-First Row: Always-Visible Search + Mobile Filter Toggle + View Switcher -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 items-center">
+                
+                <!-- Search Input + Mobile Filter Toggle (8 cols on desktop) -->
+                <div class="md:col-span-8 flex items-center gap-2">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            oninput="applyFilters()" 
+                            placeholder="Search stock, ETF, sector (e.g., Star Health, Hero, NIFTYBEES)..." 
+                            class="w-full pl-10 pr-8 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition touch-target"
+                        >
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+                    <!-- Compact Mobile Filter Toggle Button -->
+                    <button id="mobileFilterToggleBtn" onclick="toggleMobileFilters()" class="md:hidden inline-flex items-center justify-center gap-1.5 bg-slate-900 text-white px-3.5 py-2.5 rounded-xl text-xs font-semibold shrink-0 touch-target shadow-xs">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Filters</span>
+                        <span id="mobileFilterCountBadge" class="hidden bg-emerald-400 text-slate-950 text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+
+                <!-- View Style Switcher (4 cols on desktop) -->
+                <div class="md:col-span-4 flex items-center justify-start md:justify-end">
+                    <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto" role="group" aria-label="View Mode">
+                        <button onclick="setViewMode('tiles')" id="btnViewTiles" class="view-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition">
+                            <i class="fa-solid fa-grip"></i>
+                            <span>Tiles</span>
+                        </button>
+                        <button onclick="setViewMode('list')" id="btnViewList" class="view-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+                            <i class="fa-solid fa-list"></i>
+                            <span>List</span>
+                        </button>
+                        <button onclick="setViewMode('details')" id="btnViewDetails" class="view-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+                            <i class="fa-solid fa-table"></i>
+                            <span>Details</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Collapsible 4-Dropdown Panel (Always visible on Desktop, Expandable on Mobile) -->
+            <div id="collapsibleFilterPanel" class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-1">
+                
+                <!-- 1. Main Sector Dropdown (3 cols) -->
+                <div class="lg:col-span-3">
+                    <label for="mainSectorSelect" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">1. Main Sector</label>
+                    <select id="mainSectorSelect" onchange="handleMainSectorChange()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition cursor-pointer touch-target">
+                        <option value="all">All 11 Main Sectors</option>
+                    </select>
+                </div>
+
+                <!-- 2. Sub-Category Dropdown (3 cols) -->
+                <div class="lg:col-span-3">
+                    <label for="subCategorySelect" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">2. Sub-Category</label>
+                    <select id="subCategorySelect" onchange="applyFilters()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition cursor-pointer touch-target">
+                        <option value="all">All Sub-Categories</option>
+                    </select>
+                </div>
+
+                <!-- 3. Index Membership Filter (3 cols) -->
+                <div class="lg:col-span-3">
+                    <label for="indexSelect" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">3. Index / Delivery Type</label>
+                    <select id="indexSelect" onchange="applyFilters()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition cursor-pointer touch-target">
+                        <option value="all">All Nifty 500 + Index ETFs</option>
+                        <option value="Sensex 30">Sensex 30 (BSE Top 30)</option>
+                        <option value="Nifty 50">Nifty 50 (NSE Top 50)</option>
+                        <option value="Nifty 500">Nifty 500 Stocks Only</option>
+                        <option value="Index ETF">Index ETFs (Delivery Eligible)</option>
+                    </select>
+                </div>
+
+                <!-- 4. Market Cap Dropdown (3 cols) -->
+                <div class="lg:col-span-3">
+                    <label for="capSelect" class="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">4. Company Size (Cap)</label>
+                    <select id="capSelect" onchange="applyFilters()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition cursor-pointer touch-target">
+                        <option value="all">All Sizes (Large, Mid, Small, ETF)</option>
+                        <option value="Large-Cap">Large-Cap (Top 100 • Safe)</option>
+                        <option value="Mid-Cap">Mid-Cap (Rank 101–250 • Growth)</option>
+                        <option value="Small-Cap">Small-Cap (Rank 251–500 • High Risk)</option>
+                        <option value="ETF">Index ETF (Basket of Stocks)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Status & Legend Bar -->
+<!-- ... existing code ... -->
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span><strong>Step 1–3:</strong> Sectors & Nifty 500 • <strong>Step 4:</strong> 5-10 Yr Data Scorecard • <strong>Step 5:</strong> Mock Trading</span>
+            <div class="flex items-center gap-4">
+                <button onclick="openBackupModal()" class="text-indigo-600 hover:text-indigo-900 underline font-semibold">Backup & Restore (Sync)</button>
+                <span>Auto-saved in browser</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Mobile Bottom Action Bar (<768px) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-40 safe-bottom-bar shadow-lg">
+        <div class="grid grid-cols-5 h-16">
+            <button onclick="scrollToExplore()" class="flex flex-col items-center justify-center gap-1 text-slate-700 active:text-slate-950">
+                <i class="fa-solid fa-compass text-base"></i>
+                <span class="text-[10px] font-semibold">Explore</span>
+            </button>
+            <button onclick="toggleMobileFilters(true)" class="flex flex-col items-center justify-center gap-1 text-slate-700 active:text-slate-950 relative">
+                <i class="fa-solid fa-sliders text-base"></i>
+                <span class="text-[10px] font-semibold">Filters</span>
+            </button>
+            <button onclick="toggleWatchlistDrawer()" class="flex flex-col items-center justify-center gap-1 text-slate-900 relative">
+                <div class="relative">
+                    <i class="fa-solid fa-bookmark text-base text-emerald-600"></i>
+                    <span id="mobileWatchlistBadge" class="absolute -top-1.5 -right-2.5 bg-slate-900 text-emerald-400 text-[9px] font-bold px-1.5 py-0.2 rounded-full min-w-[16px] text-center">0</span>
+                </div>
+                <span class="text-[10px] font-bold">Watchlist</span>
+            </button>
+            <button onclick="openMarketGuideModal()" class="flex flex-col items-center justify-center gap-1 text-slate-700 active:text-slate-950">
+                <i class="fa-solid fa-book-open text-base"></i>
+                <span class="text-[10px] font-semibold">Guide</span>
+            </button>
+            <button onclick="openBackupModal()" class="flex flex-col items-center justify-center gap-1 text-slate-700 active:text-slate-950">
+                <i class="fa-solid fa-cloud-arrow-up text-base text-indigo-600"></i>
+                <span class="text-[10px] font-semibold">Backup</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Backup & Restore Modal (Sync between Laptop & Mobile) -->
+    <div id="backupRestoreModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 mobile-sheet">
+        <div onclick="closeBackupModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 relative z-10 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto space-y-5 mobile-sheet-content">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Backup & Restore (Laptop ↔ Mobile)</h3>
+                        <p class="text-[11px] text-slate-500">Apni Watchlist, Notes, Step 4 & Step 5 data sync karein</p>
+                    </div>
+                </div>
+                <button onclick="closeBackupModal()" class="text-slate-400 hover:text-slate-700 p-1.5"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <!-- Export Section -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                <div class="text-xs font-bold text-slate-800">1. Backup / Export Data</div>
+                <p class="text-[11px] text-slate-600">Is device ka saara data file ke roop mein download karein ya text copy karke apne phone/WhatsApp par bhejein.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button onclick="exportBackupJSON()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 touch-target">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download .JSON File</span>
+                    </button>
+                    <button onclick="copyBackupText()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 touch-target">
+                        <i class="fa-solid fa-copy"></i>
+                        <span>Copy Backup Text</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Restore Section -->
+            <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3">
+                <div class="text-xs font-bold text-emerald-950">2. Restore Data on This Device</div>
+                <p class="text-[11px] text-emerald-900">Backup `.json` file select karein ya copied backup text niche paste karke 1 tap mein sab wapas layein.</p>
+                
+                <div>
+                    <label class="block text-[11px] font-semibold text-emerald-900 mb-1">Upload .JSON Backup File:</label>
+                    <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="restoreFromFile(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer">
+                </div>
+
+                <div class="pt-1">
+                    <label class="block text-[11px] font-semibold text-emerald-900 mb-1">Ya Backup Text Paste Karein:</label>
+                    <textarea id="restoreTextInput" rows="3" placeholder='{"watchlist":[...], "companyNotes":{...}}' class="w-full p-2.5 bg-white border border-emerald-300 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                    <button onclick="restoreFromText()" class="mt-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition touch-target">
+                        Restore Data in 1 Tap
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Guide Modal (NSE/BSE, Nifty/Sensex & Delivery Rules) -->
+    <div id="marketGuideModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 mobile-sheet">
+        <div onclick="closeMarketGuideModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-5 sm:p-6 relative z-10 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto space-y-5 mobile-sheet-content">
+<!-- ... existing code ... -->
+    <!-- Company Inspection, Step 4 Data & Step 5 Mock Trade Modal -->
+    <div id="companyModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 mobile-sheet">
+        <div onclick="closeCompanyModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 relative z-10 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto mobile-sheet-content">
+<!-- ... existing code ... -->
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', query.length === 0);
+            const hasFilter = mainId !== 'all' || subId !== 'all' || indexFilter !== 'all' || capFilter !== 'all' || query.length > 0;
+            document.getElementById('resetFiltersLink').classList.toggle('hidden', !hasFilter);
+
+            // Update Mobile Filter Count Badge
+            let activeDropdownCount = 0;
+            if (mainId !== 'all') activeDropdownCount++;
+            if (subId !== 'all') activeDropdownCount++;
+            if (indexFilter !== 'all') activeDropdownCount++;
+            if (capFilter !== 'all') activeDropdownCount++;
+            const mobileBadge = document.getElementById('mobileFilterCountBadge');
+            if (mobileBadge) {
+                mobileBadge.textContent = activeDropdownCount;
+                mobileBadge.classList.toggle('hidden', activeDropdownCount === 0);
+            }
+
+            const matchedBlocks = [];
+<!-- ... existing code ... -->
+        // Mobile Filter Toggle & Scroll Helpers
+        function toggleMobileFilters(scrollToIt = false) {
+            const panel = document.getElementById('collapsibleFilterPanel');
+            if (!panel) return;
+            const isHidden = panel.classList.contains('hidden');
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                panel.classList.add('grid');
+                if (scrollToIt) {
+                    document.getElementById('filterToolbarSection')?.scrollIntoView({ behavior: 'smooth' });
+                }
+            } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('grid');
+            }
+        }
+
+        function scrollToExplore() {
+            closeMarketGuideModal();
+            closeBackupModal();
+            closeCompanyModal();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Backup & Restore Modal Logic
+        function openBackupModal() {
+            document.getElementById('backupRestoreModal').classList.remove('hidden');
+        }
+        function closeBackupModal() {
+            document.getElementById('backupRestoreModal').classList.add('hidden');
+        }
+
+        function getBackupPayload() {
+            return {
+                watchlist,
+                companyNotes,
+                companyFundamentals,
+                companyMockTrades,
+                customCompanies
+            };
+        }
+
+        // Export Backup JSON
+        function exportBackupJSON() {
+            const payload = getBackupPayload();
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'share_market_master_backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON downloaded');
+        }
+
+        function copyBackupText() {
+            const text = JSON.stringify(getBackupPayload());
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast('Backup text copied! Phone par paste karein');
+        }
+
+        function applyRestoredData(parsed) {
+            if (!parsed || typeof parsed !== 'object') {
+                showToast('Invalid backup format');
+                return;
+            }
+            if (Array.isArray(parsed.watchlist)) {
+                watchlist = parsed.watchlist;
+                localStorage.setItem('shareMarketExplorerWatchlist', JSON.stringify(watchlist));
+            }
+            if (parsed.companyNotes && typeof parsed.companyNotes === 'object') {
+                companyNotes = parsed.companyNotes;
+                localStorage.setItem('shareMarketCompanyNotes', JSON.stringify(companyNotes));
+            }
+            if (parsed.companyFundamentals && typeof parsed.companyFundamentals === 'object') {
+                companyFundamentals = parsed.companyFundamentals;
+                localStorage.setItem('shareMarketFundamentals', JSON.stringify(companyFundamentals));
+            }
+            if (parsed.companyMockTrades && typeof parsed.companyMockTrades === 'object') {
+                companyMockTrades = parsed.companyMockTrades;
+                localStorage.setItem('shareMarketMockTrades', JSON.stringify(companyMockTrades));
+            }
+            if (Array.isArray(parsed.customCompanies)) {
+                localStorage.setItem('customAddedCompaniesV2', JSON.stringify(parsed.customCompanies));
+                showToast('Data restored! Reloading...');
+                setTimeout(() => location.reload(), 700);
+                return;
+            }
+            updateWatchlistBadge();
+            renderWatchlist();
+            applyFilters();
+            closeBackupModal();
+            showToast('Data successfully restored!');
+        }
+
+        function restoreFromText() {
+            const raw = document.getElementById('restoreTextInput').value.trim();
+            if (!raw) {
+                showToast('Pehle backup text paste karein');
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                applyRestoredData(parsed);
+            } catch (e) {
+                showToast('Invalid JSON text. Poora text copy karein.');
+            }
+        }
+
+        function restoreFromFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    applyRestoredData(parsed);
+                } catch (err) {
+                    showToast('Invalid JSON file');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Watchlist Drawer Logic
+        function saveWatchlist() {
+            localStorage.setItem('shareMarketExplorerWatchlist', JSON.stringify(watchlist));
+            updateWatchlistBadge();
+        }
+
+        function updateWatchlistBadge() {
+            document.getElementById('watchlistBadge').textContent = watchlist.length;
+            const mobBadge = document.getElementById('mobileWatchlistBadge');
+            if (mobBadge) mobBadge.textContent = watchlist.length;
+        }
+<!-- ... existing code ... -->
