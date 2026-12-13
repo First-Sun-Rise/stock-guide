@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Stock Guide">
+    <title>Indian Share Market — Nifty 500 & Sector Master Guide</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M14 44 L26 30 L36 36 L50 18' stroke='%2310b981' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='4' fill='%2310b981'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f172a'/%3E%3Cpath d='M38 124 L74 84 L104 102 L142 52' stroke='%2310b981' stroke-width='14' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='142' cy='52' r='11' fill='%2310b981'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg-app: #0b1120;
+            --bg-card: #111827;
+            --bg-elevated: #1e293b;
+            --bg-input: #1e293b;
+            --border-subtle: #334155;
+            --border-light: #1f2937;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-soft: rgba(16, 185, 129, 0.14);
+            --blue: #38bdf8;
+            --amber: #fbbf24;
+            --purple: #c084fc;
+            --rose: #fb7185;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 76px;
+        }
+
+        /* Explicit Dark Color-Scheme & 16px Font on Form Controls to Prevent Mobile Invisible Text & iOS Zoom */
+        select, option, input, textarea {
+            color-scheme: dark;
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+        }
+
+        select {
+            width: 100%;
+            padding: 10px 34px 10px 12px;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+        }
+
+        option, optgroup {
+            background-color: #1e293b;
+            color: #f8fafc;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 10px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #052e16;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-hdr {
+            padding: 8px 11px;
+            font-size: 12px;
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-hdr:hover {
+            background: #273549;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #022c22;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            color: #ffffff;
+        }
+
+        .badge-count {
+            background: #022c22;
+            color: var(--accent);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background: rgba(16, 185, 129, 0.1);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 8px 0;
+            font-size: 12px;
+            color: #a7f3d0;
+        }
+
+        .info-banner-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Filter Panel — Always Visible on Mobile & Desktop */
+        .filter-panel {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 0;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .filter-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .search-row {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1 1 260px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 36px 10px 14px;
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            color: var(--text-muted);
+            padding: 4px 8px;
+            font-size: 14px;
+        }
+
+        .status-bar {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .legend-dots {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .dot-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Cards Grid */
+        .main-workspace {
+            padding: 18px 0 30px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1120px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .subcat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subcat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .sector-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .count-tag {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: var(--bg-elevated);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .subcat-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .subcat-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .cap-group {
+            padding-top: 8px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .cap-heading {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            font-size: 12px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .stock-pill:hover {
+            border-color: var(--accent);
+            background: #243247;
+        }
+
+        .stock-pill.saved {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: var(--accent);
+            color: #ecfdf5;
+            font-weight: 600;
+        }
+
+        .pill-badge {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(251, 191, 36, 0.18);
+            color: var(--amber);
+        }
+
+        .pill-badge.n50 {
+            background: rgba(56, 189, 248, 0.18);
+            color: var(--blue);
+        }
+
+        /* Sticky Mobile Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 45;
+            background: rgba(15, 23, 42, 0.97);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-subtle);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 6px 4px env(safe-area-inset-bottom, 6px);
+        }
+
+        @media (min-width: 768px) {
+            .bottom-nav {
+                display: none;
+            }
+            html, body {
+                padding-bottom: 16px;
+            }
+        }
+
+        .nav-item {
+            background: transparent;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 6px 2px;
+            font-size: 10px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .nav-item span.ico {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+        }
+
+        /* Modals & Drawers */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+        }
+
+        @media (min-width: 640px) {
+            .modal-backdrop {
+                align-items: center;
+                padding: 16px;
+            }
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-sheet {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        @media (min-width: 640px) {
+            .modal-sheet {
+                border-radius: 20px;
+                padding: 24px;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+        }
+
+        .close-btn {
+            background: var(--bg-elevated);
+            color: var(--text-secondary);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Tabs */
+        .tabs-row {
+            display: flex;
+            gap: 6px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            padding: 9px 12px;
+            font-size: 13px;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Forms inside Modals */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 540px) {
+            .form-grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+        }
+
+        .box-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        /* File Dropzone for Restore */
+        .file-upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 18px 14px;
+            border: 2px dashed var(--accent);
+            border-radius: var(--radius-md);
+            background: rgba(16, 185, 129, 0.08);
+            color: var(--text-primary);
+            cursor: pointer;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .file-upload-label:hover {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .stats-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .stat-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .stat-chip strong {
+            color: var(--accent);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid var(--accent);
+            color: #a7f3d0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .alert-error {
+            background: rgba(251, 113, 133, 0.16);
+            border: 1px solid var(--rose);
+            color: #fecdd3;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 84px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: #022c22;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .hidden-mobile {
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .hidden-mobile {
+                display: inline;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header>
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-icon">₹</div>
+                <div>
+                    <div class="brand-title">Share Market Master Guide</div>
+                    <div class="brand-sub" id="universeCounter">11 Sectors • Nifty 500 & Delivery ETFs</div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" class="btn-hdr" onclick="openModal('marketGuideModal')">
+                    <span>📘</span><span class="hidden-mobile">Market Guide</span>
+                </button>
+                <button type="button" class="btn-hdr" onclick="openBackupModal()">
+                    <span>💾</span><span>Backup / Restore</span>
+                </button>
+                <button type="button" class="btn-hdr" onclick="openModal('bulkImportModal')">
+                    <span>📥</span><span class="hidden-mobile">Bulk Import</span>
+                </button>
+                <button type="button" class="btn-hdr btn-primary" onclick="openWatchlistModal()">
+                    <span>★</span><span class="hidden-mobile">Watchlist</span>
+                    <span class="badge-count" id="watchlistBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Equity Delivery Info Strip -->
+    <div class="info-banner">
+        <div class="container info-banner-inner">
+            <span><strong>100% Equity Delivery Focus (No F&O):</strong> Sabhi listed stocks aur Index ETFs (<em>NIFTYBEES, SENSEXBEES</em>) Demat mein Delivery par hold kar sakte hain.</span>
+            <button type="button" style="background:transparent;color:#34d399;text-decoration:underline;font-size:12px;padding:0;" onclick="openModal('marketGuideModal')">NSE/BSE & ETF Rules →</button>
+        </div>
+    </div>
+
+    <!-- Cascading Filters (Static Pre-Populated + Dynamic JS Sync) -->
+    <section class="filter-panel" id="filterSection">
+        <div class="container">
+            <div class="filter-grid">
+                <!-- 1. Main Sector Dropdown (Pre-populated in HTML so it NEVER appears empty on mobile) -->
+                <div>
+                    <label class="field-label" for="mainSectorSelect">1. Main Sector</label>
+                    <select id="mainSectorSelect">
+                        <option value="all">All 11 Main Sectors</option>
+                        <option value="1">1. Financial Services</option>
+                        <option value="2">2. Healthcare</option>
+                        <option value="3">3. Automobile &amp; Mobility</option>
+                        <option value="4">4. FMCG (Daily Use)</option>
+                        <option value="5">5. Consumer &amp; Retail</option>
+                        <option value="6">6. IT &amp; Telecom</option>
+                        <option value="7">7. Energy, Power &amp; PSU</option>
+                        <option value="8">8. Infra, Capital Goods &amp; Metals</option>
+                        <option value="9">9. Chemicals &amp; Agri</option>
+                        <option value="10">10. Real Estate &amp; Logistics</option>
+                        <option value="11">11. Index ETFs (Delivery Eligible)</option>
+                    </select>
+                </div>
+
+                <!-- 2. Sub-Category Dropdown (Pre-populated in HTML + Dynamically filtered by Main Sector) -->
+                <div>
+                    <label class="field-label" for="subCategorySelect">2. Sub-Category</label>
+                    <select id="subCategorySelect">
+                        <option value="all">All Sub-Categories</option>
+                        <optgroup label="1. Financial Services" data-sector="1">
+                            <option value="Banking (Private &amp; PSU)">Banking (Private &amp; PSU)</option>
+                            <option value="NBFC &amp; Loans">NBFC &amp; Loans</option>
+                            <option value="Insurance (Health &amp; Life)">Insurance (Health &amp; Life)</option>
+                            <option value="Capital Markets &amp; Brokers">Capital Markets &amp; Brokers</option>
+                        </optgroup>
+                        <optgroup label="2. Healthcare" data-sector="2">
+                            <option value="Pharma &amp; Medicines">Pharma &amp; Medicines</option>
+                            <option value="Hospitals &amp; Clinics">Hospitals &amp; Clinics</option>
+                            <option value="Diagnostics &amp; Labs">Diagnostics &amp; Labs</option>
+                        </optgroup>
+                        <optgroup label="3. Automobile &amp; Mobility" data-sector="3">
+                            <option value="Cars, SUVs &amp; Commercial">Cars, SUVs &amp; Commercial</option>
+                            <option value="2-Wheelers &amp; EVs">2-Wheelers &amp; EVs</option>
+                            <option value="Auto Ancillaries &amp; Tyres">Auto Ancillaries &amp; Tyres</option>
+                        </optgroup>
+                        <optgroup label="4. FMCG (Daily Use)" data-sector="4">
+                            <option value="Household &amp; Personal Care">Household &amp; Personal Care</option>
+                            <option value="Packaged Foods &amp; Staples">Packaged Foods &amp; Staples</option>
+                            <option value="Beverages &amp; Tobacco">Beverages &amp; Tobacco</option>
+                        </optgroup>
+                        <optgroup label="5. Consumer &amp; Retail" data-sector="5">
+                            <option value="Fashion, Jewellery &amp; Supermarkets">Fashion, Jewellery &amp; Supermarkets</option>
+                            <option value="Mobile &amp; Electronics Stores">Mobile &amp; Electronics Stores</option>
+                            <option value="Home Appliances &amp; Electronics">Home Appliances &amp; Electronics</option>
+                            <option value="Hotels, Tourism &amp; QSR">Hotels, Tourism &amp; QSR</option>
+                        </optgroup>
+                        <optgroup label="6. IT &amp; Telecom" data-sector="6">
+                            <option value="IT Software &amp; Services">IT Software &amp; Services</option>
+                            <option value="New-Age Tech &amp; Platforms">New-Age Tech &amp; Platforms</option>
+                            <option value="Telecom &amp; Media">Telecom &amp; Media</option>
+                        </optgroup>
+                        <optgroup label="7. Energy, Power &amp; PSU" data-sector="7">
+                            <option value="Oil, Gas &amp; Refineries">Oil, Gas &amp; Refineries</option>
+                            <option value="Power Generation &amp; Green Energy">Power Generation &amp; Green Energy</option>
+                            <option value="PSU Defence, Railways &amp; Coal">PSU Defence, Railways &amp; Coal</option>
+                        </optgroup>
+                        <optgroup label="8. Infra, Capital Goods &amp; Metals" data-sector="8">
+                            <option value="Infra &amp; Construction">Infra &amp; Construction</option>
+                            <option value="Cement &amp; Building Materials">Cement &amp; Building Materials</option>
+                            <option value="Capital Goods &amp; Electricals">Capital Goods &amp; Electricals</option>
+                            <option value="Metals &amp; Mining">Metals &amp; Mining</option>
+                        </optgroup>
+                        <optgroup label="9. Chemicals &amp; Agri" data-sector="9">
+                            <option value="Specialty Chemicals &amp; Adhesives">Specialty Chemicals &amp; Adhesives</option>
+                            <option value="Fertilizers &amp; Agrochemicals">Fertilizers &amp; Agrochemicals</option>
+                        </optgroup>
+                        <optgroup label="10. Real Estate &amp; Logistics" data-sector="10">
+                            <option value="Real Estate &amp; Malls">Real Estate &amp; Malls</option>
+                            <option value="Logistics, Ports &amp; Aviation">Logistics, Ports &amp; Aviation</option>
+                        </optgroup>
+                        <optgroup label="11. Index ETFs (Delivery Eligible)" data-sector="11">
+                            <option value="Nifty, Sensex &amp; Gold Delivery ETFs">Nifty, Sensex &amp; Gold Delivery ETFs</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- 3. Index / Delivery Type -->
+                <div>
+                    <label class="field-label" for="indexSelect">3. Index / Delivery Type</label>
+                    <select id="indexSelect">
+                        <option value="all">All Nifty 500 + Index ETFs</option>
+                        <option value="Sensex 30">Sensex 30 (BSE Top 30)</option>
+                        <option value="Nifty 50">Nifty 50 (NSE Top 50)</option>
+                        <option value="Nifty 500">Nifty 500 Stocks Only</option>
+                        <option value="Delivery ETF">Index ETFs (Delivery Eligible)</option>
+                    </select>
+                </div>
+
+                <!-- 4. Market Cap -->
+                <div>
+                    <label class="field-label" for="capSelect">4. Company Size (Cap)</label>
+                    <select id="capSelect">
+                        <option value="all">All Sizes (Large, Mid, Small, ETF)</option>
+                        <option value="Large-Cap">Large-Cap (Top 100 • Safe)</option>
+                        <option value="Mid-Cap">Mid-Cap (Rank 101–250 • Growth)</option>
+                        <option value="Small-Cap">Small-Cap (Rank 251–500 • High Risk)</option>
+                        <option value="Index ETF">Index ETF (Basket of Stocks)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Search + Add Stock Row -->
+            <div class="search-row">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search stock, ETF, sector (e.g., NIFTYBEES, Tata, Star Health, Bank)...">
+                    <button type="button" class="clear-search" id="clearSearchBtn" style="display:none;" onclick="clearSearch()">✕</button>
+                </div>
+                <button type="button" class="btn-hdr" style="padding:10px 14px;" onclick="openModal('addStockModal')">+ Add Stock</button>
+                <button type="button" class="btn-hdr" style="padding:10px 14px;color:#fb7185;" onclick="resetAllFilters()">Reset</button>
+            </div>
+
+            <!-- Status & Cap Legend -->
+            <div class="status-bar">
+                <div>Showing <strong id="visibleCats" style="color:#f8fafc;">0</strong> sub-categories (<strong id="visibleStocks" style="color:#10b981;">0</strong> stocks/ETFs)</div>
+                <div class="legend-dots">
+                    <span class="dot-item"><span class="dot" style="background:#10b981;"></span>Large-Cap</span>
+                    <span class="dot-item"><span class="dot" style="background:#38bdf8;"></span>Mid-Cap</span>
+                    <span class="dot-item"><span class="dot" style="background:#fbbf24;"></span>Small-Cap</span>
+                    <span class="dot-item"><span class="dot" style="background:#c084fc;"></span>Delivery ETF</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Cards Workspace -->
+    <main class="container main-workspace">
+        <div id="cardsContainer" class="cards-grid"></div>
+        <div id="emptyState" class="box-card" style="display:none;text-align:center;padding:36px 16px;">
+            <div style="font-size:16px;font-weight:700;margin-bottom:6px;">Koi matching stock ya category nahi mili</div>
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Search keyword badlein ya filters reset karein.</p>
+            <button type="button" class="btn-hdr btn-primary" style="padding:10px 18px;" onclick="resetAllFilters()">Show All Stocks &amp; ETFs</button>
+        </div>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar (Mobile App Experience) -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+        <button type="button" class="nav-item active" onclick="scrollToExplore()">
+            <span class="ico">📊</span>
+            <span>Explore</span>
+        </button>
+        <button type="button" class="nav-item" onclick="openWatchlistModal()">
+            <span class="ico">★</span>
+            <span id="navWatchlistLabel">Watchlist (0)</span>
+        </button>
+        <button type="button" class="nav-item" onclick="openBackupModal()">
+            <span class="ico">💾</span>
+            <span>Backup/Restore</span>
+        </button>
+        <button type="button" class="nav-item" onclick="openModal('bulkImportModal')">
+            <span class="ico">📥</span>
+            <span>Import</span>
+        </button>
+        <button type="button" class="nav-item" onclick="openModal('marketGuideModal')">
+            <span class="ico">📘</span>
+            <span>Guide</span>
+        </button>
+    </nav>
+
+    <!-- 1. BACKUP & RESTORE MODAL (DOWNLOAD + UPLOAD .JSON + PASTE RESTORE) -->
+    <div id="backupModal" class="modal-backdrop" onclick="backdropClose(event, 'backupModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div>
+                    <h2 style="font-size:18px;font-weight:700;">💾 Backup &amp; Restore Your Research</h2>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Notes, Watchlist, Step 4 Scorecards aur Mock Trades ko save ya naye mobile mein load karein.</p>
+                </div>
+                <button type="button" class="close-btn" onclick="closeModal('backupModal')">✕</button>
+            </div>
+
+            <!-- Live Summary of Saved Data -->
+            <div class="box-card">
+                <div style="font-size:12px;font-weight:700;color:var(--text-secondary);">Currently Saved on This Device:</div>
+                <div class="stats-pill-row" id="backupStatsRow"></div>
+            </div>
+
+            <!-- Part A: Export / Download Backup -->
+            <div class="box-card">
+                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">1. Backup Lein (Save File / Copy)</div>
+                <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Is `.json` file ko download karke Google Drive ya WhatsApp ("Message Yourself") mein save rakhein.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn-hdr btn-primary" style="padding:11px 16px;flex:1 1 180px;justify-content:center;" onclick="downloadBackupFile()">
+                        ⬇ Download Backup (.json)
+                    </button>
+                    <button type="button" class="btn-hdr" style="padding:11px 16px;flex:1 1 160px;justify-content:center;" onclick="copyBackupText()">
+                        📋 Copy Backup JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Part B: Restore / Upload Backup -->
+            <div class="box-card" style="margin-bottom:0;">
+                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">2. Restore Karein (Upload .json File)</div>
+                <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Purani saved `.json` backup file chunein—aapke saare notes aur watchlist turant wapas aa jayenge.</p>
+
+                <label for="restoreFileInput" class="file-upload-label">
+                    <span style="font-size:22px;">📂</span>
+                    <span>Tap to Upload Backup File (.json)</span>
+                    <span style="font-size:11px;color:var(--text-muted);font-weight:400;">Supports stock_guide_backup_*.json</span>
+                </label>
+                <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreFileUpload(event)">
+
+                <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+                    <label class="field-label" for="restorePasteTextarea">Ya Backup Text Paste Karein (Mobile Fallback):</label>
+                    <textarea id="restorePasteTextarea" rows="3" placeholder='{"watchlist":[...], "notes":{...}} yahan paste karein...' style="width:100%;padding:10px;margin-bottom:8px;"></textarea>
+                    <button type="button" class="btn-hdr" style="width:100%;justify-content:center;padding:10px;" onclick="restoreFromPastedText()">
+                        🔄 Restore from Pasted JSON Text
+                    </button>
+                </div>
+
+                <div id="restoreSuccessBanner" class="alert-success"></div>
+                <div id="restoreErrorBanner" class="alert-error"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. COMPANY DETAIL MODAL (3 TABS: OVERVIEW/NOTES, STEP 4 DATA, STEP 5 MOCK TRADE) -->
+    <div id="companyModal" class="modal-backdrop" onclick="backdropClose(event, 'companyModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div>
+                    <div id="modalBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
+                    <h2 id="modalCompName" style="font-size:20px;font-weight:800;">Company Name</h2>
+                    <div id="modalCompSub" style="font-size:12px;color:var(--blue);margin-top:2px;">Sector › Sub-Category</div>
+                    <p id="modalCompDesc" style="font-size:12px;color:var(--text-secondary);margin-top:4px;"></p>
+                </div>
+                <button type="button" class="close-btn" onclick="closeModal('companyModal')">✕</button>
+            </div>
+
+            <div class="tabs-row">
+                <button type="button" class="tab-btn active" data-tab="tabOverview" onclick="switchCompanyTab('tabOverview')">Overview &amp; Notes</button>
+                <button type="button" class="tab-btn" data-tab="tabStep4" onclick="switchCompanyTab('tabStep4')">Step 4: 5–10 Yr Data</button>
+                <button type="button" class="tab-btn" data-tab="tabStep5" onclick="switchCompanyTab('tabStep5')">Step 5: Mock Trade</button>
+            </div>
+
+            <!-- Tab 1: Overview & Personal Research Notes -->
+            <div id="tabOverview" class="tab-panel active">
+                <div class="box-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                    <div>
+                        <div style="font-size:13px;font-weight:700;">Shortlist for Equity Delivery</div>
+                        <div style="font-size:11px;color:var(--text-muted);">Apni study watchlist mein add/remove karein.</div>
+                    </div>
+                    <button type="button" id="modalWatchBtn" class="btn-hdr btn-primary" style="padding:10px 14px;" onclick="toggleWatchlistCurrent()">+ Add to Watchlist</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="field-label" for="compNotesArea">My Research Notes (Auto-saves + Manual Save):</label>
+                    <textarea id="compNotesArea" rows="4" placeholder="Is company ka business model, moat, ya Screener.in ke points likhein..."></textarea>
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                    <button type="button" class="btn-hdr btn-primary" style="padding:10px 16px;" onclick="saveNotesCurrent()">Save Research Notes</button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Step 4 — 5-10 Yr Fundamental Scorecard -->
+            <div id="tabStep4" class="tab-panel">
+                <div class="box-card" style="font-size:12px;color:#bae6fd;border-color:rgba(56,189,248,0.35);">
+                    <strong>Step 4 Checklist:</strong> Screener.in par pichle 5–10 saal ka data check karke bharein. Achhi company mein Sales/Profit growth 12%+ aur ROE/ROCE 15%+ hota hai.
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="field-label" for="s4Sales">5–10Y Sales Growth (%)</label>
+                        <input type="text" id="s4Sales" placeholder="e.g. 14.5%">
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="s4Profit">5–10Y Profit Growth (%)</label>
+                        <input type="text" id="s4Profit" placeholder="e.g. 18.0%">
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="s4Roe">ROE / ROCE (%)</label>
+                        <input type="text" id="s4Roe" placeholder="e.g. 19.5%">
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="s4Debt">Debt-to-Equity (Karz)</label>
+                        <input type="text" id="s4Debt" placeholder="e.g. 0.12 (Low)">
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="s4Promoter">Promoter Holding (%)</label>
+                        <input type="text" id="s4Promoter" placeholder="e.g. 58.4%">
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="s4Verdict">Step 4 Verdict</label>
+                        <select id="s4Verdict">
+                            <option value="Not Reviewed">Not Reviewed</option>
+                            <option value="Strong Candidate">Strong Candidate (Pass)</option>
+                            <option value="Watchlist">Watchlist (Wait for Price)</option>
+                            <option value="Avoid">Avoid (Weak Fundamentals)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                    <button type="button" class="btn-hdr btn-primary" style="padding:10px 16px;" onclick="saveStep4Current()">Save 5–10 Yr Scorecard</button>
+                </div>
+            </div>
+
+            <!-- Tab 3: Step 5 — Mock Trade Simulator -->
+            <div id="tabStep5" class="tab-panel">
+                <div class="box-card" style="font-size:12px;color:#fde68a;border-color:rgba(251,191,36,0.35);">
+                    <strong>Step 5 Paper Trade (Delivery):</strong> Virtual entry price, quantity, target aur stop-loss set karke risk/reward practice karein.
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="field-label" for="s5Buy">Mock Buy Price (₹)</label>
+                        <input type="number" id="s5Buy" placeholder="1500" oninput="recalcMockTrade()">
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="s5Qty">Quantity (Shares)</label>
+                        <input type="number" id="s5Qty" placeholder="10" oninput="recalcMockTrade()">
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="s5Target">Target Sell Price (₹)</label>
+                        <input type="number" id="s5Target" placeholder="1800" oninput="recalcMockTrade()">
+                    </div>
+                    <div class="form-group">
+                        <label class="field-label" for="s5Stop">Stop-Loss Price (₹)</label>
+                        <input type="number" id="s5Stop" placeholder="1350" oninput="recalcMockTrade()">
+                    </div>
+                </div>
+
+                <div class="box-card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+                    <div>
+                        <div style="font-size:11px;color:var(--text-muted);">Capital Deployed</div>
+                        <div id="s5CapitalOut" style="font-size:15px;font-weight:800;margin-top:2px;">₹0</div>
+                    </div>
+                    <div>
+                        <div style="font-size:11px;color:var(--accent);">Target Profit</div>
+                        <div id="s5ProfitOut" style="font-size:15px;font-weight:800;color:var(--accent);margin-top:2px;">₹0</div>
+                    </div>
+                    <div>
+                        <div style="font-size:11px;color:var(--blue);">Risk : Reward</div>
+                        <div id="s5RrOut" style="font-size:15px;font-weight:800;color:var(--blue);margin-top:2px;">1 : 0</div>
+                    </div>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;">
+                    <button type="button" class="btn-hdr btn-primary" style="padding:10px 16px;" onclick="saveStep5Current()">Save Mock Trade</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. WATCHLIST & MOCK PORTFOLIO MODAL -->
+    <div id="watchlistModal" class="modal-backdrop" onclick="backdropClose(event, 'watchlistModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div>
+                    <h2 style="font-size:18px;font-weight:700;">★ My Watchlist &amp; Mock Portfolio</h2>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Shortlisted Equity Delivery picks, Step 4 verdicts &amp; total virtual capital.</p>
+                </div>
+                <button type="button" class="close-btn" onclick="closeModal('watchlistModal')">✕</button>
+            </div>
+
+            <div class="box-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-size:11px;color:var(--text-muted);">Total Mock Capital Deployed</div>
+                    <div id="totalMockCapitalDisplay" style="font-size:18px;font-weight:800;color:var(--accent);">₹0</div>
+                </div>
+                <button type="button" class="btn-hdr btn-primary" style="padding:10px 14px;" onclick="copyShortlistForAI()">
+                    📋 Copy Shortlist for AI Review
+                </button>
+            </div>
+
+            <div id="watchlistListContainer" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
+
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+                <button type="button" class="btn-hdr" style="color:#fb7185;" onclick="clearWatchlistAll()">Clear Watchlist</button>
+                <button type="button" class="btn-hdr" onclick="closeModal('watchlistModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. BULK IMPORT MODAL -->
+    <div id="bulkImportModal" class="modal-backdrop" onclick="backdropClose(event, 'bulkImportModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div>
+                    <h2 style="font-size:18px;font-weight:700;">📥 Bulk Import Companies</h2>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Nifty 500 ki bachi hui companies ek saath paste karein.</p>
+                </div>
+                <button type="button" class="close-btn" onclick="closeModal('bulkImportModal')">✕</button>
+            </div>
+
+            <div class="box-card" style="font-size:12px;color:var(--text-secondary);">
+                Har line mein comma-separated likhein:<br>
+                <code style="color:var(--accent);">Company Name, Main Sector, Sub-Category, Market Cap</code><br>
+                <span style="font-size:11px;color:var(--text-muted);">Example: <code>City Union Bank, Financial Services, Banking (Private &amp; PSU), Small-Cap</code></span>
+            </div>
+
+            <div class="form-group">
+                <label class="field-label" for="bulkTextArea">Paste Company List:</label>
+                <textarea id="bulkTextArea" rows="6" placeholder="City Union Bank, Financial Services, Banking (Private &amp; PSU), Small-Cap&#10;Gland Pharma, Healthcare, Pharma &amp; Medicines, Mid-Cap"></textarea>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" class="btn-hdr" onclick="closeModal('bulkImportModal')">Cancel</button>
+                <button type="button" class="btn-hdr btn-primary" style="padding:10px 16px;" onclick="runBulkImport()">Import All Lines</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ADD SINGLE STOCK MODAL -->
+    <div id="addStockModal" class="modal-backdrop" onclick="backdropClose(event, 'addStockModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 style="font-size:18px;font-weight:700;">+ Add Single Stock / ETF</h2>
+                <button type="button" class="close-btn" onclick="closeModal('addStockModal')">✕</button>
+            </div>
+            <div class="form-group">
+                <label class="field-label" for="addCompName">Company / ETF Name</label>
+                <input type="text" id="addCompName" placeholder="e.g., Suzlon Energy">
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label class="field-label" for="addCompSector">Main Sector</label>
+                    <select id="addCompSector" onchange="syncAddModalSubCats()">
+                        <option value="1">1. Financial Services</option>
+                        <option value="2">2. Healthcare</option>
+                        <option value="3">3. Automobile &amp; Mobility</option>
+                        <option value="4">4. FMCG (Daily Use)</option>
+                        <option value="5">5. Consumer &amp; Retail</option>
+                        <option value="6">6. IT &amp; Telecom</option>
+                        <option value="7">7. Energy, Power &amp; PSU</option>
+                        <option value="8">8. Infra, Capital Goods &amp; Metals</option>
+                        <option value="9">9. Chemicals &amp; Agri</option>
+                        <option value="10">10. Real Estate &amp; Logistics</option>
+                        <option value="11">11. Index ETFs (Delivery Eligible)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="addCompSubCat">Sub-Category</label>
+                    <select id="addCompSubCat"></select>
+                </div>
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label class="field-label" for="addCompCap">Market Cap</label>
+                    <select id="addCompCap">
+                        <option value="Large-Cap">Large-Cap</option>
+                        <option value="Mid-Cap">Mid-Cap</option>
+                        <option value="Small-Cap">Small-Cap</option>
+                        <option value="Index ETF">Index ETF</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="field-label" for="addCompDesc">Short Business Focus</label>
+                    <input type="text" id="addCompDesc" placeholder="e.g., Wind energy turbines">
+                </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" class="btn-hdr" onclick="closeModal('addStockModal')">Cancel</button>
+                <button type="button" class="btn-hdr btn-primary" style="padding:10px 16px;" onclick="submitSingleStock()">Add Stock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. MARKET GUIDE MODAL -->
+    <div id="marketGuideModal" class="modal-backdrop" onclick="backdropClose(event, 'marketGuideModal')">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 style="font-size:18px;font-weight:700;">📘 Share Market &amp; Equity Delivery Guide</h2>
+                <button type="button" class="close-btn" onclick="closeModal('marketGuideModal')">✕</button>
+            </div>
+            <div class="box-card">
+                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">1. NSE aur BSE Kya Hain?</div>
+                <p style="font-size:12px;color:var(--text-secondary);"><strong>NSE</strong> aur <strong>BSE</strong> Bharat ke do stock exchanges hain. Ek hi company dono jagah listed hoti hai—aap kisi bhi exchange se Delivery par share kharid sakte hain. (BSE Ltd khud ek listed share bhi hai).</p>
+            </div>
+            <div class="box-card">
+                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">2. Sensex 30, Nifty 50 aur Nifty 500</div>
+                <p style="font-size:12px;color:var(--text-secondary);"><strong>Sensex 30</strong> = BSE ki top 30 companies.<br><strong>Nifty 50</strong> = NSE ki top 50 companies.<br><strong>Nifty 500</strong> = Top 500 companies (100 Large + 150 Mid + 250 Small Cap) = Poore Indian market ka 90%+ hissa.</p>
+            </div>
+            <div class="box-card" style="margin-bottom:0;border-color:rgba(16,185,129,0.4);">
+                <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px;">3. Equity Delivery (CNC) vs F&amp;O</div>
+                <p style="font-size:12px;color:var(--text-secondary);">Seedhe Nifty/Sensex index sirf F&amp;O mein trade hota hai (jise hum avoid kar rahe hain). Delivery mein aap:<br>• Kisi bhi <strong>Nifty 500 company</strong> ka share kharid kar jitne saal chahe hold kar sakte hain.<br>• Ya <strong>Index ETFs</strong> (jaise <em>NIFTYBEES</em>, <em>SENSEXBEES</em>, <em>MONIFTY500</em>) kharid kar ek hi share mein poora index delivery par le sakte hain.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">Saved</div>
+
+    <script>
+        // =========================================================================
+        // 1. SAFE LOCALSTORAGE HELPERS (Prevents mobile private-mode / JSON crashes)
+        // =========================================================================
+        function safeGetStorage(key, fallback) {
+            try {
+                const raw = window.localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return parsed !== null && parsed !== undefined ? parsed : fallback;
+            } catch (err) {
+                console.warn("Storage read fallback for " + key, err);
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(key, value) {
+            try {
+                window.localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch (err) {
+                console.warn("Storage write failed for " + key, err);
+                return false;
+            }
+        }
+
+        // =========================================================================
+        // 2. MASTER SECTOR & NIFTY 500 + DELIVERY ETF DATABASE (11 SECTORS)
+        // =========================================================================
+        const SECTORS_META = [
+            { sectorId: 1, name: "1. Financial Services", label: "Financial Services", subCats: ["Banking (Private & PSU)", "NBFC & Loans", "Insurance (Health & Life)", "Capital Markets & Brokers"] },
+            { sectorId: 2, name: "2. Healthcare", label: "Healthcare", subCats: ["Pharma & Medicines", "Hospitals & Clinics", "Diagnostics & Labs"] },
+            { sectorId: 3, name: "3. Automobile & Mobility", label: "Automobile & Mobility", subCats: ["Cars, SUVs & Commercial", "2-Wheelers & EVs", "Auto Ancillaries & Tyres"] },
+            { sectorId: 4, name: "4. FMCG (Daily Use)", label: "FMCG (Daily Use)", subCats: ["Household & Personal Care", "Packaged Foods & Staples", "Beverages & Tobacco"] },
+            { sectorId: 5, name: "5. Consumer & Retail", label: "Consumer & Retail", subCats: ["Fashion, Jewellery & Supermarkets", "Mobile & Electronics Stores", "Home Appliances & Electronics", "Hotels, Tourism & QSR"] },
+            { sectorId: 6, name: "6. IT & Telecom", label: "IT & Telecom", subCats: ["IT Software & Services", "New-Age Tech & Platforms", "Telecom & Media"] },
+            { sectorId: 7, name: "7. Energy, Power & PSU", label: "Energy, Power & PSU", subCats: ["Oil, Gas & Refineries", "Power Generation & Green Energy", "PSU Defence, Railways & Coal"] },
+            { sectorId: 8, name: "8. Infra, Capital Goods & Metals", label: "Infra, Capital Goods & Metals", subCats: ["Infra & Construction", "Cement & Building Materials", "Capital Goods & Electricals", "Metals & Mining"] },
+            { sectorId: 9, name: "9. Chemicals & Agri", label: "Chemicals & Agri", subCats: ["Specialty Chemicals & Adhesives", "Fertilizers & Agrochemicals"] },
+            { sectorId: 10, name: "10. Real Estate & Logistics", label: "Real Estate & Logistics", subCats: ["Real Estate & Malls", "Logistics, Ports & Aviation"] },
+            { sectorId: 11, name: "11. Index ETFs (Delivery Eligible)", label: "Index ETFs (Delivery Eligible)", subCats: ["Nifty, Sensex & Gold Delivery ETFs"] }
+        ];
+
+        const SUBCAT_DESCRIPTIONS = {
+            "Banking (Private & PSU)": "Savings accounts, home loans, corporate banking aur government PSU banks.",
+            "NBFC & Loans": "Consumer durable EMIs, gold loans, vehicle finance aur housing finance.",
+            "Insurance (Health & Life)": "Medical/health bima (Star Health), life insurance (LIC, SBI Life) aur motor bima.",
+            "Capital Markets & Brokers": "Stock exchanges (BSE), demat depositories (CDSL), brokers aur mutual fund AMCs.",
+            "Pharma & Medicines": "Dawaiyan, generic tablets, vaccines aur active pharmaceutical ingredients (API).",
+            "Hospitals & Clinics": "Multi-specialty hospitals, surgery centers aur healthcare chains.",
+            "Diagnostics & Labs": "Blood tests, MRI/CT scans aur preventive health checkup labs.",
+            "Cars, SUVs & Commercial": "Passenger cars, SUVs, electric cars, tractors aur heavy trucks.",
+            "2-Wheelers & EVs": "Motorcycles, scooters aur electric two-wheelers.",
+            "Auto Ancillaries & Tyres": "Gaadiyon ke tyres, batteries, wiring aur precision engine components.",
+            "Household & Personal Care": "Sabun, shampoo, toothpaste, hair oil, detergent aur daily personal care.",
+            "Packaged Foods & Staples": "Biscuits, noodles, namkeen, atta, cooking oil aur chai/coffee.",
+            "Beverages & Tobacco": "Cold drinks, juices, breweries/spirits aur tobacco products.",
+            "Fashion, Jewellery & Supermarkets": "Sona-chandi (Tanishq), kapdon ke stores (Zudio), footwear aur supermarkets (DMart).",
+            "Mobile & Electronics Stores": "Smartphones, laptops, TV aur appliances bechne wale retail showrooms & distributors.",
+            "Home Appliances & Electronics": "Mobile phones, AC, fridge, fans aur LED lights banane wali companies.",
+            "Hotels, Tourism & QSR": "Luxury & budget hotels (Taj, Lemon Tree), tourism aur QSR/Food delivery (Dominos, Zomato).",
+            "IT Software & Services": "Global software exports, cloud computing, cybersecurity aur AI services.",
+            "New-Age Tech & Platforms": "E-commerce (Nykaa), online jobs (Naukri) aur fintech platforms.",
+            "Telecom & Media": "Mobile 4G/5G networks, fiber broadband, mobile towers aur media broadcasting.",
+            "Oil, Gas & Refineries": "Crude oil exploration, petrol/diesel pumps aur city CNG/PNG pipelines.",
+            "Power Generation & Green Energy": "Bijli generation, transmission grid, solar parks aur wind energy.",
+            "PSU Defence, Railways & Coal": "Fighter jets (HAL), radars (BEL), warships, railway infra (IRFC/RVNL) aur coal PSUs.",
+            "Infra & Construction": "Expressways, bridges, airports aur mega civil infrastructure projects.",
+            "Cement & Building Materials": "Cement, wall paints, tiles aur plumbing PVC pipes.",
+            "Capital Goods & Electricals": "Industrial automation, transformers, turbines aur power cables.",
+            "Metals & Mining": "Steel, aluminium, copper, zinc aur iron ore mining.",
+            "Specialty Chemicals & Adhesives": "Fevicol adhesives, fluorochemicals aur industrial specialty chemicals.",
+            "Fertilizers & Agrochemicals": "Kheti ki khaad (fertilizers) aur crop protection agrochemicals.",
+            "Real Estate & Malls": "Residential flats, townships, IT parks aur shopping malls.",
+            "Logistics, Ports & Aviation": "Airlines (IndiGo), sea ports (Adani Ports), container trains aur courier delivery.",
+            "Nifty, Sensex & Gold Delivery ETFs": "Ek hi share kharid kar poore Sensex 30, Nifty 50, Nifty 500 ya Gold mein Delivery par invest karein."
+        };
+
+        const BASE_COMPANIES = [
+            // 1. Financial Services
+            { name: "HDFC Bank", ticker: "HDFCBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest private sector bank" },
+            { name: "ICICI Bank", ticker: "ICICIBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Leading private retail & corporate bank" },
+            { name: "State Bank of India (SBI)", ticker: "SBIN", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest public sector (PSU) bank" },
+            { name: "Kotak Mahindra Bank", ticker: "KOTAKBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Private banking & wealth management" },
+            { name: "Axis Bank", ticker: "AXISBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Large private retail & corporate lender" },
+            { name: "IndusInd Bank", ticker: "INDUSINDBK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Vehicle finance & commercial banking" },
+            { name: "Bank of Baroda", ticker: "BANKBARODA", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Major PSU bank with global network" },
+            { name: "Punjab National Bank (PNB)", ticker: "PNB", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Major government-owned PSU bank" },
+            { name: "Canara Bank", ticker: "CANBK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Large PSU retail & corporate bank" },
+            { name: "Union Bank of India", ticker: "UNIONBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pan-India public sector bank" },
+            { name: "Indian Bank", ticker: "INDIANB", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Profitable South India PSU bank" },
+            { name: "Federal Bank", ticker: "FEDERALBNK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Leading regional private bank" },
+            { name: "AU Small Finance Bank", ticker: "AUBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest small finance bank" },
+            { name: "IDFC First Bank", ticker: "IDFCFIRSTB", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Fast-growing retail private bank" },
+            { name: "Karur Vysya Bank", ticker: "KARURVYSYA", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Strong South India private bank" },
+            { name: "City Union Bank", ticker: "CUB", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Small-Cap", indices: ["Nifty 500"], desc: "MSME & trader-focused private bank" },
+
+            { name: "Bajaj Finance", ticker: "BAJFINANCE", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest consumer EMI & retail NBFC" },
+            { name: "Bajaj Finserv", ticker: "BAJAJFINSV", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Holding firm for Bajaj Finance & Insurance" },
+            { name: "Jio Financial Services", ticker: "JIOFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Reliance-backed digital lending & AMC" },
+            { name: "Shriram Finance", ticker: "SHRIRAMFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Commercial vehicle & MSME loans" },
+            { name: "Cholamandalam Investment", ticker: "CHOLAFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Vehicle & home finance leader" },
+            { name: "Bajaj Housing Finance", ticker: "BAJAJHFL", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Prime residential home loans" },
+            { name: "Muthoot Finance", ticker: "MUTHOOTFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest gold loan company" },
+            { name: "LIC Housing Finance", ticker: "LICHSGFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Major salaried home loan lender" },
+            { name: "Sundaram Finance", ticker: "SUNDARMFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Trusted South India vehicle finance" },
+            { name: "Manappuram Finance", ticker: "MANAPPURAM", sectorId: 1, subCategory: "NBFC & Loans", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Gold loans & microfinance" },
+            { name: "Aavas Financiers", ticker: "AAVAS", sectorId: 1, subCategory: "NBFC & Loans", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Semi-urban self-employed home loans" },
+
+            { name: "LIC of India", ticker: "LICI", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's largest life insurer (PSU)" },
+            { name: "SBI Life Insurance", ticker: "SBILIFE", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Top private life insurance company" },
+            { name: "HDFC Life Insurance", ticker: "HDFCLIFE", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Leading private life & pension insurer" },
+            { name: "ICICI Lombard General", ticker: "ICICIGI", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Top private motor, health & general insurer" },
+            { name: "ICICI Prudential Life", ticker: "ICICIPRULI", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Life insurance & retirement plans" },
+            { name: "Star Health Insurance", ticker: "STARHEALTH", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest standalone health insurer" },
+            { name: "Max Financial Services", ticker: "MFSL", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Parent of Axis Max Life Insurance" },
+            { name: "Niva Bupa Health Insurance", ticker: "NIVABUPA", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Retail health & medical insurance" },
+
+            { name: "BSE Ltd", ticker: "BSE", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Asia's oldest listed stock exchange" },
+            { name: "HDFC AMC", ticker: "HDFCAMC", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Top mutual fund asset manager" },
+            { name: "Nippon Life India AMC", ticker: "NAM-INDIA", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Mutual fund & Nippon BEES ETF manager" },
+            { name: "CDSL", ticker: "CDSL", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Leading demat share depository" },
+            { name: "Angel One", ticker: "ANGELONE", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Leading retail stock broker" },
+            { name: "Motilal Oswal Financial", ticker: "MOTILALOFS", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Broking, wealth & asset management" },
+            { name: "MCX", ticker: "MCX", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Gold, silver & crude oil exchange" },
+            { name: "CAMS", ticker: "CAMS", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Mutual fund transfer agency" },
+
+            // 2. Healthcare
+            { name: "Sun Pharmaceutical", ticker: "SUNPHARMA", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 pharma & specialty medicine firm" },
+            { name: "Cipla", ticker: "CIPLA", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Respiratory & chronic care medicines" },
+            { name: "Dr. Reddy's Laboratories", ticker: "DRREDDY", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Global generic medicines & APIs" },
+            { name: "Divi's Laboratories", ticker: "DIVISLAB", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "World leader in API raw materials" },
+            { name: "Mankind Pharma", ticker: "MANKIND", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Domestic medicines & consumer health" },
+            { name: "Torrent Pharmaceuticals", ticker: "TORNTPHARM", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Branded cardiac & neuro medicines" },
+            { name: "Zydus Lifesciences", ticker: "ZYDUSLIFE", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Formulations, vaccines & wellness" },
+            { name: "Lupin", ticker: "LUPIN", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India & US generic pharmaceuticals" },
+            { name: "Aurobindo Pharma", ticker: "AUROPHARMA", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Injectable & oral generic drugs" },
+            { name: "Alkem Laboratories", ticker: "ALKEM", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Anti-infective & acute medicines" },
+            { name: "Biocon", ticker: "BIOCON", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Insulin & biosimilar medicines" },
+            { name: "Gland Pharma", ticker: "GLAND", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Complex injectable medicines" },
+            { name: "Natco Pharma", ticker: "NATCOPHARM", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Oncology & specialty medicines" },
+
+            { name: "Apollo Hospitals", ticker: "APOLLOHOSP", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "India's largest hospital & pharmacy chain" },
+            { name: "Max Healthcare", ticker: "MAXHEALTH", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Premium metro hospital network" },
+            { name: "Fortis Healthcare", ticker: "FORTIS", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pan-India multi-specialty hospitals" },
+            { name: "Medanta (Global Health)", ticker: "MEDANTA", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Super-specialty tertiary hospitals" },
+            { name: "Narayana Hrudayalaya", ticker: "NH", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Cardiac & multi-specialty hospitals" },
+            { name: "Rainbow Children's Medicare", ticker: "RAINBOW", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Pediatric & maternity hospital chain" },
+
+            { name: "Dr. Lal PathLabs", ticker: "LALPATHLAB", sectorId: 2, subCategory: "Diagnostics & Labs", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest blood test & pathology chain" },
+            { name: "Syngene International", ticker: "SYNGENE", sectorId: 2, subCategory: "Diagnostics & Labs", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Contract pharma research organization" },
+            { name: "Metropolis Healthcare", ticker: "METROPOLIS", sectorId: 2, subCategory: "Diagnostics & Labs", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Pathology labs across West & South India" },
+            { name: "Vijaya Diagnostic Centre", ticker: "VIJAYA", sectorId: 2, subCategory: "Diagnostics & Labs", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Radiology & pathology diagnostic chain" },
+
+            // 3. Automobile & Mobility
+            { name: "Mahindra & Mahindra (M&M)", ticker: "M&M", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 SUV & tractor maker" },
+            { name: "Maruti Suzuki India", ticker: "MARUTI", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest passenger car maker" },
+            { name: "Tata Motors Passenger Vehicles", ticker: "TMPV", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Electric cars, SUVs & JLR luxury cars" },
+            { name: "Ashok Leyland", ticker: "ASHOKLEY", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Buses, trucks & defence vehicles" },
+            { name: "Escorts Kubota", ticker: "ESCORTS", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Agricultural tractors & construction machinery" },
+            { name: "Olectra Greentech", ticker: "OLECTRA", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Electric buses manufacturer" },
+
+            { name: "Bajaj Auto", ticker: "BAJAJ-AUTO", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Pulsar, Chetak EV & global 2W exporter" },
+            { name: "Eicher Motors (Royal Enfield)", ticker: "EICHERMOT", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Royal Enfield bikes & Eicher trucks" },
+            { name: "TVS Motor Company", ticker: "TVSMOTOR", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Apache, Jupiter & iQube EV scooters" },
+            { name: "Hero MotoCorp", ticker: "HEROMOTOCO", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Large-Cap", indices: ["Nifty 500"], desc: "World's largest 2-wheeler manufacturer" },
+            { name: "Ola Electric Mobility", ticker: "OLAELEC", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pure-play electric scooters & bikes" },
+
+            { name: "Samvardhana Motherson", ticker: "MOTHERSON", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Global automotive wiring & mirrors" },
+            { name: "Bosch Ltd", ticker: "BOSCHLTD", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fuel injection & auto electronics" },
+            { name: "MRF Ltd", ticker: "MRF", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest tyre manufacturer" },
+            { name: "Balkrishna Industries", ticker: "BALKRISIND", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Off-highway tractor & mining tyres" },
+            { name: "Uno Minda", ticker: "UNOMINDA", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Automotive switches, lights & alloy wheels" },
+            { name: "Bharat Forge", ticker: "BHARATFORG", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Auto forgings & defence artillery" },
+            { name: "Exide Industries", ticker: "EXIDEIND", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Car/bike batteries & lithium-ion cells" },
+            { name: "Amara Raja Energy", ticker: "ARE&M", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Amaron batteries & EV charging" },
+            { name: "Sona BLW Precision", ticker: "SONACOMS", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "EV differential gears & motors" },
+            { name: "CEAT Ltd", ticker: "CEATLTD", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Small-Cap", indices: ["Nifty 500"], desc: "2-wheeler & passenger car tyres" },
+
+            // 4. FMCG (Daily Use)
+            { name: "Hindustan Unilever (HUL)", ticker: "HINDUNILVR", sectorId: 4, subCategory: "Household & Personal Care", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Dove, Surf Excel, Lifebuoy & daily essentials" },
+            { name: "Godrej Consumer Products", ticker: "GODREJCP", sectorId: 4, subCategory: "Household & Personal Care", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Good Knight, Cinthol & household care" },
+            { name: "Dabur India", ticker: "DABUR", sectorId: 4, subCategory: "Household & Personal Care", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Chyawanprash, Real Juice & ayurvedic care" },
+            { name: "Marico", ticker: "MARICO", sectorId: 4, subCategory: "Household & Personal Care", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Parachute coconut oil, Saffola & Set Wet" },
+            { name: "Colgate-Palmolive India", ticker: "COLPAL", sectorId: 4, subCategory: "Household & Personal Care", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Oral care & toothpaste market leader" },
+            { name: "Emami", ticker: "EMAMILTD", sectorId: 4, subCategory: "Household & Personal Care", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "BoroPlus, Navratna oil & Zandu balm" },
+            { name: "Procter & Gamble Hygiene", ticker: "PGHH", sectorId: 4, subCategory: "Household & Personal Care", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Vicks, Whisper & healthcare essentials" },
+            { name: "Honasa Consumer (Mamaearth)", ticker: "HONASA", sectorId: 4, subCategory: "Household & Personal Care", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Mamaearth & The Derma Co D2C brands" },
+
+            { name: "Nestle India", ticker: "NESTLEIND", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Maggi, KitKat, Nescafe & infant nutrition" },
+            { name: "Britannia Industries", ticker: "BRITANNIA", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Good Day, Marie Gold biscuits & dairy" },
+            { name: "Tata Consumer Products", ticker: "TATACONSUM", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Tata Tea, Tata Salt, Sampann & Starbucks" },
+            { name: "Patanjali Foods", ticker: "PATANJALI", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Edible oils, soya foods & staples" },
+            { name: "Adani Wilmar", ticker: "AWL", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Fortune cooking oil, rice & wheat flour" },
+            { name: "Bikaji Foods", ticker: "BIKAJI", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Ethnic bhujia, namkeen & sweets" },
+            { name: "Mrs. Bectors Food", ticker: "BECTORFOOD", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Cremica biscuits & English Oven breads" },
+
+            { name: "ITC Ltd", ticker: "ITC", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Tobacco leader + Aashirvaad, Sunfeast & Bingo" },
+            { name: "Varun Beverages", ticker: "VBL", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Large-Cap", indices: ["Nifty 500"], desc: "PepsiCo bottling partner (Pepsi, Sting, Tropicana)" },
+            { name: "United Spirits (Diageo)", ticker: "UNITDSPR", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's largest alcoholic beverages firm" },
+            { name: "United Breweries", ticker: "UBL", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Kingfisher beer & Heineken beverages" },
+            { name: "Radico Khaitan", ticker: "RADICO", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "8PM, Magic Moments & Rampur single malt" },
+
+            // 5. Consumer & Retail
+            { name: "Titan Company", ticker: "TITAN", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Tanishq jewellery, Titan watches & EyePlus" },
+            { name: "Trent Ltd (Zudio & Westside)", ticker: "TRENT", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Zudio & Westside fashion retail chain" },
+            { name: "Avenue Supermarts (DMart)", ticker: "DMART", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's most profitable supermarket chain" },
+            { name: "Kalyan Jewellers", ticker: "KALYANKJIL", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pan-India gold & diamond showrooms" },
+            { name: "Page Industries (Jockey)", ticker: "PAGEIND", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Jockey innerwear & Speedo swimwear" },
+            { name: "Metro Brands", ticker: "METROBRAND", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Metro, Mochi & Crocs footwear stores" },
+            { name: "Vedant Fashions (Manyavar)", ticker: "MANYAVAR", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Wedding & ethnic wear leader" },
+            { name: "Bata India", ticker: "BATAINDIA", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Mass-market footwear retail chain" },
+
+            { name: "Reliance Retail (Reliance Ind.)", ticker: "RELIANCE", sectorId: 5, subCategory: "Mobile & Electronics Stores", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Operates Reliance Digital & JioMart stores" },
+            { name: "Redington (Distributor)", ticker: "REDINGTON", sectorId: 5, subCategory: "Mobile & Electronics Stores", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Distributor for Apple iPhones, HP, Dell & Lenovo" },
+            { name: "Electronics Mart India", ticker: "EMIL", sectorId: 5, subCategory: "Mobile & Electronics Stores", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Bajaj Electronics retail store chain" },
+            { name: "Aditya Vision", ticker: "AVSL", sectorId: 5, subCategory: "Mobile & Electronics Stores", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Mobile & electronics stores in Bihar/UP" },
+
+            { name: "Dixon Technologies", ticker: "DIXON", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Contract maker for smartphones, TVs & laptops" },
+            { name: "Havells India", ticker: "HAVELLS", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fans, switches, cables & Lloyd ACs" },
+            { name: "Voltas", ticker: "VOLTAS", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Tata Group's #1 air conditioner brand" },
+            { name: "Blue Star", ticker: "BLUESTARCO", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Commercial & home air conditioners" },
+            { name: "Crompton Greaves Consumer", ticker: "CROMPTON", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Fans, pumps, geysers & lighting" },
+            { name: "Amber Enterprises", ticker: "AMBER", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Contract manufacturer for AC brands" },
+
+            { name: "Eternal (Zomato & Blinkit)", ticker: "ETERNAL", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Food delivery & Blinkit quick-commerce leader" },
+            { name: "Indian Hotels (Taj Hotels)", ticker: "INDHOTEL", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Tata Group's Taj, Vivanta & Ginger hotels" },
+            { name: "EIH Ltd (Oberoi Hotels)", ticker: "EIHOTEL", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Luxury Oberoi & Trident hotels" },
+            { name: "Jubilant FoodWorks (Dominos)", ticker: "JUBLFOOD", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Domino's Pizza & Popeyes operator" },
+            { name: "Lemon Tree Hotels", ticker: "LEMONTREE", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Mid-priced business hotel chain" },
+            { name: "Devyani International", ticker: "DEVYANI", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Small-Cap", indices: ["Nifty 500"], desc: "KFC, Pizza Hut & Costa Coffee operator" },
+
+            // 6. IT & Telecom
+            { name: "TCS", ticker: "TCS", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest IT & software exporter" },
+            { name: "Infosys", ticker: "INFY", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Global digital services & AI consulting" },
+            { name: "HCL Technologies", ticker: "HCLTECH", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "IT infrastructure, cloud & engineering" },
+            { name: "Wipro", ticker: "WIPRO", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Global IT consulting & cloud services" },
+            { name: "Tech Mahindra", ticker: "TECHM", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Telecom & enterprise IT solutions" },
+            { name: "LTIMindtree", ticker: "LTIM", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Nifty 500"], desc: "L&T Group's digital engineering firm" },
+            { name: "Persistent Systems", ticker: "PERSISTENT", sectorId: 6, subCategory: "IT Software & Services", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "High-growth software product engineering" },
+            { name: "Coforge", ticker: "COFORGE", sectorId: 6, subCategory: "IT Software & Services", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Banking & travel IT specialist" },
+            { name: "KPIT Technologies", ticker: "KPITTECH", sectorId: 6, subCategory: "IT Software & Services", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Autonomous & EV automotive software" },
+            { name: "Tata Elxsi", ticker: "TATAELXSI", sectorId: 6, subCategory: "IT Software & Services", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Design & tech for auto & media" },
+            { name: "Sonata Software", ticker: "SONATSOFTW", sectorId: 6, subCategory: "IT Software & Services", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Modernization & Microsoft cloud partner" },
+
+            { name: "Info Edge (Naukri.com)", ticker: "NAUKRI", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Naukri.com, 99acres & Jeevansathi" },
+            { name: "Swiggy", ticker: "SWIGGY", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Food delivery & Instamart quick-commerce" },
+            { name: "PB Fintech (Policybazaar)", ticker: "POLICYBZR", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Online insurance & Paisabazaar" },
+            { name: "FSN E-Commerce (Nykaa)", ticker: "NYKAA", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Beauty & fashion e-commerce platform" },
+            { name: "One97 Communications (Paytm)", ticker: "PAYTM", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Digital payments & merchant QR devices" },
+
+            { name: "Bharti Airtel", ticker: "BHARTIARTL", sectorId: 6, subCategory: "Telecom & Media", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Leading 5G telecom & enterprise fiber" },
+            { name: "Indus Towers", ticker: "INDUSTOWER", sectorId: 6, subCategory: "Telecom & Media", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest mobile tower company" },
+            { name: "Tata Communications", ticker: "TATACOMM", sectorId: 6, subCategory: "Telecom & Media", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Global subsea cables & cloud network" },
+            { name: "Sun TV Network", ticker: "SUNTV", sectorId: 6, subCategory: "Telecom & Media", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Regional TV broadcasting & media" },
+
+            // 7. Energy, Power & PSU
+            { name: "Reliance Industries", ticker: "RELIANCE", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Refining, petrochemicals, Jio & Retail" },
+            { name: "ONGC", ticker: "ONGC", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "India's largest oil & gas producer (PSU)" },
+            { name: "Indian Oil Corp (IOC)", ticker: "IOC", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Largest petrol pump & refining PSU" },
+            { name: "BPCL", ticker: "BPCL", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Oil refining & fuel marketing PSU" },
+            { name: "GAIL (India)", ticker: "GAIL", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Natural gas pipeline transmission PSU" },
+            { name: "Petronet LNG", ticker: "PETRONET", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "LNG import terminals" },
+            { name: "Indraprastha Gas (IGL)", ticker: "IGL", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "CNG & PNG gas supplier in Delhi-NCR" },
+            { name: "Mahanagar Gas (MGL)", ticker: "MGL", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Small-Cap", indices: ["Nifty 500"], desc: "CNG & PNG gas supplier in Mumbai" },
+
+            { name: "NTPC", ticker: "NTPC", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest power generation PSU" },
+            { name: "Power Grid Corp", ticker: "POWERGRID", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "National electricity transmission grid PSU" },
+            { name: "Adani Power", ticker: "ADANIPOWER", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Largest private thermal power producer" },
+            { name: "Adani Green Energy", ticker: "ADANIGREEN", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Solar & wind renewable energy developer" },
+            { name: "Tata Power", ticker: "TATAPOWER", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Solar rooftops, EV charging & power" },
+            { name: "NHPC", ticker: "NHPC", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Hydropower generation PSU" },
+            { name: "Suzlon Energy", ticker: "SUZLON", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Wind turbine manufacturer" },
+            { name: "KPI Green Energy", ticker: "KPIGREEN", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Solar power plant developer" },
+
+            { name: "Hindustan Aeronautics (HAL)", ticker: "HAL", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fighter jets (Tejas) & helicopters (PSU)" },
+            { name: "Bharat Electronics (BEL)", ticker: "BEL", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Defence radars & electronic warfare (PSU)" },
+            { name: "Coal India", ticker: "COALINDIA", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "World's largest coal producer PSU" },
+            { name: "IRFC", ticker: "IRFC", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Indian Railways financing arm (PSU)" },
+            { name: "PFC (Power Finance Corp)", ticker: "PFC", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Power sector infrastructure lender (PSU)" },
+            { name: "REC Ltd", ticker: "RECLTD", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Electrification & green energy lender (PSU)" },
+            { name: "Mazagon Dock Shipbuilders", ticker: "MAZDOCK", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Submarines & Navy destroyers (PSU)" },
+            { name: "Bharat Dynamics (BDL)", ticker: "BDL", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Missiles & torpedoes manufacturer (PSU)" },
+            { name: "RVNL", ticker: "RVNL", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Railway tracks, bridges & metro PSU" },
+            { name: "IRCTC", ticker: "IRCTC", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Online train ticketing & catering monopoly" },
+            { name: "Zen Technologies", ticker: "ZENTEC", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Anti-drone systems & defence simulators" },
+
+            // 8. Infra, Capital Goods & Metals
+            { name: "Larsen & Toubro (L&T)", ticker: "LT", sectorId: 8, subCategory: "Infra & Construction", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 engineering & mega-infra giant" },
+            { name: "IRB Infrastructure", ticker: "IRB", sectorId: 8, subCategory: "Infra & Construction", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Highway construction & toll roads" },
+            { name: "GMR Airports", ticker: "GMRAIRPORT", sectorId: 8, subCategory: "Infra & Construction", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Delhi & Hyderabad airport operator" },
+            { name: "NCC Ltd", ticker: "NCC", sectorId: 8, subCategory: "Infra & Construction", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Buildings, water & road contractor" },
+
+            { name: "UltraTech Cement", ticker: "ULTRACEMCO", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 cement manufacturer" },
+            { name: "Asian Paints", ticker: "ASIANPAINT", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 home paints brand" },
+            { name: "Grasim Industries", ticker: "GRASIM", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Birla Opus paints, cement & viscose" },
+            { name: "Ambuja Cements", ticker: "AMBUJACEM", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Adani Group's flagship cement firm" },
+            { name: "Berger Paints", ticker: "BERGEPAINT", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "2nd largest decorative paints brand" },
+            { name: "Astral Ltd", ticker: "ASTRAL", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "CPVC/PVC plumbing pipes & adhesives" },
+            { name: "Kajaria Ceramics", ticker: "KAJARIACER", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Small-Cap", indices: ["Nifty 500"], desc: "India's #1 floor & wall tiles maker" },
+
+            { name: "Siemens Ltd", ticker: "SIEMENS", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Industrial automation & smart grids" },
+            { name: "ABB India", ticker: "ABB", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Robotics & electrification equipment" },
+            { name: "Polycab India", ticker: "POLYCAB", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's #1 electrical wires & cables" },
+            { name: "Cummins India", ticker: "CUMMINSIND", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Backup power generators & engines" },
+            { name: "KEI Industries", ticker: "KEI", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "High-voltage power cables" },
+            { name: "Triveni Turbine", ticker: "TRITURBINE", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Industrial steam turbines" },
+
+            { name: "JSW Steel", ticker: "JSWSTEEL", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "India's largest steel producer" },
+            { name: "Tata Steel", ticker: "TATASTEEL", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Global integrated steelmaker" },
+            { name: "Hindalco Industries", ticker: "HINDALCO", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Aluminium & copper leader" },
+            { name: "Vedanta", ticker: "VEDL", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Zinc, aluminium, oil & silver" },
+            { name: "Hindustan Zinc", ticker: "HINDZINC", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Integrated zinc & silver producer" },
+            { name: "NMDC", ticker: "NMDC", sectorId: 8, subCategory: "Metals & Mining", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest iron ore mining PSU" },
+            { name: "Gravita India", ticker: "GRAVITA", sectorId: 8, subCategory: "Metals & Mining", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Lead, aluminium & plastic recycling" },
+
+            // 9. Chemicals & Agri
+            { name: "Pidilite Industries", ticker: "PIDILITIND", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fevicol, M-Seal & Dr. Fixit monopoly" },
+            { name: "SRF Ltd", ticker: "SRF", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fluorochemicals & packaging films" },
+            { name: "Deepak Nitrite", ticker: "DEEPAKNTR", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Industrial chemical intermediates" },
+            { name: "Tata Chemicals", ticker: "TATACHEM", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Soda ash & specialty chemistry" },
+            { name: "Navin Fluorine", ticker: "NAVINFLUOR", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Fluorine-based specialty chemicals" },
+            { name: "Clean Science & Tech", ticker: "CLEAN", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Eco-friendly specialty chemicals" },
+
+            { name: "UPL Ltd", ticker: "UPL", sectorId: 9, subCategory: "Fertilizers & Agrochemicals", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Global crop protection & seeds" },
+            { name: "Coromandel International", ticker: "COROMANDEL", sectorId: 9, subCategory: "Fertilizers & Agrochemicals", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Leading private fertilizer company" },
+            { name: "PI Industries", ticker: "PIIND", sectorId: 9, subCategory: "Fertilizers & Agrochemicals", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Agrochemicals & custom synthesis" },
+            { name: "Chambal Fertilisers", ticker: "CHAMBLFERT", sectorId: 9, subCategory: "Fertilizers & Agrochemicals", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Major private urea producer" },
+
+            // 10. Real Estate & Logistics
+            { name: "DLF Ltd", ticker: "DLF", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's largest real estate developer" },
+            { name: "Macrotech Developers (Lodha)", ticker: "LODHA", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Mumbai's largest housing builder" },
+            { name: "Godrej Properties", ticker: "GODREJPROP", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pan-India residential housing builder" },
+            { name: "Oberoi Realty", ticker: "OBEROIRLTY", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Luxury apartments & malls in Mumbai" },
+            { name: "Phoenix Mills", ticker: "PHOENIXLTD", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Largest shopping mall developer" },
+            { name: "Brigade Enterprises", ticker: "BRIGADE", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Bengaluru housing & office developer" },
+
+            { name: "InterGlobe Aviation (IndiGo)", ticker: "INDIGO", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 airline (60%+ market share)" },
+            { name: "Adani Ports & SEZ", ticker: "ADANIPORTS", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest private port operator" },
+            { name: "Adani Enterprises", ticker: "ADANIENT", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Airports, data centers & green hydrogen" },
+            { name: "Container Corp (CONCOR)", ticker: "CONCOR", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Railway container cargo PSU" },
+            { name: "Delhivery", ticker: "DELHIVERY", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Largest e-commerce parcel & logistics firm" },
+            { name: "Blue Dart Express", ticker: "BLUEDART", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Premium air & ground courier service" },
+
+            // 11. Index ETFs (Delivery Eligible)
+            { name: "NIFTYBEES (Nippon Nifty 50 ETF)", ticker: "NIFTYBEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 50"], desc: "Tracks top 50 NSE companies in 1 share (Delivery eligible)" },
+            { name: "SENSEXBEES (Nippon Sensex ETF)", ticker: "SENSEXBEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Sensex 30"], desc: "Tracks top 30 BSE Sensex companies in 1 share (Delivery eligible)" },
+            { name: "JUNIORBEES (Nifty Next 50 ETF)", ticker: "JUNIORBEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 500"], desc: "Tracks rank 51–100 future Nifty 50 leaders" },
+            { name: "MONIFTY500 (Motilal Nifty 500 ETF)", ticker: "MONIFTY500", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 500"], desc: "Tracks all 500 Nifty 500 companies in a single share" },
+            { name: "MID150BEES (Nifty Midcap 150 ETF)", ticker: "MID150BEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 500"], desc: "Tracks 150 Mid-Cap companies together" },
+            { name: "HDFCSML250 (Nifty Smallcap 250 ETF)", ticker: "HDFCSML250", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 500"], desc: "Tracks 250 Small-Cap companies together" },
+            { name: "GOLDBEES (Nippon Gold ETF)", ticker: "GOLDBEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF"], desc: "Tracks domestic physical gold prices in Demat (Delivery eligible)" }
+        ];
+
+        // =========================================================================
+        // 3. APP STATE (LOADED SAFELY FROM LOCALSTORAGE)
+        // =========================================================================
+        const STORAGE_KEYS = {
+            watchlist: "smg_watchlist_v3",
+            notes: "smg_notes_v3",
+            step4: "smg_step4_v3",
+            step5: "smg_step5_v3",
+            custom: "smg_custom_v3"
+        };
+
+        let watchlist = safeGetStorage(STORAGE_KEYS.watchlist, []);
+        let researchNotes = safeGetStorage(STORAGE_KEYS.notes, {});
+        let step4Data = safeGetStorage(STORAGE_KEYS.step4, {});
+        let step5Trades = safeGetStorage(STORAGE_KEYS.step5, {});
+        let customCompanies = safeGetStorage(STORAGE_KEYS.custom, []);
+        let activeCompanyName = null;
+
+        function getAllCompanies() {
+            const combined = [...BASE_COMPANIES];
+            if (Array.isArray(customCompanies)) {
+                customCompanies.forEach(c => {
+                    if (c && c.name && !combined.some(x => x.name.toLowerCase() === c.name.toLowerCase())) {
+                        combined.push(c);
+                    }
+                });
+            }
+            return combined;
+        }
+
+        function getSectorMeta(sectorId) {
+            return SECTORS_META.find(s => s.sectorId === Number(sectorId)) || SECTORS_META[0];
+        }
+
+        // =========================================================================
+        // 4. INITIALIZATION & DROPDOWN CASCADING LOGIC
+        // =========================================================================
+        function initApp() {
+            const mainSelect = document.getElementById("mainSectorSelect");
+            const subSelect = document.getElementById("subCategorySelect");
+            const indexSelect = document.getElementById("indexSelect");
+            const capSelect = document.getElementById("capSelect");
+            const searchInput = document.getElementById("searchInput");
+
+            if (mainSelect) {
+                mainSelect.addEventListener("change", () => {
+                    filterSubCategoryDropdown(mainSelect.value);
+                    renderCatalog();
+                });
+            }
+            if (subSelect) subSelect.addEventListener("change", renderCatalog);
+            if (indexSelect) indexSelect.addEventListener("change", renderCatalog);
+            if (capSelect) capSelect.addEventListener("change", renderCatalog);
+            if (searchInput) searchInput.addEventListener("input", renderCatalog);
+
+            // Auto-save notes on typing
+            const notesArea = document.getElementById("compNotesArea");
+            if (notesArea) {
+                notesArea.addEventListener("input", () => {
+                    if (!activeCompanyName) return;
+                    researchNotes[activeCompanyName] = notesArea.value;
+                    safeSetStorage(STORAGE_KEYS.notes, researchNotes);
+                });
+            }
+
+            syncAddModalSubCats();
+            updateWatchlistBadges();
+            renderCatalog();
+        }
+
+        // Filter static <optgroup> options inside subCategorySelect when Main Sector changes
+        function filterSubCategoryDropdown(selectedSectorId) {
+            const subSelect = document.getElementById("subCategorySelect");
+            if (!subSelect) return;
+
+            const groups = subSelect.querySelectorAll("optgroup");
+            groups.forEach(grp => {
+                const grpSec = grp.getAttribute("data-sector");
+                const show = (selectedSectorId === "all" || grpSec === String(selectedSectorId));
+                grp.hidden = !show;
+                grp.disabled = !show;
+                grp.querySelectorAll("option").forEach(opt => {
+                    opt.hidden = !show;
+                    opt.disabled = !show;
+                });
+            });
+
+            // Reset sub-category to "all" if currently selected option belongs to another sector
+            const currentOpt = subSelect.options[subSelect.selectedIndex];
+            if (currentOpt && currentOpt.disabled) {
+                subSelect.value = "all";
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            renderCatalog();
+        }
+
+        function resetAllFilters() {
+            document.getElementById("mainSectorSelect").value = "all";
+            filterSubCategoryDropdown("all");
+            document.getElementById("subCategorySelect").value = "all";
+            document.getElementById("indexSelect").value = "all";
+            document.getElementById("capSelect").value = "all";
+            document.getElementById("searchInput").value = "";
+            renderCatalog();
+        }
+
+        function scrollToExplore() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // =========================================================================
+        // 5. RENDER CATALOG CARDS
+        // =========================================================================
+        function renderCatalog() {
+            const mainVal = document.getElementById("mainSectorSelect").value;
+            const subVal = document.getElementById("subCategorySelect").value;
+            const indexVal = document.getElementById("indexSelect").value;
+            const capVal = document.getElementById("capSelect").value;
+            const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+
+            document.getElementById("clearSearchBtn").style.display = query ? "block" : "none";
+
+            const allStocks = getAllCompanies();
+            const nonEtfCount = allStocks.filter(s => s.cap !== "Index ETF").length;
+            const etfCount = allStocks.filter(s => s.cap === "Index ETF").length;
+            document.getElementById("universeCounter").textContent = `11 Sectors • ${nonEtfCount} Stocks + ${etfCount} Delivery ETFs`;
+
+            // Filter companies
+            const filtered = allStocks.filter(item => {
+                if (mainVal !== "all" && String(item.sectorId) !== String(mainVal)) return false;
+                if (subVal !== "all" && item.subCategory !== subVal) return false;
+                if (capVal !== "all" && item.cap !== capVal) return false;
+                if (indexVal !== "all" && !(item.indices || []).includes(indexVal)) return false;
+                if (query) {
+                    const secMeta = getSectorMeta(item.sectorId);
+                    const hay = `${item.name} ${item.ticker || ""} ${item.subCategory} ${secMeta.name} ${item.desc || ""} ${(item.indices || []).join(" ")}`.toLowerCase();
+                    if (!hay.includes(query)) return false;
+                }
+                return true;
+            });
+
+            // Group by SectorId -> SubCategory
+            const blocks = [];
+            SECTORS_META.forEach(sec => {
+                if (mainVal !== "all" && String(sec.sectorId) !== String(mainVal)) return;
+                sec.subCats.forEach(scName => {
+                    if (subVal !== "all" && scName !== subVal) return;
+                    const items = filtered.filter(c => c.sectorId === sec.sectorId && c.subCategory === scName);
+                    if (items.length > 0) {
+                        blocks.push({
+                            sectorName: sec.name,
+                            subCategory: scName,
+                            desc: SUBCAT_DESCRIPTIONS[scName] || "Curated Nifty 500 & Delivery-eligible companies.",
+                            items
+                        });
+                    }
+                });
+            });
+
+            document.getElementById("visibleCats").textContent = blocks.length;
+            document.getElementById("visibleStocks").textContent = filtered.length;
+
+            const container = document.getElementById("cardsContainer");
+            const emptyState = document.getElementById("emptyState");
+
+            if (blocks.length === 0) {
+                container.innerHTML = "";
+                emptyState.style.display = "block";
+                return;
+            }
+
+            emptyState.style.display = "none";
+            const capOrder = ["Index ETF", "Large-Cap", "Mid-Cap", "Small-Cap"];
+
+            container.innerHTML = blocks.map(block => {
+                const capHtml = capOrder.map(capType => {
+                    const list = block.items.filter(i => i.cap === capType);
+                    if (list.length === 0) return "";
+                    const color = capType === "Large-Cap" ? "#10b981" : capType === "Mid-Cap" ? "#38bdf8" : capType === "Index ETF" ? "#c084fc" : "#fbbf24";
+                    const title = capType === "Index ETF" ? `Delivery ETFs (${list.length})` : `${capType} (${list.length})`;
+                    const pills = list.map(comp => {
+                        const isSaved = watchlist.includes(comp.name);
+                        const hasNotes = Boolean((researchNotes[comp.name] || "").trim());
+                        const hasStep4 = Boolean(step4Data[comp.name] && step4Data[comp.name].verdict && step4Data[comp.name].verdict !== "Not Reviewed");
+                        const isS30 = (comp.indices || []).includes("Sensex 30");
+                        const isN50 = (comp.indices || []).includes("Nifty 50");
+                        const badge = isS30 ? `<span class="pill-badge">S30</span>` : isN50 ? `<span class="pill-badge n50">N50</span>` : "";
+                        const markers = `${isSaved ? "★ " : ""}${hasNotes ? "📝" : ""}${hasStep4 ? "📊" : ""}`;
+                        return `<button type="button" class="stock-pill ${isSaved ? "saved" : ""}" onclick="openCompanyDetail('${escapeJs(comp.name)}')">
+                            <span class="dot" style="background:${color};"></span>
+                            <span>${markers}${escapeHtml(comp.name)}</span>
+                            ${badge}
+                        </button>`;
+                    }).join("");
+
+                    return `<div class="cap-group">
+                        <div class="cap-heading" style="color:${color};">${title}</div>
+                        <div class="pills-wrap">${pills}</div>
+                    </div>`;
+                }).join("");
+
+                return `<article class="subcat-card">
+                    <div class="subcat-top">
+                        <span class="sector-tag">${escapeHtml(block.sectorName)}</span>
+                        <span class="count-tag">${block.items.length} picks</span>
+                    </div>
+                    <h3 class="subcat-title">${escapeHtml(block.subCategory)}</h3>
+                    <p class="subcat-desc">${escapeHtml(block.desc)}</p>
+                    ${capHtml}
+                </article>`;
+            }).join("");
+        }
+
+        // =========================================================================
+        // 6. COMPANY DETAIL MODAL (OVERVIEW/NOTES, STEP 4, STEP 5)
+        // =========================================================================
+        function openCompanyDetail(compName) {
+            const comp = getAllCompanies().find(c => c.name === compName);
+            if (!comp) return;
+            activeCompanyName = comp.name;
+
+            const secMeta = getSectorMeta(comp.sectorId);
+            document.getElementById("modalCompName").textContent = comp.name;
+            document.getElementById("modalCompSub").textContent = `${secMeta.name}  ›  ${comp.subCategory}`;
+            document.getElementById("modalCompDesc").textContent = comp.desc || "";
+
+            const capBg = comp.cap === "Large-Cap" ? "rgba(16,185,129,0.2);color:#34d399" :
+                          comp.cap === "Mid-Cap" ? "rgba(56,189,248,0.2);color:#38bdf8" :
+                          comp.cap === "Index ETF" ? "rgba(192,132,252,0.2);color:#c084fc" : "rgba(251,191,36,0.2);color:#fbbf24";
+
+            const idxTags = (comp.indices || []).map(idx => `<span class="stat-chip">${escapeHtml(idx)}</span>`).join("");
+            document.getElementById("modalBadges").innerHTML = `<span class="stat-chip" style="background:${capBg};font-weight:700;">${escapeHtml(comp.cap)}</span>${idxTags}<span class="stat-chip">NSE/BSE Delivery</span>`;
+
+            // Load Notes
+            document.getElementById("compNotesArea").value = researchNotes[comp.name] || "";
+
+            // Load Step 4
+            const s4 = step4Data[comp.name] || {};
+            document.getElementById("s4Sales").value = s4.sales || "";
+            document.getElementById("s4Profit").value = s4.profit || "";
+            document.getElementById("s4Roe").value = s4.roe || "";
+            document.getElementById("s4Debt").value = s4.debt || "";
+            document.getElementById("s4Promoter").value = s4.promoter || "";
+            document.getElementById("s4Verdict").value = s4.verdict || "Not Reviewed";
+
+            // Load Step 5
+            const s5 = step5Trades[comp.name] || {};
+            document.getElementById("s5Buy").value = s5.buy || "";
+            document.getElementById("s5Qty").value = s5.qty || "";
+            document.getElementById("s5Target").value = s5.target || "";
+            document.getElementById("s5Stop").value = s5.stop || "";
+            recalcMockTrade();
+
+            syncModalWatchButton();
+            switchCompanyTab("tabOverview");
+            openModal("companyModal");
+        }
+
+        function switchCompanyTab(tabId) {
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+            });
+            document.querySelectorAll(".tab-panel").forEach(panel => {
+                panel.classList.toggle("active", panel.id === tabId);
+            });
+        }
+
+        function syncModalWatchButton() {
+            const btn = document.getElementById("modalWatchBtn");
+            const isSaved = watchlist.includes(activeCompanyName);
+            if (isSaved) {
+                btn.textContent = "★ Saved in Watchlist";
+                btn.style.background = "#059669";
+                btn.style.color = "#ffffff";
+            } else {
+                btn.textContent = "+ Add to Watchlist";
+                btn.style.background = "#10b981";
+                btn.style.color = "#022c22";
+            }
+        }
+
+        function toggleWatchlistCurrent() {
+            if (!activeCompanyName) return;
+            const idx = watchlist.indexOf(activeCompanyName);
+            if (idx > -1) {
+                watchlist.splice(idx, 1);
+                showToast("Removed from Watchlist");
+            } else {
+                watchlist.push(activeCompanyName);
+                showToast("Added to Watchlist ★");
+            }
+            safeSetStorage(STORAGE_KEYS.watchlist, watchlist);
+            syncModalWatchButton();
+            updateWatchlistBadges();
+            renderCatalog();
+        }
+
+        function saveNotesCurrent() {
+            if (!activeCompanyName) return;
+            researchNotes[activeCompanyName] = document.getElementById("compNotesArea").value.trim();
+            safeSetStorage(STORAGE_KEYS.notes, researchNotes);
+            renderCatalog();
+            showToast("Research Notes Saved ✓");
+        }
+
+        function saveStep4Current() {
+            if (!activeCompanyName) return;
+            step4Data[activeCompanyName] = {
+                sales: document.getElementById("s4Sales").value.trim(),
+                profit: document.getElementById("s4Profit").value.trim(),
+                roe: document.getElementById("s4Roe").value.trim(),
+                debt: document.getElementById("s4Debt").value.trim(),
+                promoter: document.getElementById("s4Promoter").value.trim(),
+                verdict: document.getElementById("s4Verdict").value
+            };
+            safeSetStorage(STORAGE_KEYS.step4, step4Data);
+            renderCatalog();
+            showToast("Step 4 Scorecard Saved ✓");
+        }
+
+        function recalcMockTrade() {
+            const buy = parseFloat(document.getElementById("s5Buy").value) || 0;
+            const qty = parseFloat(document.getElementById("s5Qty").value) || 0;
+            const target = parseFloat(document.getElementById("s5Target").value) || 0;
+            const stop = parseFloat(document.getElementById("s5Stop").value) || 0;
+
+            const capital = buy * qty;
+            const profit = (target > buy && qty > 0) ? (target - buy) * qty : 0;
+            const riskPerShare = (buy > stop && stop > 0) ? (buy - stop) : 0;
+            const rewardPerShare = (target > buy) ? (target - buy) : 0;
+            const rr = riskPerShare > 0 ? (rewardPerShare / riskPerShare).toFixed(1) : "0";
+
+            document.getElementById("s5CapitalOut").textContent = "₹" + Math.round(capital).toLocaleString("en-IN");
+            document.getElementById("s5ProfitOut").textContent = "₹" + Math.round(profit).toLocaleString("en-IN");
+            document.getElementById("s5RrOut").textContent = `1 : ${rr}`;
+        }
+
+        function saveStep5Current() {
+            if (!activeCompanyName) return;
+            step5Trades[activeCompanyName] = {
+                buy: document.getElementById("s5Buy").value,
+                qty: document.getElementById("s5Qty").value,
+                target: document.getElementById("s5Target").value,
+                stop: document.getElementById("s5Stop").value
+            };
+            safeSetStorage(STORAGE_KEYS.step5, step5Trades);
+            showToast("Mock Trade Saved ✓");
+        }
+
+        // =========================================================================
+        // 7. WATCHLIST MODAL & AI EXPORT
+        // =========================================================================
+        function updateWatchlistBadges() {
+            document.getElementById("watchlistBadge").textContent = watchlist.length;
+            const navLbl = document.getElementById("navWatchlistLabel");
+            if (navLbl) navLbl.textContent = `Watchlist (${watchlist.length})`;
+        }
+
+        function openWatchlistModal() {
+            renderWatchlistItems();
+            openModal("watchlistModal");
+        }
+
+        function renderWatchlistItems() {
+            const container = document.getElementById("watchlistListContainer");
+            let totalCap = 0;
+
+            if (watchlist.length === 0) {
+                container.innerHTML = `<div class="box-card" style="text-align:center;color:var(--text-muted);font-size:13px;">Abhi watchlist khali hai. Kisi bhi stock/ETF par click karke "+ Add to Watchlist" dabayein.</div>`;
+                document.getElementById("totalMockCapitalDisplay").textContent = "₹0";
+                return;
+            }
+
+            const allStocks = getAllCompanies();
+            container.innerHTML = watchlist.map((name, i) => {
+                const comp = allStocks.find(c => c.name === name) || { subCategory: "Custom", cap: "Equity" };
+                const s4 = step4Data[name];
+                const s5 = step5Trades[name];
+                const tradeCap = s5 ? (parseFloat(s5.buy) || 0) * (parseFloat(s5.qty) || 0) : 0;
+                totalCap += tradeCap;
+
+                const verdictTag = s4 && s4.verdict && s4.verdict !== "Not Reviewed" ? ` • Step 4: <strong>${escapeHtml(s4.verdict)}</strong>` : "";
+                const tradeTag = tradeCap > 0 ? ` • Mock Cap: <strong>₹${Math.round(tradeCap).toLocaleString("en-IN")}</strong>` : "";
+
+                return `<div class="box-card" style="margin-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <div style="cursor:pointer;flex:1;" onclick="closeModal('watchlistModal');openCompanyDetail('${escapeJs(name)}')">
+                        <div style="font-size:14px;font-weight:700;">${i + 1}. ${escapeHtml(name)} <span style="font-size:11px;color:var(--accent);">(${escapeHtml(comp.cap)})</span></div>
+                        <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(comp.subCategory)}${verdictTag}${tradeTag}</div>
+                    </div>
+                    <button type="button" class="close-btn" style="color:#fb7185;" onclick="removeWatchlistSingle('${escapeJs(name)}')">✕</button>
+                </div>`;
+            }).join("");
+
+            document.getElementById("totalMockCapitalDisplay").textContent = "₹" + Math.round(totalCap).toLocaleString("en-IN");
+        }
+
+        function removeWatchlistSingle(name) {
+            watchlist = watchlist.filter(n => n !== name);
+            safeSetStorage(STORAGE_KEYS.watchlist, watchlist);
+            updateWatchlistBadges();
+            renderWatchlistItems();
+            renderCatalog();
+        }
+
+        function clearWatchlistAll() {
+            watchlist = [];
+            safeSetStorage(STORAGE_KEYS.watchlist, watchlist);
+            updateWatchlistBadges();
+            renderWatchlistItems();
+            renderCatalog();
+            showToast("Watchlist Cleared");
+        }
+
+        function copyShortlistForAI() {
+            if (watchlist.length === 0) {
+                showToast("Pehle kuch stocks shortlist karein!");
+                return;
+            }
+            const allStocks = getAllCompanies();
+            const lines = watchlist.map((name, idx) => {
+                const c = allStocks.find(x => x.name === name);
+                const s4 = step4Data[name];
+                const note = (researchNotes[name] || "").trim();
+                let line = `${idx + 1}. ${name} (${c ? c.cap + " | " + c.subCategory : "Equity"})`;
+                if (s4 && s4.verdict) line += ` — Verdict: ${s4.verdict}`;
+                if (note) line += ` | Note: ${note}`;
+                return line;
+            });
+            const text = `Meri Shortlisted Equity Delivery Picks:\n${lines.join("\n")}\n\nAb inka 5-10 saal ka fundamental data (Step 4) check karte hain!`;
+            copyToClipboardSafe(text);
+            showToast("Shortlist Copied! Chat mein Paste karein");
+        }
+
+        // =========================================================================
+        // 8. COMPLETE BACKUP & RESTORE (DOWNLOAD .JSON + UPLOAD .JSON + PASTE)
+        // =========================================================================
+        function openBackupModal() {
+            document.getElementById("restoreSuccessBanner").style.display = "none";
+            document.getElementById("restoreErrorBanner").style.display = "none";
+
+            const notesCount = Object.values(researchNotes).filter(v => (v || "").trim().length > 0).length;
+            const s4Count = Object.keys(step4Data).length;
+            const s5Count = Object.keys(step5Trades).length;
+
+            document.getElementById("backupStatsRow").innerHTML = `
+                <span class="stat-chip">Watchlist: <strong>${watchlist.length}</strong></span>
+                <span class="stat-chip">Research Notes: <strong>${notesCount}</strong></span>
+                <span class="stat-chip">Step 4 Scorecards: <strong>${s4Count}</strong></span>
+                <span class="stat-chip">Step 5 Mock Trades: <strong>${s5Count}</strong></span>
+                <span class="stat-chip">Custom Stocks: <strong>${customCompanies.length}</strong></span>
+            `;
+            openModal("backupModal");
+        }
+
+        function buildBackupPayload() {
+            return {
+                app: "ShareMarketMasterGuide",
+                version: 3,
+                exportedAt: new Date().toISOString(),
+                watchlist,
+                researchNotes,
+                step4Data,
+                step5Trades,
+                customCompanies
+            };
+        }
+
+        function downloadBackupFile() {
+            const payload = buildBackupPayload();
+            const jsonStr = JSON.stringify(payload, null, 2);
+            const dateStr = new Date().toISOString().slice(0, 10);
+            const filename = `stock_guide_backup_${dateStr}.json`;
+
+            try {
+                const blob = new Blob([jsonStr], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(`Downloaded ${filename}`);
+            } catch (err) {
+                copyToClipboardSafe(jsonStr);
+                showToast("Backup JSON copied to clipboard!");
+            }
+        }
+
+        function copyBackupText() {
+            const jsonStr = JSON.stringify(buildBackupPayload());
+            copyToClipboardSafe(jsonStr);
+            showToast("Backup JSON Copied ✓");
+        }
+
+        function handleRestoreFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                applyBackupJsonString(e.target.result);
+                event.target.value = "";
+            };
+            reader.onerror = function() {
+                showRestoreStatus(false, "File padhne mein error aaya. Kripya valid .json file chunein.");
+            };
+            reader.readAsText(file);
+        }
+
+        function restoreFromPastedText() {
+            const raw = (document.getElementById("restorePasteTextarea").value || "").trim();
+            if (!raw) {
+                showRestoreStatus(false, "Pehle box mein backup JSON text paste karein.");
+                return;
+            }
+            applyBackupJsonString(raw);
+        }
+
+        function applyBackupJsonString(rawJson) {
+            try {
+                const data = JSON.parse(rawJson);
+                if (!data || typeof data !== "object") {
+                    throw new Error("Invalid JSON object");
+                }
+
+                // Support both current v3 keys and earlier v2 backup keys seamlessly
+                const incomingWatchlist = Array.isArray(data.watchlist) ? data.watchlist.map(w => typeof w === "string" ? w : w.name).filter(Boolean) : [];
+                const incomingNotes = data.researchNotes || data.companyNotes || {};
+                const incomingStep4 = data.step4Data || data.companyFundamentals || {};
+                const incomingStep5 = data.step5Trades || data.companyMockTrades || {};
+                const incomingCustom = Array.isArray(data.customCompanies) ? data.customCompanies : [];
+
+                // Merge cleanly without losing existing entries
+                watchlist = Array.from(new Set([...watchlist, ...incomingWatchlist]));
+                researchNotes = { ...researchNotes, ...incomingNotes };
+                step4Data = { ...step4Data, ...incomingStep4 };
+                step5Trades = { ...step5Trades, ...incomingStep5 };
+
+                incomingCustom.forEach(cc => {
+                    if (cc && cc.name && !customCompanies.some(x => x.name.toLowerCase() === cc.name.toLowerCase())) {
+                        customCompanies.push(cc);
+                    }
+                });
+
+                safeSetStorage(STORAGE_KEYS.watchlist, watchlist);
+                safeSetStorage(STORAGE_KEYS.notes, researchNotes);
+                safeSetStorage(STORAGE_KEYS.step4, step4Data);
+                safeSetStorage(STORAGE_KEYS.step5, step5Trades);
+                safeSetStorage(STORAGE_KEYS.custom, customCompanies);
+
+                updateWatchlistBadges();
+                renderCatalog();
+                openBackupModal();
+
+                const restoredNotesCount = Object.values(incomingNotes).filter(v => (v || "").trim().length > 0).length;
+                showRestoreStatus(true, `Restore Successful! ${incomingWatchlist.length} Watchlist items, ${restoredNotesCount} Notes, aur ${Object.keys(incomingStep4).length} Scorecards load ho gaye.`);
+                showToast("Backup Restored Successfully ✓");
+            } catch (err) {
+                showRestoreStatus(false, "Invalid backup file/text! Kripya sahi .json backup file upload karein.");
+            }
+        }
+
+        function showRestoreStatus(isSuccess, message) {
+            const okEl = document.getElementById("restoreSuccessBanner");
+            const errEl = document.getElementById("restoreErrorBanner");
+            if (isSuccess) {
+                errEl.style.display = "none";
+                okEl.textContent = message;
+                okEl.style.display = "block";
+            } else {
+                okEl.style.display = "none";
+                errEl.textContent = message;
+                errEl.style.display = "block";
+            }
+        }
+
+        // =========================================================================
+        // 9. BULK IMPORT & ADD SINGLE STOCK
+        // =========================================================================
+        function syncAddModalSubCats() {
+            const secId = Number(document.getElementById("addCompSector").value);
+            const meta = getSectorMeta(secId);
+            const subSel = document.getElementById("addCompSubCat");
+            subSel.innerHTML = meta.subCats.map(sc => `<option value="${escapeHtml(sc)}">${escapeHtml(sc)}</option>`).join("");
+        }
+
+        function submitSingleStock() {
+            const name = document.getElementById("addCompName").value.trim();
+            const sectorId = Number(document.getElementById("addCompSector").value);
+            const subCategory = document.getElementById("addCompSubCat").value;
+            const cap = document.getElementById("addCompCap").value;
+            const desc = document.getElementById("addCompDesc").value.trim() || "Added to Nifty 500 tracker";
+
+            if (!name) {
+                showToast("Company ka naam likhein");
+                return;
+            }
+
+            const indices = cap === "Index ETF" ? ["Delivery ETF"] : ["Nifty 500"];
+            customCompanies.push({ name, sectorId, subCategory, cap, indices, desc });
+            safeSetStorage(STORAGE_KEYS.custom, customCompanies);
+
+            document.getElementById("addCompName").value = "";
+            document.getElementById("addCompDesc").value = "";
+            closeModal("addStockModal");
+            renderCatalog();
+            showToast(`Added ${name} ✓`);
+        }
+
+        function runBulkImport() {
+            const raw = (document.getElementById("bulkTextArea").value || "").trim();
+            if (!raw) {
+                showToast("Pehle list paste karein");
+                return;
+            }
+
+            const norm = s => (s || "").replace(/^\s*\d+[\.\)\-\s]+/, "").trim().toLowerCase();
+            const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+            let count = 0;
+
+            lines.forEach(line => {
+                const parts = line.split(",").map(p => p.trim());
+                const name = parts[0];
+                if (!name) return;
+
+                const secHint = norm(parts[1]);
+                const subHint = norm(parts[2]);
+                const capHint = parts[3] || "Mid-Cap";
+                const cap = ["Large-Cap", "Mid-Cap", "Small-Cap", "Index ETF"].includes(capHint) ? capHint : "Mid-Cap";
+
+                let matchedSec = SECTORS_META.find(s => norm(s.label).includes(secHint) || secHint.includes(norm(s.label)));
+                if (!matchedSec) matchedSec = SECTORS_META[0];
+
+                let matchedSub = matchedSec.subCats.find(sc => norm(sc).includes(subHint) || subHint.includes(norm(sc)));
+                if (!matchedSub) matchedSub = matchedSec.subCats[0];
+
+                const indices = cap === "Index ETF" ? ["Delivery ETF"] : ["Nifty 500"];
+                if (!getAllCompanies().some(x => x.name.toLowerCase() === name.toLowerCase())) {
+                    customCompanies.push({
+                        name,
+                        sectorId: matchedSec.sectorId,
+                        subCategory: matchedSub,
+                        cap,
+                        indices,
+                        desc: `${matchedSec.label} • ${matchedSub}`
+                    });
+                    count++;
+                }
+            });
+
+            safeSetStorage(STORAGE_KEYS.custom, customCompanies);
+            document.getElementById("bulkTextArea").value = "";
+            closeModal("bulkImportModal");
+            renderCatalog();
+            showToast(`Imported ${count} Companies ✓`);
+        }
+
+        // =========================================================================
+        // 10. MODAL & CLIPBOARD UTILITIES
+        // =========================================================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add("open");
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove("open");
+        }
+
+        function backdropClose(event, id) {
+            if (event.target && event.target.id === id) {
+                closeModal(id);
+            }
+        }
+
+        function copyToClipboardSafe(text) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+        }
+
+        function escapeHtml(str) {
+            return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function escapeJs(str) {
+            return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        }
+
+        // Boot immediately whether DOMContentLoaded already fired or not
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
