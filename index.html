@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="theme-color" content="#0f172a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -47,7 +47,7 @@
             line-height: 1.5;
             min-height: 100vh;
             overflow-x: hidden;
-            padding-bottom: 76px;
+            padding-bottom: calc(96px + env(safe-area-inset-bottom, 22px));
         }
 
         /* Explicit Dark Color-Scheme & 16px Font on Form Controls to Prevent Mobile Invisible Text & iOS Zoom */
@@ -104,15 +104,15 @@
             padding: 0 14px;
         }
 
-        /* Header */
+        /* Header — Clean Single-Row on Mobile, Full Actions on Desktop */
         header {
             position: sticky;
             top: 0;
             z-index: 40;
-            background: rgba(15, 23, 42, 0.94);
+            background: rgba(15, 23, 42, 0.96);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 10px 0;
+            padding: calc(10px + env(safe-area-inset-top, 0px)) 0 10px;
         }
 
         .header-inner {
@@ -127,12 +127,13 @@
             align-items: center;
             gap: 10px;
             min-width: 0;
+            flex: 1;
         }
 
         .brand-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             background: linear-gradient(135deg, #10b981, #059669);
             color: #052e16;
             display: flex;
@@ -143,8 +144,13 @@
             flex-shrink: 0;
         }
 
+        .brand-text {
+            min-width: 0;
+            flex: 1;
+        }
+
         .brand-title {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
             color: var(--text-primary);
             white-space: nowrap;
@@ -155,17 +161,44 @@
         .brand-sub {
             font-size: 11px;
             color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .header-actions {
-            display: flex;
+        .mobile-count-pill {
+            display: inline-flex;
             align-items: center;
-            gap: 6px;
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--accent);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
             flex-shrink: 0;
         }
 
+        /* Hide Desktop Header Action Buttons on Mobile to Avoid Duplicate Navigation */
+        .header-actions {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 769px) {
+            .header-actions {
+                display: flex;
+            }
+            .mobile-count-pill {
+                display: none;
+            }
+        }
+
         .btn-hdr {
-            padding: 8px 11px;
+            padding: 8px 12px;
             font-size: 12px;
             background: var(--bg-elevated);
             color: var(--text-primary);
@@ -199,24 +232,7 @@
             font-weight: 800;
         }
 
-        /* Info Banner */
-        .info-banner {
-            background: rgba(16, 185, 129, 0.1);
-            border-bottom: 1px solid rgba(16, 185, 129, 0.25);
-            padding: 8px 0;
-            font-size: 12px;
-            color: #a7f3d0;
-        }
-
-        .info-banner-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        /* Filter Panel — Always Visible on Mobile & Desktop */
+        /* Filter Panel */
         .filter-panel {
             background: var(--bg-card);
             border-bottom: 1px solid var(--border-subtle);
@@ -260,7 +276,7 @@
         }
 
         .search-box {
-            flex: 1 1 260px;
+            flex: 1 1 240px;
             position: relative;
         }
 
@@ -316,7 +332,7 @@
 
         /* Cards Grid */
         .main-workspace {
-            padding: 18px 0 30px;
+            padding: 16px 0 32px;
         }
 
         .cards-grid {
@@ -438,27 +454,27 @@
             color: var(--blue);
         }
 
-        /* Sticky Mobile Bottom Navigation Bar */
+        /* Sticky Mobile Bottom Navigation Bar — Generous iPhone Home Indicator Safe-Area Clearance */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             z-index: 45;
-            background: rgba(15, 23, 42, 0.97);
-            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(14px);
             border-top: 1px solid var(--border-subtle);
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            padding: 6px 4px env(safe-area-inset-bottom, 6px);
+            padding: 8px 4px calc(18px + env(safe-area-inset-bottom, 22px));
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 769px) {
             .bottom-nav {
                 display: none;
             }
             html, body {
-                padding-bottom: 16px;
+                padding-bottom: 20px;
             }
         }
 
@@ -469,15 +485,16 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px;
-            padding: 6px 2px;
-            font-size: 10px;
+            gap: 4px;
+            padding: 4px 2px;
+            font-size: 11px;
             font-weight: 600;
             border-radius: 8px;
+            white-space: nowrap;
         }
 
         .nav-item span.ico {
-            font-size: 16px;
+            font-size: 17px;
             line-height: 1;
         }
 
@@ -517,7 +534,7 @@
             max-width: 680px;
             max-height: 90vh;
             overflow-y: auto;
-            padding: 20px;
+            padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 20px));
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
         }
 
@@ -681,7 +698,7 @@
         /* Toast */
         .toast {
             position: fixed;
-            bottom: 84px;
+            bottom: calc(96px + env(safe-area-inset-bottom, 22px));
             left: 50%;
             transform: translateX(-50%);
             background: #10b981;
@@ -701,138 +718,119 @@
         .toast.show {
             opacity: 1;
         }
-
-        .hidden-mobile {
-            display: none;
-        }
-
-        @media (min-width: 640px) {
-            .hidden-mobile {
-                display: inline;
-            }
-        }
     </style>
 </head>
 <body>
 
-    <!-- Top Header -->
+    <!-- Clean Single-Row Mobile Header / Full Action Desktop Header -->
     <header>
         <div class="container header-inner">
             <div class="brand">
                 <div class="brand-icon">₹</div>
-                <div>
+                <div class="brand-text">
                     <div class="brand-title">Share Market Master Guide</div>
-                    <div class="brand-sub" id="universeCounter">11 Sectors • Nifty 500 & Delivery ETFs</div>
+                    <div class="brand-sub" id="universeCounter">11 Sectors • 500+ Stocks &amp; Delivery ETFs</div>
                 </div>
             </div>
 
+            <!-- Compact Count Pill Shown Only on Mobile -->
+            <span class="mobile-count-pill" id="mobileUniversePill">500+ Picks</span>
+
+            <!-- Action Buttons Shown Only on Desktop (> 768px) to Prevent Duplicate Mobile Controls -->
             <div class="header-actions">
                 <button type="button" class="btn-hdr" onclick="openModal('marketGuideModal')">
-                    <span>📘</span><span class="hidden-mobile">Market Guide</span>
+                    <span>📘</span><span>Market Guide</span>
                 </button>
                 <button type="button" class="btn-hdr" onclick="openBackupModal()">
                     <span>💾</span><span>Backup / Restore</span>
                 </button>
                 <button type="button" class="btn-hdr" onclick="openModal('bulkImportModal')">
-                    <span>📥</span><span class="hidden-mobile">Bulk Import</span>
+                    <span>📥</span><span>Bulk Import</span>
                 </button>
                 <button type="button" class="btn-hdr btn-primary" onclick="openWatchlistModal()">
-                    <span>★</span><span class="hidden-mobile">Watchlist</span>
+                    <span>★</span><span>Watchlist</span>
                     <span class="badge-count" id="watchlistBadge">0</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Equity Delivery Info Strip -->
-    <div class="info-banner">
-        <div class="container info-banner-inner">
-            <span><strong>100% Equity Delivery Focus (No F&O):</strong> Sabhi listed stocks aur Index ETFs (<em>NIFTYBEES, SENSEXBEES</em>) Demat mein Delivery par hold kar sakte hain.</span>
-            <button type="button" style="background:transparent;color:#34d399;text-decoration:underline;font-size:12px;padding:0;" onclick="openModal('marketGuideModal')">NSE/BSE & ETF Rules →</button>
-        </div>
-    </div>
-
     <!-- Cascading Filters (Static Pre-Populated + Dynamic JS Sync) -->
     <section class="filter-panel" id="filterSection">
         <div class="container">
             <div class="filter-grid">
-                <!-- 1. Main Sector Dropdown (Pre-populated in HTML so it NEVER appears empty on mobile) -->
+                <!-- 1. Main Sector Dropdown -->
                 <div>
                     <label class="field-label" for="mainSectorSelect">1. Main Sector</label>
                     <select id="mainSectorSelect">
                         <option value="all">All 11 Main Sectors</option>
                         <option value="1">1. Financial Services</option>
-                        <option value="2">2. Healthcare</option>
-                        <option value="3">3. Automobile &amp; Mobility</option>
+                        <option value="2">2. Information Technology</option>
+                        <option value="3">3. Healthcare &amp; Pharmaceuticals</option>
                         <option value="4">4. FMCG (Daily Use)</option>
-                        <option value="5">5. Consumer &amp; Retail</option>
-                        <option value="6">6. IT &amp; Telecom</option>
-                        <option value="7">7. Energy, Power &amp; PSU</option>
-                        <option value="8">8. Infra, Capital Goods &amp; Metals</option>
-                        <option value="9">9. Chemicals &amp; Agri</option>
-                        <option value="10">10. Real Estate &amp; Logistics</option>
-                        <option value="11">11. Index ETFs (Delivery Eligible)</option>
+                        <option value="5">5. Consumer Discretionary &amp; Retail</option>
+                        <option value="6">6. Automobile &amp; Auto Components</option>
+                        <option value="7">7. Capital Goods, Engineering &amp; Defence</option>
+                        <option value="8">8. Metals &amp; Mining</option>
+                        <option value="9">9. Energy, Oil, Gas &amp; Power</option>
+                        <option value="10">10. Chemicals, Fertilisers &amp; Agri-Inputs</option>
+                        <option value="11">11. Infra, Cement, Real Estate, Telecom &amp; ETFs</option>
                     </select>
                 </div>
 
-                <!-- 2. Sub-Category Dropdown (Pre-populated in HTML + Dynamically filtered by Main Sector) -->
+                <!-- 2. Sub-Category Dropdown -->
                 <div>
                     <label class="field-label" for="subCategorySelect">2. Sub-Category</label>
                     <select id="subCategorySelect">
                         <option value="all">All Sub-Categories</option>
                         <optgroup label="1. Financial Services" data-sector="1">
-                            <option value="Banking (Private &amp; PSU)">Banking (Private &amp; PSU)</option>
-                            <option value="NBFC &amp; Loans">NBFC &amp; Loans</option>
-                            <option value="Insurance (Health &amp; Life)">Insurance (Health &amp; Life)</option>
-                            <option value="Capital Markets &amp; Brokers">Capital Markets &amp; Brokers</option>
+                            <option value="Private &amp; PSU Banks">Private &amp; PSU Banks</option>
+                            <option value="NBFCs &amp; Housing/Infra Finance">NBFCs &amp; Housing/Infra Finance</option>
+                            <option value="Insurance, AMC, Exchanges &amp; Fintech">Insurance, AMC, Exchanges &amp; Fintech</option>
                         </optgroup>
-                        <optgroup label="2. Healthcare" data-sector="2">
-                            <option value="Pharma &amp; Medicines">Pharma &amp; Medicines</option>
-                            <option value="Hospitals &amp; Clinics">Hospitals &amp; Clinics</option>
-                            <option value="Diagnostics &amp; Labs">Diagnostics &amp; Labs</option>
+                        <optgroup label="2. Information Technology" data-sector="2">
+                            <option value="IT Services &amp; ER&amp;D">IT Services &amp; ER&amp;D</option>
+                            <option value="Digital &amp; Consumer Tech">Digital &amp; Consumer Tech</option>
                         </optgroup>
-                        <optgroup label="3. Automobile &amp; Mobility" data-sector="3">
-                            <option value="Cars, SUVs &amp; Commercial">Cars, SUVs &amp; Commercial</option>
-                            <option value="2-Wheelers &amp; EVs">2-Wheelers &amp; EVs</option>
-                            <option value="Auto Ancillaries &amp; Tyres">Auto Ancillaries &amp; Tyres</option>
+                        <optgroup label="3. Healthcare &amp; Pharmaceuticals" data-sector="3">
+                            <option value="Pharma Formulations &amp; API">Pharma Formulations &amp; API</option>
+                            <option value="Hospitals, Diagnostics &amp; CRAMS">Hospitals, Diagnostics &amp; CRAMS</option>
                         </optgroup>
                         <optgroup label="4. FMCG (Daily Use)" data-sector="4">
-                            <option value="Household &amp; Personal Care">Household &amp; Personal Care</option>
-                            <option value="Packaged Foods &amp; Staples">Packaged Foods &amp; Staples</option>
-                            <option value="Beverages &amp; Tobacco">Beverages &amp; Tobacco</option>
+                            <option value="Personal Care, Household &amp; Staples">Personal Care, Household &amp; Staples</option>
+                            <option value="Packaged Foods, Beverages, Sugar &amp; Agri-Foods">Packaged Foods, Beverages, Sugar &amp; Agri-Foods</option>
                         </optgroup>
-                        <optgroup label="5. Consumer &amp; Retail" data-sector="5">
-                            <option value="Fashion, Jewellery &amp; Supermarkets">Fashion, Jewellery &amp; Supermarkets</option>
-                            <option value="Mobile &amp; Electronics Stores">Mobile &amp; Electronics Stores</option>
-                            <option value="Home Appliances &amp; Electronics">Home Appliances &amp; Electronics</option>
-                            <option value="Hotels, Tourism &amp; QSR">Hotels, Tourism &amp; QSR</option>
+                        <optgroup label="5. Consumer Discretionary &amp; Retail" data-sector="5">
+                            <option value="Apparel, Jewellery, Retail &amp; Footwear">Apparel, Jewellery, Retail &amp; Footwear</option>
+                            <option value="Paints, Adhesives, Consumer Durables &amp; EMS">Paints, Adhesives, Consumer Durables &amp; EMS</option>
+                            <option value="Hotels, QSR &amp; Media/Leisure">Hotels, QSR &amp; Media/Leisure</option>
                         </optgroup>
-                        <optgroup label="6. IT &amp; Telecom" data-sector="6">
-                            <option value="IT Software &amp; Services">IT Software &amp; Services</option>
-                            <option value="New-Age Tech &amp; Platforms">New-Age Tech &amp; Platforms</option>
-                            <option value="Telecom &amp; Media">Telecom &amp; Media</option>
+                        <optgroup label="6. Automobile &amp; Auto Components" data-sector="6">
+                            <option value="OEMs - PV, CV, 2W/3W &amp; Tractors">OEMs - PV, CV, 2W/3W &amp; Tractors</option>
+                            <option value="Auto Ancillaries, Batteries &amp; Tyres">Auto Ancillaries, Batteries &amp; Tyres</option>
                         </optgroup>
-                        <optgroup label="7. Energy, Power &amp; PSU" data-sector="7">
-                            <option value="Oil, Gas &amp; Refineries">Oil, Gas &amp; Refineries</option>
-                            <option value="Power Generation &amp; Green Energy">Power Generation &amp; Green Energy</option>
-                            <option value="PSU Defence, Railways &amp; Coal">PSU Defence, Railways &amp; Coal</option>
+                        <optgroup label="7. Capital Goods, Engineering &amp; Defence" data-sector="7">
+                            <option value="Heavy Engineering, Electricals &amp; Industrial">Heavy Engineering, Electricals &amp; Industrial</option>
+                            <option value="Aerospace, Defence &amp; Railways">Aerospace, Defence &amp; Railways</option>
+                            <option value="EPC &amp; Construction">EPC &amp; Construction</option>
                         </optgroup>
-                        <optgroup label="8. Infra, Capital Goods &amp; Metals" data-sector="8">
-                            <option value="Infra &amp; Construction">Infra &amp; Construction</option>
+                        <optgroup label="8. Metals &amp; Mining" data-sector="8">
+                            <option value="Steel &amp; Iron Products">Steel &amp; Iron Products</option>
+                            <option value="Non-Ferrous Metals &amp; Mining">Non-Ferrous Metals &amp; Mining</option>
+                        </optgroup>
+                        <optgroup label="9. Energy, Oil, Gas &amp; Power" data-sector="9">
+                            <option value="Oil, Gas &amp; Refining">Oil, Gas &amp; Refining</option>
+                            <option value="Power Generation, Transmission &amp; Renewables">Power Generation, Transmission &amp; Renewables</option>
+                        </optgroup>
+                        <optgroup label="10. Chemicals, Fertilisers &amp; Agri-Inputs" data-sector="10">
+                            <option value="Specialty &amp; Fluorochemicals">Specialty &amp; Fluorochemicals</option>
+                            <option value="Agrochemicals &amp; Fertilisers">Agrochemicals &amp; Fertilisers</option>
+                        </optgroup>
+                        <optgroup label="11. Infra, Cement, Real Estate, Telecom &amp; ETFs" data-sector="11">
                             <option value="Cement &amp; Building Materials">Cement &amp; Building Materials</option>
-                            <option value="Capital Goods &amp; Electricals">Capital Goods &amp; Electricals</option>
-                            <option value="Metals &amp; Mining">Metals &amp; Mining</option>
-                        </optgroup>
-                        <optgroup label="9. Chemicals &amp; Agri" data-sector="9">
-                            <option value="Specialty Chemicals &amp; Adhesives">Specialty Chemicals &amp; Adhesives</option>
-                            <option value="Fertilizers &amp; Agrochemicals">Fertilizers &amp; Agrochemicals</option>
-                        </optgroup>
-                        <optgroup label="10. Real Estate &amp; Logistics" data-sector="10">
-                            <option value="Real Estate &amp; Malls">Real Estate &amp; Malls</option>
-                            <option value="Logistics, Ports &amp; Aviation">Logistics, Ports &amp; Aviation</option>
-                        </optgroup>
-                        <optgroup label="11. Index ETFs (Delivery Eligible)" data-sector="11">
-                            <option value="Nifty, Sensex &amp; Gold Delivery ETFs">Nifty, Sensex &amp; Gold Delivery ETFs</option>
+                            <option value="Real Estate">Real Estate</option>
+                            <option value="Telecom, Ports, Aviation &amp; Logistics">Telecom, Ports, Aviation &amp; Logistics</option>
+                            <option value="Index &amp; Delivery ETFs">Index &amp; Delivery ETFs</option>
                         </optgroup>
                     </select>
                 </div>
@@ -865,7 +863,7 @@
             <!-- Search + Add Stock Row -->
             <div class="search-row">
                 <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="Search stock, ETF, sector (e.g., NIFTYBEES, Tata, Star Health, Bank)...">
+                    <input type="text" id="searchInput" placeholder="Search stock, ticker (e.g., SAIL, NIFTYBEES, Tata, Bank)...">
                     <button type="button" class="clear-search" id="clearSearchBtn" style="display:none;" onclick="clearSearch()">✕</button>
                 </div>
                 <button type="button" class="btn-hdr" style="padding:10px 14px;" onclick="openModal('addStockModal')">+ Add Stock</button>
@@ -895,7 +893,7 @@
         </div>
     </main>
 
-    <!-- Sticky Bottom Navigation Bar (Mobile App Experience) -->
+    <!-- Sticky Bottom Navigation Bar (iPhone Home Indicator Safe-Area Cleared) -->
     <nav class="bottom-nav" aria-label="Mobile Navigation">
         <button type="button" class="nav-item active" onclick="scrollToExplore()">
             <span class="ico">📊</span>
@@ -907,7 +905,7 @@
         </button>
         <button type="button" class="nav-item" onclick="openBackupModal()">
             <span class="ico">💾</span>
-            <span>Backup/Restore</span>
+            <span>Backup</span>
         </button>
         <button type="button" class="nav-item" onclick="openModal('bulkImportModal')">
             <span class="ico">📥</span>
@@ -919,7 +917,7 @@
         </button>
     </nav>
 
-    <!-- 1. BACKUP & RESTORE MODAL (DOWNLOAD + UPLOAD .JSON + PASTE RESTORE) -->
+    <!-- 1. BACKUP & RESTORE MODAL -->
     <div id="backupModal" class="modal-backdrop" onclick="backdropClose(event, 'backupModal')">
         <div class="modal-sheet">
             <div class="modal-header">
@@ -930,13 +928,11 @@
                 <button type="button" class="close-btn" onclick="closeModal('backupModal')">✕</button>
             </div>
 
-            <!-- Live Summary of Saved Data -->
             <div class="box-card">
                 <div style="font-size:12px;font-weight:700;color:var(--text-secondary);">Currently Saved on This Device:</div>
                 <div class="stats-pill-row" id="backupStatsRow"></div>
             </div>
 
-            <!-- Part A: Export / Download Backup -->
             <div class="box-card">
                 <div style="font-size:14px;font-weight:700;margin-bottom:4px;">1. Backup Lein (Save File / Copy)</div>
                 <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Is `.json` file ko download karke Google Drive ya WhatsApp ("Message Yourself") mein save rakhein.</p>
@@ -950,7 +946,6 @@
                 </div>
             </div>
 
-            <!-- Part B: Restore / Upload Backup -->
             <div class="box-card" style="margin-bottom:0;">
                 <div style="font-size:14px;font-weight:700;margin-bottom:4px;">2. Restore Karein (Upload .json File)</div>
                 <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Purani saved `.json` backup file chunein—aapke saare notes aur watchlist turant wapas aa jayenge.</p>
@@ -976,7 +971,7 @@
         </div>
     </div>
 
-    <!-- 2. COMPANY DETAIL MODAL (3 TABS: OVERVIEW/NOTES, STEP 4 DATA, STEP 5 MOCK TRADE) -->
+    <!-- 2. COMPANY DETAIL MODAL -->
     <div id="companyModal" class="modal-backdrop" onclick="backdropClose(event, 'companyModal')">
         <div class="modal-sheet">
             <div class="modal-header">
@@ -995,7 +990,6 @@
                 <button type="button" class="tab-btn" data-tab="tabStep5" onclick="switchCompanyTab('tabStep5')">Step 5: Mock Trade</button>
             </div>
 
-            <!-- Tab 1: Overview & Personal Research Notes -->
             <div id="tabOverview" class="tab-panel active">
                 <div class="box-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
                     <div>
@@ -1014,7 +1008,6 @@
                 </div>
             </div>
 
-            <!-- Tab 2: Step 4 — 5-10 Yr Fundamental Scorecard -->
             <div id="tabStep4" class="tab-panel">
                 <div class="box-card" style="font-size:12px;color:#bae6fd;border-color:rgba(56,189,248,0.35);">
                     <strong>Step 4 Checklist:</strong> Screener.in par pichle 5–10 saal ka data check karke bharein. Achhi company mein Sales/Profit growth 12%+ aur ROE/ROCE 15%+ hota hai.
@@ -1055,7 +1048,6 @@
                 </div>
             </div>
 
-            <!-- Tab 3: Step 5 — Mock Trade Simulator -->
             <div id="tabStep5" class="tab-panel">
                 <div class="box-card" style="font-size:12px;color:#fde68a;border-color:rgba(251,191,36,0.35);">
                     <strong>Step 5 Paper Trade (Delivery):</strong> Virtual entry price, quantity, target aur stop-loss set karke risk/reward practice karein.
@@ -1137,7 +1129,7 @@
             <div class="modal-header">
                 <div>
                     <h2 style="font-size:18px;font-weight:700;">📥 Bulk Import Companies</h2>
-                    <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Nifty 500 ki bachi hui companies ek saath paste karein.</p>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Extra companies ek saath paste karein.</p>
                 </div>
                 <button type="button" class="close-btn" onclick="closeModal('bulkImportModal')">✕</button>
             </div>
@@ -1145,12 +1137,12 @@
             <div class="box-card" style="font-size:12px;color:var(--text-secondary);">
                 Har line mein comma-separated likhein:<br>
                 <code style="color:var(--accent);">Company Name, Main Sector, Sub-Category, Market Cap</code><br>
-                <span style="font-size:11px;color:var(--text-muted);">Example: <code>City Union Bank, Financial Services, Banking (Private &amp; PSU), Small-Cap</code></span>
+                <span style="font-size:11px;color:var(--text-muted);">Example: <code>SAIL (Steel Authority), Metals &amp; Mining, Steel &amp; Iron Products, Large-Cap</code></span>
             </div>
 
             <div class="form-group">
                 <label class="field-label" for="bulkTextArea">Paste Company List:</label>
-                <textarea id="bulkTextArea" rows="6" placeholder="City Union Bank, Financial Services, Banking (Private &amp; PSU), Small-Cap&#10;Gland Pharma, Healthcare, Pharma &amp; Medicines, Mid-Cap"></textarea>
+                <textarea id="bulkTextArea" rows="6" placeholder="Company Name, Main Sector, Sub-Category, Market Cap"></textarea>
             </div>
 
             <div style="display:flex;justify-content:flex-end;gap:8px;">
@@ -1176,16 +1168,16 @@
                     <label class="field-label" for="addCompSector">Main Sector</label>
                     <select id="addCompSector" onchange="syncAddModalSubCats()">
                         <option value="1">1. Financial Services</option>
-                        <option value="2">2. Healthcare</option>
-                        <option value="3">3. Automobile &amp; Mobility</option>
+                        <option value="2">2. Information Technology</option>
+                        <option value="3">3. Healthcare &amp; Pharmaceuticals</option>
                         <option value="4">4. FMCG (Daily Use)</option>
-                        <option value="5">5. Consumer &amp; Retail</option>
-                        <option value="6">6. IT &amp; Telecom</option>
-                        <option value="7">7. Energy, Power &amp; PSU</option>
-                        <option value="8">8. Infra, Capital Goods &amp; Metals</option>
-                        <option value="9">9. Chemicals &amp; Agri</option>
-                        <option value="10">10. Real Estate &amp; Logistics</option>
-                        <option value="11">11. Index ETFs (Delivery Eligible)</option>
+                        <option value="5">5. Consumer Discretionary &amp; Retail</option>
+                        <option value="6">6. Automobile &amp; Auto Components</option>
+                        <option value="7">7. Capital Goods, Engineering &amp; Defence</option>
+                        <option value="8">8. Metals &amp; Mining</option>
+                        <option value="9">9. Energy, Oil, Gas &amp; Power</option>
+                        <option value="10">10. Chemicals, Fertilisers &amp; Agri-Inputs</option>
+                        <option value="11">11. Infra, Cement, Real Estate, Telecom &amp; ETFs</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -1215,24 +1207,53 @@
         </div>
     </div>
 
-    <!-- 6. MARKET GUIDE MODAL -->
+    <!-- 6. MARKET GUIDE & RULES MODAL (CONTAINS ALL EDUCATIONAL DOCS & DELIVERY RULES) -->
     <div id="marketGuideModal" class="modal-backdrop" onclick="backdropClose(event, 'marketGuideModal')">
         <div class="modal-sheet">
             <div class="modal-header">
-                <h2 style="font-size:18px;font-weight:700;">📘 Share Market &amp; Equity Delivery Guide</h2>
+                <div>
+                    <h2 style="font-size:18px;font-weight:700;">📘 Share Market &amp; Equity Delivery Guide</h2>
+                    <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">NSE/BSE Rules, Index ETFs, 100% Equity Delivery Focus &amp; Study Roadmap</p>
+                </div>
                 <button type="button" class="close-btn" onclick="closeModal('marketGuideModal')">✕</button>
             </div>
+
+            <!-- Moved from Main Screen into Guide Modal as Requested -->
+            <div class="box-card" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.4);">
+                <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px;">100% Equity Delivery Focus (No F&amp;O)</div>
+                <p style="font-size:12px;color:#d1fae5;">Sabhi listed stocks aur Index ETFs (<em>NIFTYBEES, SENSEXBEES, BANKBEES, GOLDBEES</em>) aap apne Demat account mein <strong>Delivery (CNC)</strong> par kharid kar jitne saal chahein hold kar sakte hain—bina kisi expiry ya leverage risk ke.</p>
+            </div>
+
             <div class="box-card">
                 <div style="font-size:14px;font-weight:700;margin-bottom:4px;">1. NSE aur BSE Kya Hain?</div>
-                <p style="font-size:12px;color:var(--text-secondary);"><strong>NSE</strong> aur <strong>BSE</strong> Bharat ke do stock exchanges hain. Ek hi company dono jagah listed hoti hai—aap kisi bhi exchange se Delivery par share kharid sakte hain. (BSE Ltd khud ek listed share bhi hai).</p>
+                <p style="font-size:12px;color:var(--text-secondary);"><strong>NSE (National Stock Exchange)</strong> aur <strong>BSE (Bombay Stock Exchange)</strong> Bharat ke do mukhya stock exchanges hain. Ek hi company dono jagah listed hoti hai—aap kisi bhi exchange se Delivery par share kharid sakte hain. (BSE Ltd khud ek listed share bhi hai).</p>
             </div>
+
             <div class="box-card">
                 <div style="font-size:14px;font-weight:700;margin-bottom:4px;">2. Sensex 30, Nifty 50 aur Nifty 500</div>
-                <p style="font-size:12px;color:var(--text-secondary);"><strong>Sensex 30</strong> = BSE ki top 30 companies.<br><strong>Nifty 50</strong> = NSE ki top 50 companies.<br><strong>Nifty 500</strong> = Top 500 companies (100 Large + 150 Mid + 250 Small Cap) = Poore Indian market ka 90%+ hissa.</p>
+                <p style="font-size:12px;color:var(--text-secondary);">
+                    • <strong>Sensex 30:</strong> BSE ki top 30 sabse badi aur bharosemand companies.<br>
+                    • <strong>Nifty 50:</strong> NSE ki top 50 market-leader companies.<br>
+                    • <strong>Nifty 500:</strong> Top 500 companies (100 Large-Cap + 150 Mid-Cap + 250 Small-Cap) jo poore Indian share market ka 90%+ hissa cover karti hain.
+                </p>
             </div>
-            <div class="box-card" style="margin-bottom:0;border-color:rgba(16,185,129,0.4);">
-                <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px;">3. Equity Delivery (CNC) vs F&amp;O</div>
-                <p style="font-size:12px;color:var(--text-secondary);">Seedhe Nifty/Sensex index sirf F&amp;O mein trade hota hai (jise hum avoid kar rahe hain). Delivery mein aap:<br>• Kisi bhi <strong>Nifty 500 company</strong> ka share kharid kar jitne saal chahe hold kar sakte hain.<br>• Ya <strong>Index ETFs</strong> (jaise <em>NIFTYBEES</em>, <em>SENSEXBEES</em>, <em>MONIFTY500</em>) kharid kar ek hi share mein poora index delivery par le sakte hain.</p>
+
+            <div class="box-card">
+                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">3. Index ETFs (Delivery Eligible) Kaise Kaam Karte Hain?</div>
+                <p style="font-size:12px;color:var(--text-secondary);">Seedhe Nifty ya Sensex index mein trade sirf F&amp;O (Futures &amp; Options) mein hota hai, jise hum avoid kar rahe hain. Uska safe Delivery alternative <strong>Index ETFs</strong> hain:<br>
+                    • <strong>NIFTYBEES:</strong> 1 share mein Nifty 50 ki sabhi 50 companies.<br>
+                    • <strong>SENSEXBEES:</strong> 1 share mein Sensex ki 30 companies.<br>
+                    • <strong>MID150BEES / GOLDBEES / SILVERBEES:</strong> Midcap, Gold aur Silver ko Demat mein Delivery par rakhne ke liye.
+                </p>
+            </div>
+
+            <div class="box-card" style="margin-bottom:0;">
+                <div style="font-size:14px;font-weight:700;color:var(--blue);margin-bottom:4px;">4. Aapka 5-Step Stock Study Workflow</div>
+                <p style="font-size:12px;color:var(--text-secondary);">
+                    <strong>Step 1–3:</strong> Sector aur Sub-Category samajh kar achhi companies ko <strong>Watchlist (★)</strong> mein shortlist karein.<br>
+                    <strong>Step 4:</strong> Company card khol kar <strong>5–10 Yr Data</strong> tab mein Screener.in ke Sales Growth, Profit Growth, ROE/ROCE aur Debt-to-Equity bharein.<br>
+                    <strong>Step 5:</strong> <strong>Mock Trade</strong> tab mein virtual entry, target aur stop-loss set karke risk-reward practice karein.
+                </p>
             </div>
         </div>
     </div>
@@ -1242,7 +1263,7 @@
 
     <script>
         // =========================================================================
-        // 1. SAFE LOCALSTORAGE HELPERS (Prevents mobile private-mode / JSON crashes)
+        // 1. SAFE LOCALSTORAGE HELPERS
         // =========================================================================
         function safeGetStorage(key, fallback) {
             try {
@@ -1267,332 +1288,638 @@
         }
 
         // =========================================================================
-        // 2. MASTER SECTOR & NIFTY 500 + DELIVERY ETF DATABASE (11 SECTORS)
+        // 2. COMPLETE 500+ NSE/BSE STOCKS & INDEX ETFS DATABASE (INCLUDING SAIL)
         // =========================================================================
         const SECTORS_META = [
-            { sectorId: 1, name: "1. Financial Services", label: "Financial Services", subCats: ["Banking (Private & PSU)", "NBFC & Loans", "Insurance (Health & Life)", "Capital Markets & Brokers"] },
-            { sectorId: 2, name: "2. Healthcare", label: "Healthcare", subCats: ["Pharma & Medicines", "Hospitals & Clinics", "Diagnostics & Labs"] },
-            { sectorId: 3, name: "3. Automobile & Mobility", label: "Automobile & Mobility", subCats: ["Cars, SUVs & Commercial", "2-Wheelers & EVs", "Auto Ancillaries & Tyres"] },
-            { sectorId: 4, name: "4. FMCG (Daily Use)", label: "FMCG (Daily Use)", subCats: ["Household & Personal Care", "Packaged Foods & Staples", "Beverages & Tobacco"] },
-            { sectorId: 5, name: "5. Consumer & Retail", label: "Consumer & Retail", subCats: ["Fashion, Jewellery & Supermarkets", "Mobile & Electronics Stores", "Home Appliances & Electronics", "Hotels, Tourism & QSR"] },
-            { sectorId: 6, name: "6. IT & Telecom", label: "IT & Telecom", subCats: ["IT Software & Services", "New-Age Tech & Platforms", "Telecom & Media"] },
-            { sectorId: 7, name: "7. Energy, Power & PSU", label: "Energy, Power & PSU", subCats: ["Oil, Gas & Refineries", "Power Generation & Green Energy", "PSU Defence, Railways & Coal"] },
-            { sectorId: 8, name: "8. Infra, Capital Goods & Metals", label: "Infra, Capital Goods & Metals", subCats: ["Infra & Construction", "Cement & Building Materials", "Capital Goods & Electricals", "Metals & Mining"] },
-            { sectorId: 9, name: "9. Chemicals & Agri", label: "Chemicals & Agri", subCats: ["Specialty Chemicals & Adhesives", "Fertilizers & Agrochemicals"] },
-            { sectorId: 10, name: "10. Real Estate & Logistics", label: "Real Estate & Logistics", subCats: ["Real Estate & Malls", "Logistics, Ports & Aviation"] },
-            { sectorId: 11, name: "11. Index ETFs (Delivery Eligible)", label: "Index ETFs (Delivery Eligible)", subCats: ["Nifty, Sensex & Gold Delivery ETFs"] }
+            { sectorId: 1, name: "1. Financial Services", label: "Financial Services", subCats: ["Private & PSU Banks", "NBFCs & Housing/Infra Finance", "Insurance, AMC, Exchanges & Fintech"] },
+            { sectorId: 2, name: "2. Information Technology", label: "Information Technology", subCats: ["IT Services & ER&D", "Digital & Consumer Tech"] },
+            { sectorId: 3, name: "3. Healthcare & Pharmaceuticals", label: "Healthcare & Pharmaceuticals", subCats: ["Pharma Formulations & API", "Hospitals, Diagnostics & CRAMS"] },
+            { sectorId: 4, name: "4. FMCG (Daily Use)", label: "FMCG (Daily Use)", subCats: ["Personal Care, Household & Staples", "Packaged Foods, Beverages, Sugar & Agri-Foods"] },
+            { sectorId: 5, name: "5. Consumer Discretionary & Retail", label: "Consumer Discretionary & Retail", subCats: ["Apparel, Jewellery, Retail & Footwear", "Paints, Adhesives, Consumer Durables & EMS", "Hotels, QSR & Media/Leisure"] },
+            { sectorId: 6, name: "6. Automobile & Auto Components", label: "Automobile & Auto Components", subCats: ["OEMs - PV, CV, 2W/3W & Tractors", "Auto Ancillaries, Batteries & Tyres"] },
+            { sectorId: 7, name: "7. Capital Goods, Engineering & Defence", label: "Capital Goods, Engineering & Defence", subCats: ["Heavy Engineering, Electricals & Industrial", "Aerospace, Defence & Railways", "EPC & Construction"] },
+            { sectorId: 8, name: "8. Metals & Mining", label: "Metals & Mining", subCats: ["Steel & Iron Products", "Non-Ferrous Metals & Mining"] },
+            { sectorId: 9, name: "9. Energy, Oil, Gas & Power", label: "Energy, Oil, Gas & Power", subCats: ["Oil, Gas & Refining", "Power Generation, Transmission & Renewables"] },
+            { sectorId: 10, name: "10. Chemicals, Fertilisers & Agri-Inputs", label: "Chemicals, Fertilisers & Agri-Inputs", subCats: ["Specialty & Fluorochemicals", "Agrochemicals & Fertilisers"] },
+            { sectorId: 11, name: "11. Infra, Cement, Real Estate, Telecom & ETFs", label: "Infra, Cement, Real Estate, Telecom & ETFs", subCats: ["Cement & Building Materials", "Real Estate", "Telecom, Ports, Aviation & Logistics", "Index & Delivery ETFs"] }
         ];
 
         const SUBCAT_DESCRIPTIONS = {
-            "Banking (Private & PSU)": "Savings accounts, home loans, corporate banking aur government PSU banks.",
-            "NBFC & Loans": "Consumer durable EMIs, gold loans, vehicle finance aur housing finance.",
-            "Insurance (Health & Life)": "Medical/health bima (Star Health), life insurance (LIC, SBI Life) aur motor bima.",
-            "Capital Markets & Brokers": "Stock exchanges (BSE), demat depositories (CDSL), brokers aur mutual fund AMCs.",
-            "Pharma & Medicines": "Dawaiyan, generic tablets, vaccines aur active pharmaceutical ingredients (API).",
-            "Hospitals & Clinics": "Multi-specialty hospitals, surgery centers aur healthcare chains.",
-            "Diagnostics & Labs": "Blood tests, MRI/CT scans aur preventive health checkup labs.",
-            "Cars, SUVs & Commercial": "Passenger cars, SUVs, electric cars, tractors aur heavy trucks.",
-            "2-Wheelers & EVs": "Motorcycles, scooters aur electric two-wheelers.",
-            "Auto Ancillaries & Tyres": "Gaadiyon ke tyres, batteries, wiring aur precision engine components.",
-            "Household & Personal Care": "Sabun, shampoo, toothpaste, hair oil, detergent aur daily personal care.",
-            "Packaged Foods & Staples": "Biscuits, noodles, namkeen, atta, cooking oil aur chai/coffee.",
-            "Beverages & Tobacco": "Cold drinks, juices, breweries/spirits aur tobacco products.",
-            "Fashion, Jewellery & Supermarkets": "Sona-chandi (Tanishq), kapdon ke stores (Zudio), footwear aur supermarkets (DMart).",
-            "Mobile & Electronics Stores": "Smartphones, laptops, TV aur appliances bechne wale retail showrooms & distributors.",
-            "Home Appliances & Electronics": "Mobile phones, AC, fridge, fans aur LED lights banane wali companies.",
-            "Hotels, Tourism & QSR": "Luxury & budget hotels (Taj, Lemon Tree), tourism aur QSR/Food delivery (Dominos, Zomato).",
-            "IT Software & Services": "Global software exports, cloud computing, cybersecurity aur AI services.",
-            "New-Age Tech & Platforms": "E-commerce (Nykaa), online jobs (Naukri) aur fintech platforms.",
-            "Telecom & Media": "Mobile 4G/5G networks, fiber broadband, mobile towers aur media broadcasting.",
-            "Oil, Gas & Refineries": "Crude oil exploration, petrol/diesel pumps aur city CNG/PNG pipelines.",
-            "Power Generation & Green Energy": "Bijli generation, transmission grid, solar parks aur wind energy.",
-            "PSU Defence, Railways & Coal": "Fighter jets (HAL), radars (BEL), warships, railway infra (IRFC/RVNL) aur coal PSUs.",
-            "Infra & Construction": "Expressways, bridges, airports aur mega civil infrastructure projects.",
-            "Cement & Building Materials": "Cement, wall paints, tiles aur plumbing PVC pipes.",
-            "Capital Goods & Electricals": "Industrial automation, transformers, turbines aur power cables.",
-            "Metals & Mining": "Steel, aluminium, copper, zinc aur iron ore mining.",
-            "Specialty Chemicals & Adhesives": "Fevicol adhesives, fluorochemicals aur industrial specialty chemicals.",
-            "Fertilizers & Agrochemicals": "Kheti ki khaad (fertilizers) aur crop protection agrochemicals.",
-            "Real Estate & Malls": "Residential flats, townships, IT parks aur shopping malls.",
-            "Logistics, Ports & Aviation": "Airlines (IndiGo), sea ports (Adani Ports), container trains aur courier delivery.",
-            "Nifty, Sensex & Gold Delivery ETFs": "Ek hi share kharid kar poore Sensex 30, Nifty 50, Nifty 500 ya Gold mein Delivery par invest karein."
+            "Private & PSU Banks": "Savings accounts, home & corporate loans, private sector banks aur government PSU banks.",
+            "NBFCs & Housing/Infra Finance": "Consumer EMI loans, gold loans, vehicle finance, housing finance aur power/railway lenders.",
+            "Insurance, AMC, Exchanges & Fintech": "Life & health insurance, mutual fund AMCs, stock exchanges (BSE/MCX), CDSL aur fintech platforms.",
+            "IT Services & ER&D": "Global software exports, cloud, AI, engineering R&D aur enterprise tech products.",
+            "Digital & Consumer Tech": "Food delivery, quick commerce, online classifieds, travel portals aur e-commerce logistics.",
+            "Pharma Formulations & API": "Branded & generic medicines, vaccines, injectables aur Active Pharmaceutical Ingredients (API).",
+            "Hospitals, Diagnostics & CRAMS": "Multi-specialty hospitals, pathology/radiology diagnostic labs aur contract pharma research.",
+            "Personal Care, Household & Staples": "Sabun, shampoo, toothpaste, hair oil, detergent, grooming aur daily household essentials.",
+            "Packaged Foods, Beverages, Sugar & Agri-Foods": "Biscuits, noodles, packaged staples, beverages, breweries, sugar aur basmati rice.",
+            "Apparel, Jewellery, Retail & Footwear": "Supermarkets (DMart), fashion retail (Zudio), gold jewellery (Titan/Kalyan) aur footwear.",
+            "Paints, Adhesives, Consumer Durables & EMS": "Wall paints, Fevicol adhesives, wires/cables, AC/fans aur contract electronics manufacturing (EMS).",
+            "Hotels, QSR & Media/Leisure": "Luxury & business hotels, pizza/burger QSR chains, multiplexes aur media broadcasters.",
+            "OEMs - PV, CV, 2W/3W & Tractors": "Passenger cars, SUVs, electric vehicles, trucks, buses, 2-wheelers aur tractors.",
+            "Auto Ancillaries, Batteries & Tyres": "Tyres, car/EV batteries, auto lighting, bearings, forgings aur precision EV components.",
+            "Heavy Engineering, Electricals & Industrial": "Industrial automation, turbines, transformers, wind turbines, pumps aur abrasives.",
+            "Aerospace, Defence & Railways": "Fighter jets, warships, missiles, defence electronics, railway wagons aur rail PSU infra.",
+            "EPC & Construction": "Highways, expressways, bridges, industrial EPC projects aur paper/packaging.",
+            "Steel & Iron Products": "Integrated steelmakers (SAIL, Tata Steel, JSW Steel), stainless steel, pipes aur graphite electrodes.",
+            "Non-Ferrous Metals & Mining": "Aluminium, copper, zinc, coal mining (Coal India), iron ore (NMDC) aur metal recycling.",
+            "Oil, Gas & Refining": "Crude oil exploration, petrol/diesel refineries, city CNG/PNG gas pipelines aur lubricants.",
+            "Power Generation, Transmission & Renewables": "Thermal, hydro, solar & wind power generation, national grid transmission aur power exchanges.",
+            "Specialty & Fluorochemicals": "Fluorochemicals, refrigerant gases, amines, carbon black aur specialty industrial chemicals.",
+            "Agrochemicals & Fertilisers": "Crop protection pesticides, seeds aur urea/phosphate fertilisers.",
+            "Cement & Building Materials": "Cement manufacturers, PVC/CPVC plumbing pipes, ceramic tiles, sanitaryware aur plywood.",
+            "Real Estate": "Residential townships, luxury housing, IT commercial parks aur shopping malls.",
+            "Telecom, Ports, Aviation & Logistics": "5G telecom operators, mobile towers, seaports, airlines (IndiGo) aur cargo logistics.",
+            "Index & Delivery ETFs": "Ek hi share kharid kar poore Nifty 50, Sensex 30, Bank Nifty, Gold ya Silver mein Delivery par invest karein."
         };
 
-        const BASE_COMPANIES = [
-            // 1. Financial Services
-            { name: "HDFC Bank", ticker: "HDFCBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest private sector bank" },
-            { name: "ICICI Bank", ticker: "ICICIBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Leading private retail & corporate bank" },
-            { name: "State Bank of India (SBI)", ticker: "SBIN", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest public sector (PSU) bank" },
-            { name: "Kotak Mahindra Bank", ticker: "KOTAKBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Private banking & wealth management" },
-            { name: "Axis Bank", ticker: "AXISBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Large private retail & corporate lender" },
-            { name: "IndusInd Bank", ticker: "INDUSINDBK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Vehicle finance & commercial banking" },
-            { name: "Bank of Baroda", ticker: "BANKBARODA", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Major PSU bank with global network" },
-            { name: "Punjab National Bank (PNB)", ticker: "PNB", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Major government-owned PSU bank" },
-            { name: "Canara Bank", ticker: "CANBK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Large PSU retail & corporate bank" },
-            { name: "Union Bank of India", ticker: "UNIONBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pan-India public sector bank" },
-            { name: "Indian Bank", ticker: "INDIANB", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Profitable South India PSU bank" },
-            { name: "Federal Bank", ticker: "FEDERALBNK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Leading regional private bank" },
-            { name: "AU Small Finance Bank", ticker: "AUBANK", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest small finance bank" },
-            { name: "IDFC First Bank", ticker: "IDFCFIRSTB", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Fast-growing retail private bank" },
-            { name: "Karur Vysya Bank", ticker: "KARURVYSYA", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Strong South India private bank" },
-            { name: "City Union Bank", ticker: "CUB", sectorId: 1, subCategory: "Banking (Private & PSU)", cap: "Small-Cap", indices: ["Nifty 500"], desc: "MSME & trader-focused private bank" },
+        const SENSEX_TICKERS = new Set([
+            "HDFCBANK","ICICIBANK","SBIN","KOTAKBANK","AXISBANK","INDUSINDBK","BAJFINANCE","BAJAJFINSV",
+            "TCS","INFY","HCLTECH","TECHM","ETERNAL","SUNPHARMA","HINDUNILVR","ITC","NESTLEIND",
+            "TITAN","ASIANPAINT","MARUTI","M&M","TATAMOTORS","LT","BEL","TATASTEEL","JSWSTEEL",
+            "RELIANCE","NTPC","POWERGRID","ULTRACEMCO","BHARTIARTL","ADANIPORTS","INDIGO"
+        ]);
 
-            { name: "Bajaj Finance", ticker: "BAJFINANCE", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest consumer EMI & retail NBFC" },
-            { name: "Bajaj Finserv", ticker: "BAJAJFINSV", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Holding firm for Bajaj Finance & Insurance" },
-            { name: "Jio Financial Services", ticker: "JIOFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Reliance-backed digital lending & AMC" },
-            { name: "Shriram Finance", ticker: "SHRIRAMFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Commercial vehicle & MSME loans" },
-            { name: "Cholamandalam Investment", ticker: "CHOLAFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Vehicle & home finance leader" },
-            { name: "Bajaj Housing Finance", ticker: "BAJAJHFL", sectorId: 1, subCategory: "NBFC & Loans", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Prime residential home loans" },
-            { name: "Muthoot Finance", ticker: "MUTHOOTFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest gold loan company" },
-            { name: "LIC Housing Finance", ticker: "LICHSGFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Major salaried home loan lender" },
-            { name: "Sundaram Finance", ticker: "SUNDARMFIN", sectorId: 1, subCategory: "NBFC & Loans", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Trusted South India vehicle finance" },
-            { name: "Manappuram Finance", ticker: "MANAPPURAM", sectorId: 1, subCategory: "NBFC & Loans", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Gold loans & microfinance" },
-            { name: "Aavas Financiers", ticker: "AAVAS", sectorId: 1, subCategory: "NBFC & Loans", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Semi-urban self-employed home loans" },
+        const NIFTY50_TICKERS = new Set([
+            ...SENSEX_TICKERS,
+            "SHRIRAMFIN","JIOFIN","SBILIFE","HDFCLIFE","WIPRO","CIPLA","DRREDDY","APOLLOHOSP","MAXHEALTH",
+            "TATACONSUM","TRENT","BAJAJ-AUTO","EICHERMOT","HEROMOTOCO","COALINDIA","HINDALCO","ONGC",
+            "GRASIM","ADANIENT","BSE"
+        ]);
 
-            { name: "LIC of India", ticker: "LICI", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's largest life insurer (PSU)" },
-            { name: "SBI Life Insurance", ticker: "SBILIFE", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Top private life insurance company" },
-            { name: "HDFC Life Insurance", ticker: "HDFCLIFE", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Leading private life & pension insurer" },
-            { name: "ICICI Lombard General", ticker: "ICICIGI", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Top private motor, health & general insurer" },
-            { name: "ICICI Prudential Life", ticker: "ICICIPRULI", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Life insurance & retirement plans" },
-            { name: "Star Health Insurance", ticker: "STARHEALTH", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest standalone health insurer" },
-            { name: "Max Financial Services", ticker: "MFSL", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Parent of Axis Max Life Insurance" },
-            { name: "Niva Bupa Health Insurance", ticker: "NIVABUPA", sectorId: 1, subCategory: "Insurance (Health & Life)", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Retail health & medical insurance" },
+        // Compact tuples: [sectorId, subCategory, cap, ticker, companyName, desc]
+        const RAW_STOCK_TUPLES = [
+            // ================= 1. FINANCIAL SERVICES =================
+            // Private & PSU Banks
+            [1,"Private & PSU Banks","Large-Cap","HDFCBANK","HDFC Bank","India's largest private sector bank"],
+            [1,"Private & PSU Banks","Large-Cap","ICICIBANK","ICICI Bank","Leading private retail & corporate bank"],
+            [1,"Private & PSU Banks","Large-Cap","SBIN","State Bank of India (SBI)","India's largest public sector (PSU) bank"],
+            [1,"Private & PSU Banks","Large-Cap","KOTAKBANK","Kotak Mahindra Bank","Private banking & wealth management"],
+            [1,"Private & PSU Banks","Large-Cap","AXISBANK","Axis Bank","Large private retail & corporate lender"],
+            [1,"Private & PSU Banks","Large-Cap","INDUSINDBK","IndusInd Bank","Vehicle finance & commercial banking"],
+            [1,"Private & PSU Banks","Large-Cap","BANKBARODA","Bank of Baroda","Major PSU bank with global network"],
+            [1,"Private & PSU Banks","Large-Cap","PNB","Punjab National Bank (PNB)","Major government-owned PSU bank"],
+            [1,"Private & PSU Banks","Large-Cap","CANBK","Canara Bank","Large PSU retail & corporate bank"],
+            [1,"Private & PSU Banks","Mid-Cap","UNIONBANK","Union Bank of India","Pan-India public sector bank"],
+            [1,"Private & PSU Banks","Mid-Cap","IDFCFIRSTB","IDFC First Bank","Fast-growing retail private bank"],
+            [1,"Private & PSU Banks","Mid-Cap","FEDERALBNK","Federal Bank","Leading regional private bank"],
+            [1,"Private & PSU Banks","Mid-Cap","AUBANK","AU Small Finance Bank","India's largest small finance bank"],
+            [1,"Private & PSU Banks","Mid-Cap","INDIANB","Indian Bank","Profitable South India PSU bank"],
+            [1,"Private & PSU Banks","Mid-Cap","IOB","Indian Overseas Bank","Public sector commercial bank"],
+            [1,"Private & PSU Banks","Mid-Cap","MAHABANK","Bank of Maharashtra","West India focused PSU bank"],
+            [1,"Private & PSU Banks","Mid-Cap","UCOBANK","UCO Bank","East India headquartered PSU bank"],
+            [1,"Private & PSU Banks","Mid-Cap","CENTRALBK","Central Bank of India","Pan-India public sector bank"],
+            [1,"Private & PSU Banks","Mid-Cap","YESBANK","Yes Bank","Private commercial & retail bank"],
+            [1,"Private & PSU Banks","Small-Cap","BANDHANBNK","Bandhan Bank","Micro-banking & East India lender"],
+            [1,"Private & PSU Banks","Small-Cap","RBLBANK","RBL Bank","Private retail & credit card bank"],
+            [1,"Private & PSU Banks","Small-Cap","KARURVYSYA","Karur Vysya Bank","Strong South India private bank"],
+            [1,"Private & PSU Banks","Small-Cap","CUB","City Union Bank","MSME & trader-focused private bank"],
+            [1,"Private & PSU Banks","Small-Cap","J&KBANK","Jammu & Kashmir Bank","Leading bank in J&K and Ladakh"],
+            [1,"Private & PSU Banks","Small-Cap","SOUTHBANK","South Indian Bank","Kerala-based private sector bank"],
+            [1,"Private & PSU Banks","Small-Cap","CSBBANK","CSB Bank","Gold loan & SME focused private bank"],
+            [1,"Private & PSU Banks","Small-Cap","DCBBANK","DCB Bank","Retail & MSME private bank"],
+            [1,"Private & PSU Banks","Small-Cap","EQUITASBNK","Equitas Small Finance Bank","Small business & vehicle finance bank"],
+            [1,"Private & PSU Banks","Small-Cap","UJJIVANSFB","Ujjivan Small Finance Bank","Affordable housing & micro-lending"],
 
-            { name: "BSE Ltd", ticker: "BSE", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Asia's oldest listed stock exchange" },
-            { name: "HDFC AMC", ticker: "HDFCAMC", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Top mutual fund asset manager" },
-            { name: "Nippon Life India AMC", ticker: "NAM-INDIA", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Mutual fund & Nippon BEES ETF manager" },
-            { name: "CDSL", ticker: "CDSL", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Leading demat share depository" },
-            { name: "Angel One", ticker: "ANGELONE", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Leading retail stock broker" },
-            { name: "Motilal Oswal Financial", ticker: "MOTILALOFS", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Broking, wealth & asset management" },
-            { name: "MCX", ticker: "MCX", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Gold, silver & crude oil exchange" },
-            { name: "CAMS", ticker: "CAMS", sectorId: 1, subCategory: "Capital Markets & Brokers", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Mutual fund transfer agency" },
+            // NBFCs & Housing/Infra Finance
+            [1,"NBFCs & Housing/Infra Finance","Large-Cap","BAJFINANCE","Bajaj Finance","India's largest consumer EMI & retail NBFC"],
+            [1,"NBFCs & Housing/Infra Finance","Large-Cap","BAJAJFINSV","Bajaj Finserv","Holding firm for Bajaj Finance & Insurance"],
+            [1,"NBFCs & Housing/Infra Finance","Large-Cap","JIOFIN","Jio Financial Services","Reliance-backed digital lending & AMC"],
+            [1,"NBFCs & Housing/Infra Finance","Large-Cap","SHRIRAMFIN","Shriram Finance","Commercial vehicle & MSME loans"],
+            [1,"NBFCs & Housing/Infra Finance","Large-Cap","CHOLAFIN","Cholamandalam Investment","Vehicle & home finance leader"],
+            [1,"NBFCs & Housing/Infra Finance","Large-Cap","PFC","Power Finance Corp (PFC)","Power sector infrastructure lender (PSU)"],
+            [1,"NBFCs & Housing/Infra Finance","Large-Cap","RECLTD","REC Ltd","Electrification & green energy lender (PSU)"],
+            [1,"NBFCs & Housing/Infra Finance","Large-Cap","IRFC","IRFC","Indian Railways financing arm (PSU)"],
+            [1,"NBFCs & Housing/Infra Finance","Large-Cap","BAJAJHLDNG","Bajaj Holdings & Investment","Core investment company of Bajaj Group"],
+            [1,"NBFCs & Housing/Infra Finance","Mid-Cap","MUTHOOTFIN","Muthoot Finance","India's largest gold loan company"],
+            [1,"NBFCs & Housing/Infra Finance","Mid-Cap","HUDCO","HUDCO","Housing & urban infrastructure PSU lender"],
+            [1,"NBFCs & Housing/Infra Finance","Mid-Cap","LICHSGFIN","LIC Housing Finance","Major salaried home loan lender"],
+            [1,"NBFCs & Housing/Infra Finance","Mid-Cap","SUNDARMFIN","Sundaram Finance","Trusted South India vehicle finance"],
+            [1,"NBFCs & Housing/Infra Finance","Mid-Cap","M&MFIN","Mahindra & Mahindra Financial","Rural vehicle & tractor finance"],
+            [1,"NBFCs & Housing/Infra Finance","Mid-Cap","LTF","L&T Finance","Retail & rural consumer finance NBFC"],
+            [1,"NBFCs & Housing/Infra Finance","Mid-Cap","POONAWALLA","Poonawalla Fincorp","Consumer & MSME digital NBFC"],
+            [1,"NBFCs & Housing/Infra Finance","Mid-Cap","CHOLAHLDNG","Cholamandalam Financial Holdings","Holding company for Chola Finance & Insurance"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","MANAPPURAM","Manappuram Finance","Gold loans & microfinance"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","PNBHOUSING","PNB Housing Finance","Retail & affordable home loans"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","CANFINHOME","Can Fin Homes","Salaried housing finance lender"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","AAVAS","Aavas Financiers","Semi-urban self-employed home loans"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","APTUS","Aptus Value Housing Finance","South India affordable home loans"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","HOMEFIRST","Home First Finance","Tech-driven affordable housing finance"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","SBFC","SBFC Finance","MSME & gold loan NBFC"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","CREDITACC","CreditAccess Grameen","India's largest microfinance NBFC"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","IIFL","IIFL Finance","Gold, home & business loan NBFC"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","JMFINANCIL","JM Financial","Investment banking & credit NBFC"],
+            [1,"NBFCs & Housing/Infra Finance","Small-Cap","EDELWEISS","Edelweiss Financial Services","Credit, asset reconstruction & insurance"],
 
-            // 2. Healthcare
-            { name: "Sun Pharmaceutical", ticker: "SUNPHARMA", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 pharma & specialty medicine firm" },
-            { name: "Cipla", ticker: "CIPLA", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Respiratory & chronic care medicines" },
-            { name: "Dr. Reddy's Laboratories", ticker: "DRREDDY", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Global generic medicines & APIs" },
-            { name: "Divi's Laboratories", ticker: "DIVISLAB", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "World leader in API raw materials" },
-            { name: "Mankind Pharma", ticker: "MANKIND", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Domestic medicines & consumer health" },
-            { name: "Torrent Pharmaceuticals", ticker: "TORNTPHARM", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Branded cardiac & neuro medicines" },
-            { name: "Zydus Lifesciences", ticker: "ZYDUSLIFE", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Formulations, vaccines & wellness" },
-            { name: "Lupin", ticker: "LUPIN", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India & US generic pharmaceuticals" },
-            { name: "Aurobindo Pharma", ticker: "AUROPHARMA", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Injectable & oral generic drugs" },
-            { name: "Alkem Laboratories", ticker: "ALKEM", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Anti-infective & acute medicines" },
-            { name: "Biocon", ticker: "BIOCON", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Insulin & biosimilar medicines" },
-            { name: "Gland Pharma", ticker: "GLAND", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Complex injectable medicines" },
-            { name: "Natco Pharma", ticker: "NATCOPHARM", sectorId: 2, subCategory: "Pharma & Medicines", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Oncology & specialty medicines" },
+            // Insurance, AMC, Exchanges & Fintech
+            [1,"Insurance, AMC, Exchanges & Fintech","Large-Cap","SBILIFE","SBI Life Insurance","Top private life insurance company"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Large-Cap","HDFCLIFE","HDFC Life Insurance","Leading private life & pension insurer"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Large-Cap","LICI","LIC of India","India's largest life insurer (PSU)"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Large-Cap","ICICIGI","ICICI Lombard General Insurance","Top private motor, health & general insurer"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Large-Cap","ICICIPRULI","ICICI Prudential Life","Life insurance & retirement plans"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Large-Cap","HDFCAMC","HDFC AMC","Top mutual fund asset manager"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Large-Cap","BSE","BSE Ltd","Asia's oldest listed stock exchange"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","GICRE","General Insurance Corp (GIC Re)","India's national reinsurance PSU"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","NIACL","New India Assurance","Largest PSU general insurance company"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","MFSL","Max Financial Services","Parent of Axis Max Life Insurance"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","STARHEALTH","Star Health Insurance","India's largest standalone health insurer"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","NAM-INDIA","Nippon Life India AMC","Mutual fund & Nippon BEES ETF manager"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","CDSL","CDSL","Leading demat share depository"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","MOTILALOFS","Motilal Oswal Financial","Broking, wealth & asset management"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","360ONE","360 ONE WAM","Ultra-HNI wealth & asset management"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","PAYTM","One97 Communications (Paytm)","Digital payments & merchant QR devices"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Mid-Cap","POLICYBZR","PB Fintech (Policybazaar)","Online insurance & Paisabazaar"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Small-Cap","ABSLAMC","Aditya Birla Sun Life AMC","Mutual fund asset management company"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Small-Cap","UTIAMC","UTI AMC","Pioneer Indian mutual fund house"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Small-Cap","MCX","MCX (Multi Commodity Exchange)","Gold, silver & crude oil exchange"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Small-Cap","CAMS","CAMS","Mutual fund registrar & transfer agency"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Small-Cap","KFINTECH","KFin Technologies","Investor solutions & fund administration"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Small-Cap","ANGELONE","Angel One","Leading retail digital stock broker"],
+            [1,"Insurance, AMC, Exchanges & Fintech","Small-Cap","NUVAMA","Nuvama Wealth Management","Wealth management & institutional broking"],
 
-            { name: "Apollo Hospitals", ticker: "APOLLOHOSP", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "India's largest hospital & pharmacy chain" },
-            { name: "Max Healthcare", ticker: "MAXHEALTH", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Premium metro hospital network" },
-            { name: "Fortis Healthcare", ticker: "FORTIS", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pan-India multi-specialty hospitals" },
-            { name: "Medanta (Global Health)", ticker: "MEDANTA", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Super-specialty tertiary hospitals" },
-            { name: "Narayana Hrudayalaya", ticker: "NH", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Cardiac & multi-specialty hospitals" },
-            { name: "Rainbow Children's Medicare", ticker: "RAINBOW", sectorId: 2, subCategory: "Hospitals & Clinics", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Pediatric & maternity hospital chain" },
+            // ================= 2. INFORMATION TECHNOLOGY =================
+            // IT Services & ER&D
+            [2,"IT Services & ER&D","Large-Cap","TCS","TCS (Tata Consultancy Services)","India's largest IT & software exporter"],
+            [2,"IT Services & ER&D","Large-Cap","INFY","Infosys","Global digital services & AI consulting"],
+            [2,"IT Services & ER&D","Large-Cap","HCLTECH","HCL Technologies","IT infrastructure, cloud & engineering"],
+            [2,"IT Services & ER&D","Large-Cap","WIPRO","Wipro","Global IT consulting & cloud services"],
+            [2,"IT Services & ER&D","Large-Cap","TECHM","Tech Mahindra","Telecom & enterprise IT solutions"],
+            [2,"IT Services & ER&D","Large-Cap","LTIM","LTIMindtree","L&T Group's digital engineering firm"],
+            [2,"IT Services & ER&D","Large-Cap","OFSS","Oracle Financial Services (OFSS)","Core banking software solutions"],
+            [2,"IT Services & ER&D","Mid-Cap","PERSISTENT","Persistent Systems","High-growth software product engineering"],
+            [2,"IT Services & ER&D","Mid-Cap","COFORGE","Coforge","Banking, insurance & travel IT specialist"],
+            [2,"IT Services & ER&D","Mid-Cap","MPHASIS","Mphasis","Cloud & cognitive IT services"],
+            [2,"IT Services & ER&D","Mid-Cap","LTTS","L&T Technology Services","Pure-play engineering R&D services"],
+            [2,"IT Services & ER&D","Mid-Cap","KPITTECH","KPIT Technologies","Autonomous & EV automotive software"],
+            [2,"IT Services & ER&D","Mid-Cap","TATAELXSI","Tata Elxsi","Design & tech for auto, media & health"],
+            [2,"IT Services & ER&D","Small-Cap","CYIENT","Cyient","Aerospace, rail & engineering R&D"],
+            [2,"IT Services & ER&D","Small-Cap","ZENSARTECH","Zensar Technologies","RPG Group's digital experience IT firm"],
+            [2,"IT Services & ER&D","Small-Cap","SONATSOFTW","Sonata Software","Modernization & Microsoft cloud partner"],
+            [2,"IT Services & ER&D","Small-Cap","BIRLASOFT","Birlasoft","CK Birla Group's enterprise IT firm"],
+            [2,"IT Services & ER&D","Small-Cap","HAPPSTMNDS","Happiest Minds Technologies","Digital transformation & AI IT services"],
+            [2,"IT Services & ER&D","Small-Cap","MASTEK","Mastek","Cloud & government digital transformation"],
+            [2,"IT Services & ER&D","Small-Cap","INTELLECT","Intellect Design Arena","Fintech & banking software platforms"],
+            [2,"IT Services & ER&D","Small-Cap","TANLA","Tanla Platforms","Cloud communications & CPaaS messaging"],
+            [2,"IT Services & ER&D","Small-Cap","ROUTE","Route Mobile","Enterprise cloud messaging platform"],
+            [2,"IT Services & ER&D","Small-Cap","NEWGEN","Newgen Software Technologies","Enterprise workflow & document software"],
+            [2,"IT Services & ER&D","Small-Cap","RATEGAIN","RateGain Travel Technologies","AI SaaS for hotels & travel industry"],
+            [2,"IT Services & ER&D","Small-Cap","LATENTVIEW","Latent View Analytics","Data analytics & AI consulting"],
+            [2,"IT Services & ER&D","Small-Cap","DATAPATTNS","Data Patterns (India)","Defence & aerospace electronics systems"],
+            [2,"IT Services & ER&D","Small-Cap","NETWEB","Netweb Technologies","High-end AI supercomputing & servers"],
 
-            { name: "Dr. Lal PathLabs", ticker: "LALPATHLAB", sectorId: 2, subCategory: "Diagnostics & Labs", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest blood test & pathology chain" },
-            { name: "Syngene International", ticker: "SYNGENE", sectorId: 2, subCategory: "Diagnostics & Labs", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Contract pharma research organization" },
-            { name: "Metropolis Healthcare", ticker: "METROPOLIS", sectorId: 2, subCategory: "Diagnostics & Labs", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Pathology labs across West & South India" },
-            { name: "Vijaya Diagnostic Centre", ticker: "VIJAYA", sectorId: 2, subCategory: "Diagnostics & Labs", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Radiology & pathology diagnostic chain" },
+            // Digital & Consumer Tech
+            [2,"Digital & Consumer Tech","Large-Cap","ETERNAL","Eternal (Zomato & Blinkit)","Food delivery & Blinkit quick-commerce"],
+            [2,"Digital & Consumer Tech","Large-Cap","NAUKRI","Info Edge (Naukri.com)","Naukri.com, 99acres & Jeevansathi"],
+            [2,"Digital & Consumer Tech","Mid-Cap","DELHIVERY","Delhivery","Largest e-commerce parcel & logistics firm"],
+            [2,"Digital & Consumer Tech","Small-Cap","INDIAMART","IndiaMART InterMESH","India's largest B2B online marketplace"],
+            [2,"Digital & Consumer Tech","Small-Cap","JUSTDIAL","Just Dial","Local search & business listings"],
+            [2,"Digital & Consumer Tech","Small-Cap","CARTRADE","CarTrade Tech","CarWale, BikeWale & OLX India"],
+            [2,"Digital & Consumer Tech","Small-Cap","EASEMYTRIP","Easy Trip Planners (EaseMyTrip)","Online flight & hotel booking portal"],
+            [2,"Digital & Consumer Tech","Small-Cap","IXIGO","Le Travenues Technology (ixigo)","Train, flight & bus travel app"],
+            [2,"Digital & Consumer Tech","Small-Cap","TBOTEK","TBO Tek","Global B2B travel distribution platform"],
 
-            // 3. Automobile & Mobility
-            { name: "Mahindra & Mahindra (M&M)", ticker: "M&M", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 SUV & tractor maker" },
-            { name: "Maruti Suzuki India", ticker: "MARUTI", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest passenger car maker" },
-            { name: "Tata Motors Passenger Vehicles", ticker: "TMPV", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Electric cars, SUVs & JLR luxury cars" },
-            { name: "Ashok Leyland", ticker: "ASHOKLEY", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Buses, trucks & defence vehicles" },
-            { name: "Escorts Kubota", ticker: "ESCORTS", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Agricultural tractors & construction machinery" },
-            { name: "Olectra Greentech", ticker: "OLECTRA", sectorId: 3, subCategory: "Cars, SUVs & Commercial", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Electric buses manufacturer" },
+            // ================= 3. HEALTHCARE & PHARMACEUTICALS =================
+            // Pharma Formulations & API
+            [3,"Pharma Formulations & API","Large-Cap","SUNPHARMA","Sun Pharmaceutical","India's #1 pharma & specialty medicine firm"],
+            [3,"Pharma Formulations & API","Large-Cap","CIPLA","Cipla","Respiratory & chronic care medicines"],
+            [3,"Pharma Formulations & API","Large-Cap","DRREDDY","Dr. Reddy's Laboratories","Global generic medicines & APIs"],
+            [3,"Pharma Formulations & API","Large-Cap","DIVISLAB","Divi's Laboratories","World leader in API raw materials"],
+            [3,"Pharma Formulations & API","Large-Cap","LUPIN","Lupin","India & US generic pharmaceuticals"],
+            [3,"Pharma Formulations & API","Large-Cap","TORNTPHARM","Torrent Pharmaceuticals","Branded cardiac & neuro medicines"],
+            [3,"Pharma Formulations & API","Large-Cap","ZYDUSLIFE","Zydus Lifesciences","Formulations, vaccines & wellness"],
+            [3,"Pharma Formulations & API","Large-Cap","MANKIND","Mankind Pharma","Domestic medicines & consumer health"],
+            [3,"Pharma Formulations & API","Mid-Cap","AUROPHARMA","Aurobindo Pharma","Injectable & oral generic drugs"],
+            [3,"Pharma Formulations & API","Mid-Cap","ALKEM","Alkem Laboratories","Anti-infective & acute medicines"],
+            [3,"Pharma Formulations & API","Mid-Cap","BIOCON","Biocon","Insulin & biosimilar medicines"],
+            [3,"Pharma Formulations & API","Mid-Cap","GLENMARK","Glenmark Pharmaceuticals","Dermatology & respiratory medicines"],
+            [3,"Pharma Formulations & API","Mid-Cap","IPCALAB","Ipca Laboratories","Pain management & APIs"],
+            [3,"Pharma Formulations & API","Mid-Cap","AJANTPHARM","Ajanta Pharma","Branded specialty generics"],
+            [3,"Pharma Formulations & API","Mid-Cap","ABBOTINDIA","Abbott India","MNC leader in branded Indian medicines"],
+            [3,"Pharma Formulations & API","Mid-Cap","GLAXO","GlaxoSmithKline Pharma (GSK)","MNC vaccines & general medicines"],
+            [3,"Pharma Formulations & API","Mid-Cap","JBCHEPHARM","J.B. Chemicals & Pharma","Cardiac & gastro branded formulations"],
+            [3,"Pharma Formulations & API","Small-Cap","LAURUSLABS","Laurus Labs","Anti-retroviral APIs & CDMO"],
+            [3,"Pharma Formulations & API","Small-Cap","GRANULES","Granules India","Paracetamol & high-volume APIs"],
+            [3,"Pharma Formulations & API","Small-Cap","NATCOPHARM","Natco Pharma","Oncology & specialty medicines"],
+            [3,"Pharma Formulations & API","Small-Cap","SANOFI","Sanofi India","MNC diabetes & cardiac medicines"],
+            [3,"Pharma Formulations & API","Small-Cap","PFIZER","Pfizer India","MNC healthcare & vaccines"],
+            [3,"Pharma Formulations & API","Small-Cap","ERIS","Eris Lifesciences","Chronic cardiac & diabetes therapies"],
+            [3,"Pharma Formulations & API","Small-Cap","ALEMBICLTD","Alembic Pharmaceuticals","Domestic & international formulations"],
+            [3,"Pharma Formulations & API","Small-Cap","SUVENPHAR","Suven Pharmaceuticals","Specialty pharma CDMO"],
+            [3,"Pharma Formulations & API","Small-Cap","PIRAMALPHM","Piramal Pharma","Global CDMO & consumer healthcare"],
+            [3,"Pharma Formulations & API","Small-Cap","CONCORDBIO","Concord Biotech","Fermentation-based biopharma APIs"],
+            [3,"Pharma Formulations & API","Small-Cap","BLUEJET","Blue Jet Healthcare","Contrast media & pharma intermediates"],
+            [3,"Pharma Formulations & API","Small-Cap","NEULANDLAB","Neuland Laboratories","Complex API manufacturing"],
+            [3,"Pharma Formulations & API","Small-Cap","WOCKPHARMA","Wockhardt","Biotechnology & antibiotics"],
+            [3,"Pharma Formulations & API","Small-Cap","STRIDES","Strides Pharma Science","Regulated market generic medicines"],
+            [3,"Pharma Formulations & API","Small-Cap","FDC","FDC Ltd","Electral ORS & ophthalmic medicines"],
+            [3,"Pharma Formulations & API","Small-Cap","CAPLIPOINT","Caplin Point Laboratories","Latin America & US injectable generics"],
 
-            { name: "Bajaj Auto", ticker: "BAJAJ-AUTO", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Pulsar, Chetak EV & global 2W exporter" },
-            { name: "Eicher Motors (Royal Enfield)", ticker: "EICHERMOT", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Royal Enfield bikes & Eicher trucks" },
-            { name: "TVS Motor Company", ticker: "TVSMOTOR", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Apache, Jupiter & iQube EV scooters" },
-            { name: "Hero MotoCorp", ticker: "HEROMOTOCO", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Large-Cap", indices: ["Nifty 500"], desc: "World's largest 2-wheeler manufacturer" },
-            { name: "Ola Electric Mobility", ticker: "OLAELEC", sectorId: 3, subCategory: "2-Wheelers & EVs", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pure-play electric scooters & bikes" },
+            // Hospitals, Diagnostics & CRAMS
+            [3,"Hospitals, Diagnostics & CRAMS","Large-Cap","APOLLOHOSP","Apollo Hospitals","India's largest hospital & pharmacy chain"],
+            [3,"Hospitals, Diagnostics & CRAMS","Large-Cap","MAXHEALTH","Max Healthcare","Premium metro hospital network"],
+            [3,"Hospitals, Diagnostics & CRAMS","Mid-Cap","FORTIS","Fortis Healthcare","Pan-India multi-specialty hospitals"],
+            [3,"Hospitals, Diagnostics & CRAMS","Mid-Cap","MEDANTA","Global Health (Medanta)","Super-specialty tertiary hospitals"],
+            [3,"Hospitals, Diagnostics & CRAMS","Mid-Cap","NH","Narayana Hrudayalaya","Cardiac & multi-specialty hospitals"],
+            [3,"Hospitals, Diagnostics & CRAMS","Mid-Cap","SYNGENE","Syngene International","Biocon's contract research (CRAMS) arm"],
+            [3,"Hospitals, Diagnostics & CRAMS","Small-Cap","KIMS","Krishna Institute of Medical (KIMS)","South India multi-specialty hospitals"],
+            [3,"Hospitals, Diagnostics & CRAMS","Small-Cap","ASTERDM","Aster DM Healthcare","Hospitals & clinics across South India"],
+            [3,"Hospitals, Diagnostics & CRAMS","Small-Cap","RAINBOW","Rainbow Children's Medicare","Pediatric & maternity hospital chain"],
+            [3,"Hospitals, Diagnostics & CRAMS","Small-Cap","HCG","Healthcare Global (HCG)","Dedicated cancer care hospital network"],
+            [3,"Hospitals, Diagnostics & CRAMS","Small-Cap","YATHARTH","Yatharth Hospital & Trauma Care","North India super-specialty hospitals"],
+            [3,"Hospitals, Diagnostics & CRAMS","Small-Cap","LALPATHLAB","Dr. Lal PathLabs","India's largest blood test & pathology chain"],
+            [3,"Hospitals, Diagnostics & CRAMS","Small-Cap","METROPOLIS","Metropolis Healthcare","Pathology labs across West & South India"],
+            [3,"Hospitals, Diagnostics & CRAMS","Small-Cap","THYROCARE","Thyrocare Technologies","Automated diagnostic & preventive labs"],
+            [3,"Hospitals, Diagnostics & CRAMS","Small-Cap","VIJAYA","Vijaya Diagnostic Centre","Radiology & pathology diagnostic chain"],
 
-            { name: "Samvardhana Motherson", ticker: "MOTHERSON", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Global automotive wiring & mirrors" },
-            { name: "Bosch Ltd", ticker: "BOSCHLTD", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fuel injection & auto electronics" },
-            { name: "MRF Ltd", ticker: "MRF", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest tyre manufacturer" },
-            { name: "Balkrishna Industries", ticker: "BALKRISIND", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Off-highway tractor & mining tyres" },
-            { name: "Uno Minda", ticker: "UNOMINDA", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Automotive switches, lights & alloy wheels" },
-            { name: "Bharat Forge", ticker: "BHARATFORG", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Auto forgings & defence artillery" },
-            { name: "Exide Industries", ticker: "EXIDEIND", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Car/bike batteries & lithium-ion cells" },
-            { name: "Amara Raja Energy", ticker: "ARE&M", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Amaron batteries & EV charging" },
-            { name: "Sona BLW Precision", ticker: "SONACOMS", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "EV differential gears & motors" },
-            { name: "CEAT Ltd", ticker: "CEATLTD", sectorId: 3, subCategory: "Auto Ancillaries & Tyres", cap: "Small-Cap", indices: ["Nifty 500"], desc: "2-wheeler & passenger car tyres" },
+            // ================= 4. FMCG (DAILY USE) =================
+            // Personal Care, Household & Staples
+            [4,"Personal Care, Household & Staples","Large-Cap","HINDUNILVR","Hindustan Unilever (HUL)","Dove, Surf Excel, Lifebuoy & daily essentials"],
+            [4,"Personal Care, Household & Staples","Large-Cap","ITC","ITC Ltd","Aashirvaad, Sunfeast, Bingo & tobacco leader"],
+            [4,"Personal Care, Household & Staples","Large-Cap","GODREJCP","Godrej Consumer Products","Good Knight, Cinthol & household care"],
+            [4,"Personal Care, Household & Staples","Large-Cap","DABUR","Dabur India","Chyawanprash, Real Juice & ayurvedic care"],
+            [4,"Personal Care, Household & Staples","Large-Cap","MARICO","Marico","Parachute coconut oil, Saffola & Set Wet"],
+            [4,"Personal Care, Household & Staples","Mid-Cap","COLPAL","Colgate-Palmolive India","Oral care & toothpaste market leader"],
+            [4,"Personal Care, Household & Staples","Mid-Cap","EMAMILTD","Emami","BoroPlus, Navratna oil & Zandu balm"],
+            [4,"Personal Care, Household & Staples","Mid-Cap","PGHH","Procter & Gamble Hygiene","Vicks, Whisper & healthcare essentials"],
+            [4,"Personal Care, Household & Staples","Mid-Cap","GILLETTE","Gillette India","Shaving razors, blades & Oral-B"],
+            [4,"Personal Care, Household & Staples","Small-Cap","JYOTHYLAB","Jyothy Labs","Ujala, Exo dishwash & Pril"],
+            [4,"Personal Care, Household & Staples","Small-Cap","HONASA","Honasa Consumer (Mamaearth)","Mamaearth & The Derma Co D2C brands"],
+            [4,"Personal Care, Household & Staples","Small-Cap","BAJAJCON","Bajaj Consumer Care","Bajaj Almond Drops hair oil"],
+            [4,"Personal Care, Household & Staples","Small-Cap","ZYDUSWELL","Zydus Wellness","Sugar Free, Glucon-D, Complan & Nycil"],
 
-            // 4. FMCG (Daily Use)
-            { name: "Hindustan Unilever (HUL)", ticker: "HINDUNILVR", sectorId: 4, subCategory: "Household & Personal Care", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Dove, Surf Excel, Lifebuoy & daily essentials" },
-            { name: "Godrej Consumer Products", ticker: "GODREJCP", sectorId: 4, subCategory: "Household & Personal Care", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Good Knight, Cinthol & household care" },
-            { name: "Dabur India", ticker: "DABUR", sectorId: 4, subCategory: "Household & Personal Care", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Chyawanprash, Real Juice & ayurvedic care" },
-            { name: "Marico", ticker: "MARICO", sectorId: 4, subCategory: "Household & Personal Care", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Parachute coconut oil, Saffola & Set Wet" },
-            { name: "Colgate-Palmolive India", ticker: "COLPAL", sectorId: 4, subCategory: "Household & Personal Care", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Oral care & toothpaste market leader" },
-            { name: "Emami", ticker: "EMAMILTD", sectorId: 4, subCategory: "Household & Personal Care", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "BoroPlus, Navratna oil & Zandu balm" },
-            { name: "Procter & Gamble Hygiene", ticker: "PGHH", sectorId: 4, subCategory: "Household & Personal Care", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Vicks, Whisper & healthcare essentials" },
-            { name: "Honasa Consumer (Mamaearth)", ticker: "HONASA", sectorId: 4, subCategory: "Household & Personal Care", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Mamaearth & The Derma Co D2C brands" },
+            // Packaged Foods, Beverages, Sugar & Agri-Foods
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Large-Cap","NESTLEIND","Nestle India","Maggi, KitKat, Nescafe & infant nutrition"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Large-Cap","BRITANNIA","Britannia Industries","Good Day, Marie Gold biscuits & dairy"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Large-Cap","TATACONSUM","Tata Consumer Products","Tata Tea, Tata Salt, Sampann & Starbucks"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Large-Cap","VBL","Varun Beverages","PepsiCo bottling partner (Pepsi, Sting)"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Large-Cap","UNITDSPR","United Spirits (Diageo)","India's largest alcoholic beverages firm"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Mid-Cap","UBL","United Breweries","Kingfisher beer & Heineken beverages"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Mid-Cap","RADICO","Radico Khaitan","8PM, Magic Moments & Rampur single malt"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Mid-Cap","PATANJALI","Patanjali Foods","Edible oils, soya foods & staples"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Mid-Cap","AWL","Adani Wilmar","Fortune cooking oil, rice & wheat flour"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","BBTC","Bombay Burmah Trading","Wadia Group holding (Britannia) & tea"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","BIKAJI","Bikaji Foods International","Ethnic bhujia, namkeen & sweets"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","PRATAAP","Prataap Snacks","Yellow Diamond chips & snacks"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","MRSBECTORS","Mrs. Bectors Food Specialities","Cremica biscuits & English Oven breads"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","RENUKA","Shree Renuka Sugars","Sugar refining & ethanol producer"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","BALRAMCHIN","Balrampur Chini Mills","Integrated sugar & ethanol producer"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","TRIVENI","Triveni Engineering & Ind.","Sugar, ethanol & industrial gears"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","EIDPARRY","E.I.D. Parry (India)","Murugappa Group sugar & nutraceuticals"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","KRBL","KRBL Ltd (India Gate)","World's largest basmati rice exporter"],
+            [4,"Packaged Foods, Beverages, Sugar & Agri-Foods","Small-Cap","LTFOODS","LT Foods (Daawat)","Daawat basmati rice & organic foods"],
 
-            { name: "Nestle India", ticker: "NESTLEIND", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Maggi, KitKat, Nescafe & infant nutrition" },
-            { name: "Britannia Industries", ticker: "BRITANNIA", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Good Day, Marie Gold biscuits & dairy" },
-            { name: "Tata Consumer Products", ticker: "TATACONSUM", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Tata Tea, Tata Salt, Sampann & Starbucks" },
-            { name: "Patanjali Foods", ticker: "PATANJALI", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Edible oils, soya foods & staples" },
-            { name: "Adani Wilmar", ticker: "AWL", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Fortune cooking oil, rice & wheat flour" },
-            { name: "Bikaji Foods", ticker: "BIKAJI", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Ethnic bhujia, namkeen & sweets" },
-            { name: "Mrs. Bectors Food", ticker: "BECTORFOOD", sectorId: 4, subCategory: "Packaged Foods & Staples", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Cremica biscuits & English Oven breads" },
+            // ================= 5. CONSUMER DISCRETIONARY & RETAIL =================
+            // Apparel, Jewellery, Retail & Footwear
+            [5,"Apparel, Jewellery, Retail & Footwear","Large-Cap","TRENT","Trent Ltd (Zudio & Westside)","Zudio & Westside fashion retail chain"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Large-Cap","DMART","Avenue Supermarts (DMart)","India's most profitable supermarket chain"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Large-Cap","TITAN","Titan Company","Tanishq jewellery, Titan watches & EyePlus"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Mid-Cap","KALYANKJIL","Kalyan Jewellers","Pan-India gold & diamond showrooms"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Mid-Cap","PAGEIND","Page Industries (Jockey)","Jockey innerwear & Speedo swimwear"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Mid-Cap","MANYAVAR","Vedant Fashions (Manyavar)","Wedding & ethnic wear leader"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Mid-Cap","ABFRL","Aditya Birla Fashion (ABFRL)","Pantaloons, Allen Solly, Van Heusen"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Mid-Cap","VMM","Vishal Mega Mart","Value hypermarket & apparel chain"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Mid-Cap","METROBRAND","Metro Brands","Metro, Mochi & Crocs footwear stores"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Mid-Cap","KPRMILL","K.P.R. Mill","Integrated garment & yarn exporter"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","SENCO","Senco Gold","East India gold & diamond jewellery chain"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","SHOPERSTOP","Shoppers Stop","Departmental retail stores"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","BATAINDIA","Bata India","Mass-market footwear retail chain"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","RELAXO","Relaxo Footwears","Sparx, Flite & Bahamas footwear"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","CAMPUS","Campus Activewear","Sports & athleisure footwear"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","RAYMOND","Raymond Ltd","Suitings, apparel & engineering"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","ARVIND","Arvind Ltd","Denim, textiles & branded apparel"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","VARDHMAN","Vardhman Textiles","Leading yarn & fabric manufacturer"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","WELSPUNLIV","Welspun Living","Home textiles, bedsheets & towels"],
+            [5,"Apparel, Jewellery, Retail & Footwear","Small-Cap","TRIDENT","Trident Ltd","Terry towels, yarn & paper"],
 
-            { name: "ITC Ltd", ticker: "ITC", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Tobacco leader + Aashirvaad, Sunfeast & Bingo" },
-            { name: "Varun Beverages", ticker: "VBL", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Large-Cap", indices: ["Nifty 500"], desc: "PepsiCo bottling partner (Pepsi, Sting, Tropicana)" },
-            { name: "United Spirits (Diageo)", ticker: "UNITDSPR", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's largest alcoholic beverages firm" },
-            { name: "United Breweries", ticker: "UBL", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Kingfisher beer & Heineken beverages" },
-            { name: "Radico Khaitan", ticker: "RADICO", sectorId: 4, subCategory: "Beverages & Tobacco", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "8PM, Magic Moments & Rampur single malt" },
+            // Paints, Adhesives, Consumer Durables & EMS
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Large-Cap","ASIANPAINT","Asian Paints","India's #1 home paints brand"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Large-Cap","PIDILITIND","Pidilite Industries","Fevicol, M-Seal & Dr. Fixit monopoly"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Large-Cap","HAVELLS","Havells India","Fans, switches, cables & Lloyd ACs"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Large-Cap","POLYCAB","Polycab India","India's #1 electrical wires & cables"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Large-Cap","DIXON","Dixon Technologies","Contract maker for smartphones, TVs & laptops"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Mid-Cap","BERGEPAINT","Berger Paints","2nd largest decorative paints brand"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Mid-Cap","KEI","KEI Industries","High-voltage power cables & house wires"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Mid-Cap","VOLTAS","Voltas","Tata Group's #1 air conditioner brand"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Mid-Cap","BLUESTARCO","Blue Star","Commercial & home air conditioners"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Mid-Cap","WHIRLPOOL","Whirlpool of India","Washing machines & refrigerators"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Mid-Cap","CROMPTON","Crompton Greaves Consumer","Fans, pumps, geysers & lighting"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Mid-Cap","KAYNES","Kaynes Technology","End-to-end IoT & electronics manufacturing"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","KANSAINER","Kansai Nerolac Paints","Industrial & automotive coatings leader"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","INDIGOPNTS","Indigo Paints","Fast-growing decorative paints"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","AKZOINDIA","Akzo Nobel India (Dulux)","Dulux decorative & industrial paints"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","FINCABLES","Finolex Cables","Electrical & optical fiber cables"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","RRKABEL","R R Kabel","Consumer wires, cables & fans"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","VGUARD","V-Guard Industries","Voltage stabilizers, inverters & appliances"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","ORIENTELEC","Orient Electric","Fans, lighting & home appliances"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","BAJAJELEC","Bajaj Electricals","Kitchen appliances, fans & lighting"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","AMBER","Amber Enterprises","Contract manufacturer for AC brands"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","SYRMA","Syrma SGS Technology","Electronics system design & manufacturing"],
+            [5,"Paints, Adhesives, Consumer Durables & EMS","Small-Cap","PGEL","PG Electroplast","Plastic molding & AC/TV contract maker"],
 
-            // 5. Consumer & Retail
-            { name: "Titan Company", ticker: "TITAN", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Tanishq jewellery, Titan watches & EyePlus" },
-            { name: "Trent Ltd (Zudio & Westside)", ticker: "TRENT", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Zudio & Westside fashion retail chain" },
-            { name: "Avenue Supermarts (DMart)", ticker: "DMART", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's most profitable supermarket chain" },
-            { name: "Kalyan Jewellers", ticker: "KALYANKJIL", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pan-India gold & diamond showrooms" },
-            { name: "Page Industries (Jockey)", ticker: "PAGEIND", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Jockey innerwear & Speedo swimwear" },
-            { name: "Metro Brands", ticker: "METROBRAND", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Metro, Mochi & Crocs footwear stores" },
-            { name: "Vedant Fashions (Manyavar)", ticker: "MANYAVAR", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Wedding & ethnic wear leader" },
-            { name: "Bata India", ticker: "BATAINDIA", sectorId: 5, subCategory: "Fashion, Jewellery & Supermarkets", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Mass-market footwear retail chain" },
+            // Hotels, QSR & Media/Leisure
+            [5,"Hotels, QSR & Media/Leisure","Large-Cap","INDHOTEL","Indian Hotels (Taj Hotels)","Tata Group's Taj, Vivanta & Ginger hotels"],
+            [5,"Hotels, QSR & Media/Leisure","Mid-Cap","EIHOTEL","EIH Ltd (Oberoi Hotels)","Luxury Oberoi & Trident hotels"],
+            [5,"Hotels, QSR & Media/Leisure","Mid-Cap","JUBLFOOD","Jubilant FoodWorks (Dominos)","Domino's Pizza & Popeyes operator"],
+            [5,"Hotels, QSR & Media/Leisure","Mid-Cap","SUNTV","Sun TV Network","Regional TV broadcasting & media"],
+            [5,"Hotels, QSR & Media/Leisure","Small-Cap","CHALET","Chalet Hotels","K Raheja Corp's luxury business hotels"],
+            [5,"Hotels, QSR & Media/Leisure","Small-Cap","LEMONTREE","Lemon Tree Hotels","Mid-priced business hotel chain"],
+            [5,"Hotels, QSR & Media/Leisure","Small-Cap","DEVYANI","Devyani International","KFC, Pizza Hut & Costa Coffee operator"],
+            [5,"Hotels, QSR & Media/Leisure","Small-Cap","WESTLIFE","Westlife Foodworld (McDonald's)","McDonald's operator in West & South India"],
+            [5,"Hotels, QSR & Media/Leisure","Small-Cap","SAPPHIRE","Sapphire Foods India","KFC & Pizza Hut franchisee operator"],
+            [5,"Hotels, QSR & Media/Leisure","Small-Cap","PVRINOX","PVR INOX","India's largest cinema multiplex chain"],
+            [5,"Hotels, QSR & Media/Leisure","Small-Cap","ZEEL","Zee Entertainment (ZEEL)","TV channels & ZEE5 streaming"],
+            [5,"Hotels, QSR & Media/Leisure","Small-Cap","SAREGAMA","Saregama India","Music label, Carvaan & film production"],
 
-            { name: "Reliance Retail (Reliance Ind.)", ticker: "RELIANCE", sectorId: 5, subCategory: "Mobile & Electronics Stores", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Operates Reliance Digital & JioMart stores" },
-            { name: "Redington (Distributor)", ticker: "REDINGTON", sectorId: 5, subCategory: "Mobile & Electronics Stores", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Distributor for Apple iPhones, HP, Dell & Lenovo" },
-            { name: "Electronics Mart India", ticker: "EMIL", sectorId: 5, subCategory: "Mobile & Electronics Stores", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Bajaj Electronics retail store chain" },
-            { name: "Aditya Vision", ticker: "AVSL", sectorId: 5, subCategory: "Mobile & Electronics Stores", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Mobile & electronics stores in Bihar/UP" },
+            // ================= 6. AUTOMOBILE & AUTO COMPONENTS =================
+            // OEMs - PV, CV, 2W/3W & Tractors
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Large-Cap","MARUTI","Maruti Suzuki India","India's largest passenger car maker"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Large-Cap","M&M","Mahindra & Mahindra (M&M)","India's #1 SUV & tractor maker"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Large-Cap","TATAMOTORS","Tata Motors","Electric cars, SUVs, trucks & JLR"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Large-Cap","BAJAJ-AUTO","Bajaj Auto","Pulsar, Chetak EV & global 2W exporter"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Large-Cap","EICHERMOT","Eicher Motors (Royal Enfield)","Royal Enfield bikes & Eicher trucks"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Large-Cap","HEROMOTOCO","Hero MotoCorp","World's largest 2-wheeler manufacturer"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Large-Cap","TVSMOTOR","TVS Motor Company","Apache, Jupiter & iQube EV scooters"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Large-Cap","TIINDIA","Tube Investments of India","Cycles, EV 3-wheelers & engineering"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Mid-Cap","ASHOKLEY","Ashok Leyland","Buses, trucks & defence vehicles"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Mid-Cap","ESCORTS","Escorts Kubota","Agricultural tractors & construction equipment"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Small-Cap","FORCEMOT","Force Motors","Traveller vans, SUVs & Mercedes engines"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Small-Cap","OLECTRA","Olectra Greentech","Electric buses manufacturer"],
+            [6,"OEMs - PV, CV, 2W/3W & Tractors","Small-Cap","JBMA","JBM Auto","Electric buses & auto sheet-metal systems"],
 
-            { name: "Dixon Technologies", ticker: "DIXON", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Contract maker for smartphones, TVs & laptops" },
-            { name: "Havells India", ticker: "HAVELLS", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fans, switches, cables & Lloyd ACs" },
-            { name: "Voltas", ticker: "VOLTAS", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Tata Group's #1 air conditioner brand" },
-            { name: "Blue Star", ticker: "BLUESTARCO", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Commercial & home air conditioners" },
-            { name: "Crompton Greaves Consumer", ticker: "CROMPTON", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Fans, pumps, geysers & lighting" },
-            { name: "Amber Enterprises", ticker: "AMBER", sectorId: 5, subCategory: "Home Appliances & Electronics", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Contract manufacturer for AC brands" },
+            // Auto Ancillaries, Batteries & Tyres
+            [6,"Auto Ancillaries, Batteries & Tyres","Large-Cap","MOTHERSON","Samvardhana Motherson","Global automotive wiring & mirrors"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Large-Cap","BOSCHLTD","Bosch Ltd","Fuel injection & auto electronics"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","MSUMI","Motherson Sumi Wiring India","India's #1 automotive wiring harness maker"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","UNOMINDA","Uno Minda","Automotive switches, lights & alloy wheels"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","BHARATFORG","Bharat Forge","Auto forgings & defence artillery"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","SONACOMS","Sona BLW Precision","EV differential gears & motors"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","ENDURANCE","Endurance Technologies","2-wheeler suspension, brakes & alloy wheels"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","SCHAEFFLER","Schaeffler India","Ball bearings & precision auto components"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","EXIDEIND","Exide Industries","Car/bike batteries & lithium-ion cells"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","ARE&M","Amara Raja Energy & Mobility","Amaron batteries & EV charging"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","MRF","MRF Ltd","India's largest tyre manufacturer"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","APOLLOTYRE","Apollo Tyres","Passenger & commercial tyres in India/Europe"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Mid-Cap","BALKRISIND","Balkrishna Industries","Off-highway tractor & mining tyres"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","SKFINDIA","SKF India","Industrial & automotive bearings"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","TIMKEN","Timken India","Tapered roller bearings & power transmission"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","SUNDRMFAST","Sundram Fasteners","High-tensile fasteners & powertrain parts"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","CEATLTD","CEAT Ltd","RPG Group's 2W & passenger car tyres"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","JKTYRE","JK Tyre & Industries","Radial truck, bus & car tyres"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","CRAFTSMAN","Craftsman Automation","Aluminium powertrain & storage systems"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","GABRIEL","Gabriel India","Shock absorbers & suspension systems"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","LUMAXTECH","Lumax Auto Technologies","Automotive lighting & gear shifters"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","VARROC","Varroc Engineering","2W & 4W lighting and electricals"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","SUPRAJIT","Suprajit Engineering","Automotive control cables & halogen lamps"],
+            [6,"Auto Ancillaries, Batteries & Tyres","Small-Cap","CIEINDIA","CIE Automotive India","Multi-technology auto forgings & castings"],
 
-            { name: "Eternal (Zomato & Blinkit)", ticker: "ETERNAL", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Food delivery & Blinkit quick-commerce leader" },
-            { name: "Indian Hotels (Taj Hotels)", ticker: "INDHOTEL", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Tata Group's Taj, Vivanta & Ginger hotels" },
-            { name: "EIH Ltd (Oberoi Hotels)", ticker: "EIHOTEL", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Luxury Oberoi & Trident hotels" },
-            { name: "Jubilant FoodWorks (Dominos)", ticker: "JUBLFOOD", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Domino's Pizza & Popeyes operator" },
-            { name: "Lemon Tree Hotels", ticker: "LEMONTREE", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Mid-priced business hotel chain" },
-            { name: "Devyani International", ticker: "DEVYANI", sectorId: 5, subCategory: "Hotels, Tourism & QSR", cap: "Small-Cap", indices: ["Nifty 500"], desc: "KFC, Pizza Hut & Costa Coffee operator" },
+            // ================= 7. CAPITAL GOODS, ENGINEERING & DEFENCE =================
+            // Heavy Engineering, Electricals & Industrial
+            [7,"Heavy Engineering, Electricals & Industrial","Large-Cap","LT","Larsen & Toubro (L&T)","India's #1 engineering & mega-infra giant"],
+            [7,"Heavy Engineering, Electricals & Industrial","Large-Cap","SIEMENS","Siemens Ltd","Industrial automation & smart grids"],
+            [7,"Heavy Engineering, Electricals & Industrial","Large-Cap","ABB","ABB India","Robotics & electrification equipment"],
+            [7,"Heavy Engineering, Electricals & Industrial","Large-Cap","CGPOWER","CG Power & Industrial Solutions","Transformers, motors & railway signalling"],
+            [7,"Heavy Engineering, Electricals & Industrial","Large-Cap","BHEL","BHEL","Power plant turbines & heavy electrical PSU"],
+            [7,"Heavy Engineering, Electricals & Industrial","Large-Cap","CUMMINSIND","Cummins India","Backup power generators & engines"],
+            [7,"Heavy Engineering, Electricals & Industrial","Mid-Cap","THERMAX","Thermax","Boilers, clean energy & water treatment"],
+            [7,"Heavy Engineering, Electricals & Industrial","Mid-Cap","APARINDS","Apar Industries","Transformer oils, conductors & cables"],
+            [7,"Heavy Engineering, Electricals & Industrial","Mid-Cap","SUZLON","Suzlon Energy","Wind turbine generator manufacturer"],
+            [7,"Heavy Engineering, Electricals & Industrial","Mid-Cap","GRINDWELL","Grindwell Norton","Abrasives & industrial ceramics"],
+            [7,"Heavy Engineering, Electricals & Industrial","Mid-Cap","AIAENG","AIA Engineering","High-chrome grinding media for cement/mining"],
+            [7,"Heavy Engineering, Electricals & Industrial","Mid-Cap","HONAUT","Honeywell Automation India","Building & industrial process automation"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","TRITURBINE","Triveni Turbine","Industrial steam turbines"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","INOXWIND","Inox Wind","Integrated wind energy solutions"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","CARBORUNIV","Carborundum Universal (CUMI)","Abrasives, electro-minerals & ceramics"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","ELGIEQUIP","Elgi Equipments","Air compressors manufacturer"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","INGERRAND","Ingersoll-Rand (India)","Industrial air solutions & compressors"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","PRAJIND","Praj Industries","Ethanol plants & bio-energy engineering"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","WABAG","VA Tech Wabag","Water desalination & wastewater treatment"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","KIRLOSENG","Kirloskar Oil Engines","Diesel engines, generators & agri pumps"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","KIRLOSBROS","Kirloskar Brothers","Industrial & municipal fluid pumps"],
+            [7,"Heavy Engineering, Electricals & Industrial","Small-Cap","KSB","KSB Ltd","Pumps & industrial valves"],
 
-            // 6. IT & Telecom
-            { name: "TCS", ticker: "TCS", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest IT & software exporter" },
-            { name: "Infosys", ticker: "INFY", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Global digital services & AI consulting" },
-            { name: "HCL Technologies", ticker: "HCLTECH", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "IT infrastructure, cloud & engineering" },
-            { name: "Wipro", ticker: "WIPRO", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Global IT consulting & cloud services" },
-            { name: "Tech Mahindra", ticker: "TECHM", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Telecom & enterprise IT solutions" },
-            { name: "LTIMindtree", ticker: "LTIM", sectorId: 6, subCategory: "IT Software & Services", cap: "Large-Cap", indices: ["Nifty 500"], desc: "L&T Group's digital engineering firm" },
-            { name: "Persistent Systems", ticker: "PERSISTENT", sectorId: 6, subCategory: "IT Software & Services", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "High-growth software product engineering" },
-            { name: "Coforge", ticker: "COFORGE", sectorId: 6, subCategory: "IT Software & Services", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Banking & travel IT specialist" },
-            { name: "KPIT Technologies", ticker: "KPITTECH", sectorId: 6, subCategory: "IT Software & Services", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Autonomous & EV automotive software" },
-            { name: "Tata Elxsi", ticker: "TATAELXSI", sectorId: 6, subCategory: "IT Software & Services", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Design & tech for auto & media" },
-            { name: "Sonata Software", ticker: "SONATSOFTW", sectorId: 6, subCategory: "IT Software & Services", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Modernization & Microsoft cloud partner" },
+            // Aerospace, Defence & Railways
+            [7,"Aerospace, Defence & Railways","Large-Cap","HAL","Hindustan Aeronautics (HAL)","Fighter jets (Tejas) & helicopters (PSU)"],
+            [7,"Aerospace, Defence & Railways","Large-Cap","BEL","Bharat Electronics (BEL)","Defence radars & electronic warfare (PSU)"],
+            [7,"Aerospace, Defence & Railways","Large-Cap","SOLARINDS","Solar Industries India","Industrial explosives & defence ammunition"],
+            [7,"Aerospace, Defence & Railways","Mid-Cap","MAZDOCK","Mazagon Dock Shipbuilders","Submarines & Navy destroyers (PSU)"],
+            [7,"Aerospace, Defence & Railways","Mid-Cap","COCHINSHIP","Cochin Shipyard","Aircraft carriers & shipbuilding PSU"],
+            [7,"Aerospace, Defence & Railways","Mid-Cap","BDL","Bharat Dynamics (BDL)","Missiles & torpedoes manufacturer (PSU)"],
+            [7,"Aerospace, Defence & Railways","Mid-Cap","RVNL","Rail Vikas Nigam (RVNL)","Railway tracks, bridges & metro PSU"],
+            [7,"Aerospace, Defence & Railways","Mid-Cap","IRCON","Ircon International","Railway & highway construction PSU"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","GRSE","Garden Reach Shipbuilders (GRSE)","Indian Navy warships & patrol vessels"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","ASTRAMICRO","Astra Microwave Products","RF & microwave subsystems for defence"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","PARAS","Paras Defence & Space Tech","Defence optics, space & EMP protection"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","MTARTECH","MTAR Technologies","Precision parts for ISRO, nuclear & clean energy"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","IDEAFORGE","ideaForge Technology","Drones for defence & surveillance"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","RITES","RITES Ltd","Transport & railway engineering consultancy PSU"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","TITAGARH","Titagarh Rail Systems","Freight wagons, metro coaches & Vande Bharat"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","TEXRAIL","Texmaco Rail & Engineering","Railway freight cars & rail EPC"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","BEML","BEML Ltd","Metro rail coaches, mining & defence vehicles"],
+            [7,"Aerospace, Defence & Railways","Small-Cap","JWL","Jupiter Wagons","Railway wagons, brakes & commercial bodies"],
 
-            { name: "Info Edge (Naukri.com)", ticker: "NAUKRI", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Naukri.com, 99acres & Jeevansathi" },
-            { name: "Swiggy", ticker: "SWIGGY", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Food delivery & Instamart quick-commerce" },
-            { name: "PB Fintech (Policybazaar)", ticker: "POLICYBZR", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Online insurance & Paisabazaar" },
-            { name: "FSN E-Commerce (Nykaa)", ticker: "NYKAA", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Beauty & fashion e-commerce platform" },
-            { name: "One97 Communications (Paytm)", ticker: "PAYTM", sectorId: 6, subCategory: "New-Age Tech & Platforms", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Digital payments & merchant QR devices" },
+            // EPC & Construction
+            [7,"EPC & Construction","Mid-Cap","KEC","KEC International","Power transmission towers & railway EPC"],
+            [7,"EPC & Construction","Mid-Cap","KPIL","Kalpataru Projects International","Power T&D, buildings & pipeline EPC"],
+            [7,"EPC & Construction","Mid-Cap","IRB","IRB Infrastructure Developers","Highway construction & BOT toll roads"],
+            [7,"EPC & Construction","Small-Cap","NCC","NCC Ltd","Buildings, water & road EPC contractor"],
+            [7,"EPC & Construction","Small-Cap","PNCINFRA","PNC Infratech","Expressways & highway construction"],
+            [7,"EPC & Construction","Small-Cap","KNRCON","KNR Constructions","South India highway & irrigation EPC"],
+            [7,"EPC & Construction","Small-Cap","HGINFRA","H.G. Infra Engineering","Roads, railways & solar EPC"],
+            [7,"EPC & Construction","Small-Cap","GRINFRA","G R Infraprojects","Highways, tunnels & metro civil work"],
+            [7,"EPC & Construction","Small-Cap","JKPAPER","JK Paper","Office paper & packaging boards"],
 
-            { name: "Bharti Airtel", ticker: "BHARTIARTL", sectorId: 6, subCategory: "Telecom & Media", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Leading 5G telecom & enterprise fiber" },
-            { name: "Indus Towers", ticker: "INDUSTOWER", sectorId: 6, subCategory: "Telecom & Media", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest mobile tower company" },
-            { name: "Tata Communications", ticker: "TATACOMM", sectorId: 6, subCategory: "Telecom & Media", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Global subsea cables & cloud network" },
-            { name: "Sun TV Network", ticker: "SUNTV", sectorId: 6, subCategory: "Telecom & Media", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Regional TV broadcasting & media" },
+            // ================= 8. METALS & MINING =================
+            // Steel & Iron Products (SAIL Explicitly Included Here!)
+            [8,"Steel & Iron Products","Large-Cap","TATASTEEL","Tata Steel","Global integrated steelmaker"],
+            [8,"Steel & Iron Products","Large-Cap","JSWSTEEL","JSW Steel","India's largest steel producer"],
+            [8,"Steel & Iron Products","Large-Cap","JINDALSTEL","Jindal Steel & Power (JSPL)","Integrated steel, rails & structural steel"],
+            [8,"Steel & Iron Products","Large-Cap","SAIL","SAIL (Steel Authority of India)","Maharatna PSU integrated steel producer"],
+            [8,"Steel & Iron Products","Mid-Cap","JSL","Jindal Stainless","India's largest stainless steel maker"],
+            [8,"Steel & Iron Products","Mid-Cap","APLAPOLLO","APL Apollo Tubes","India's largest structural steel tubes maker"],
+            [8,"Steel & Iron Products","Small-Cap","RATNAMANI","Ratnamani Metals & Tubes","Stainless & carbon steel pipes"],
+            [8,"Steel & Iron Products","Small-Cap","WELCORP","Welspun Corp","Line pipes for oil, gas & water"],
+            [8,"Steel & Iron Products","Small-Cap","JINDALSAW","Jindal SAW","DI pipes & seamless tubes"],
+            [8,"Steel & Iron Products","Small-Cap","SHYAMMETL","Shyam Metalics & Energy","Integrated long steel & ferro alloys"],
+            [8,"Steel & Iron Products","Small-Cap","SARDAEN","Sarda Energy & Minerals","Steel, ferro alloys & hydropower"],
+            [8,"Steel & Iron Products","Small-Cap","USHAMART","Usha Martin","World-leading steel wire ropes maker"],
+            [8,"Steel & Iron Products","Small-Cap","ELECTROCAST","Electrosteel Castings","Ductile iron pipes for water supply"],
+            [8,"Steel & Iron Products","Small-Cap","GRAPHITE","Graphite India","Graphite electrodes for steel furnaces"],
+            [8,"Steel & Iron Products","Small-Cap","HEG","HEG Ltd","Graphite electrodes exporter"],
 
-            // 7. Energy, Power & PSU
-            { name: "Reliance Industries", ticker: "RELIANCE", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Refining, petrochemicals, Jio & Retail" },
-            { name: "ONGC", ticker: "ONGC", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "India's largest oil & gas producer (PSU)" },
-            { name: "Indian Oil Corp (IOC)", ticker: "IOC", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Largest petrol pump & refining PSU" },
-            { name: "BPCL", ticker: "BPCL", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Oil refining & fuel marketing PSU" },
-            { name: "GAIL (India)", ticker: "GAIL", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Natural gas pipeline transmission PSU" },
-            { name: "Petronet LNG", ticker: "PETRONET", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "LNG import terminals" },
-            { name: "Indraprastha Gas (IGL)", ticker: "IGL", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "CNG & PNG gas supplier in Delhi-NCR" },
-            { name: "Mahanagar Gas (MGL)", ticker: "MGL", sectorId: 7, subCategory: "Oil, Gas & Refineries", cap: "Small-Cap", indices: ["Nifty 500"], desc: "CNG & PNG gas supplier in Mumbai" },
+            // Non-Ferrous Metals & Mining
+            [8,"Non-Ferrous Metals & Mining","Large-Cap","HINDALCO","Hindalco Industries","Aditya Birla aluminium & copper leader"],
+            [8,"Non-Ferrous Metals & Mining","Large-Cap","VEDL","Vedanta","Zinc, aluminium, oil & silver"],
+            [8,"Non-Ferrous Metals & Mining","Large-Cap","HINDZINC","Hindustan Zinc","Integrated zinc & silver producer"],
+            [8,"Non-Ferrous Metals & Mining","Large-Cap","COALINDIA","Coal India","World's largest coal producer PSU"],
+            [8,"Non-Ferrous Metals & Mining","Mid-Cap","NATIONALUM","National Aluminium (NALCO)","Navratna PSU bauxite & aluminium maker"],
+            [8,"Non-Ferrous Metals & Mining","Mid-Cap","NMDC","NMDC","India's largest iron ore mining PSU"],
+            [8,"Non-Ferrous Metals & Mining","Mid-Cap","HINDCOPPER","Hindustan Copper","India's only vertically integrated copper PSU"],
+            [8,"Non-Ferrous Metals & Mining","Small-Cap","MOIL","MOIL Ltd","India's largest manganese ore mining PSU"],
+            [8,"Non-Ferrous Metals & Mining","Small-Cap","GRAVITA","Gravita India","Lead, aluminium & plastic recycling"],
 
-            { name: "NTPC", ticker: "NTPC", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest power generation PSU" },
-            { name: "Power Grid Corp", ticker: "POWERGRID", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "National electricity transmission grid PSU" },
-            { name: "Adani Power", ticker: "ADANIPOWER", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Largest private thermal power producer" },
-            { name: "Adani Green Energy", ticker: "ADANIGREEN", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Solar & wind renewable energy developer" },
-            { name: "Tata Power", ticker: "TATAPOWER", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Solar rooftops, EV charging & power" },
-            { name: "NHPC", ticker: "NHPC", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Hydropower generation PSU" },
-            { name: "Suzlon Energy", ticker: "SUZLON", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Wind turbine manufacturer" },
-            { name: "KPI Green Energy", ticker: "KPIGREEN", sectorId: 7, subCategory: "Power Generation & Green Energy", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Solar power plant developer" },
+            // ================= 9. ENERGY, OIL, GAS & POWER =================
+            // Oil, Gas & Refining
+            [9,"Oil, Gas & Refining","Large-Cap","RELIANCE","Reliance Industries","Refining, petrochemicals, Jio & Retail"],
+            [9,"Oil, Gas & Refining","Large-Cap","ONGC","ONGC","India's largest oil & gas producer (PSU)"],
+            [9,"Oil, Gas & Refining","Large-Cap","IOC","Indian Oil Corp (IOC)","Largest petrol pump & refining PSU"],
+            [9,"Oil, Gas & Refining","Large-Cap","BPCL","BPCL","Oil refining & fuel marketing PSU"],
+            [9,"Oil, Gas & Refining","Large-Cap","GAIL","GAIL (India)","Natural gas pipeline transmission PSU"],
+            [9,"Oil, Gas & Refining","Large-Cap","OIL","Oil India","Upstream oil & gas exploration PSU"],
+            [9,"Oil, Gas & Refining","Mid-Cap","HINDPETRO","HPCL (Hindustan Petroleum)","Refining & fuel retail PSU"],
+            [9,"Oil, Gas & Refining","Mid-Cap","PETRONET","Petronet LNG","LNG import terminals"],
+            [9,"Oil, Gas & Refining","Mid-Cap","IGL","Indraprastha Gas (IGL)","CNG & PNG gas supplier in Delhi-NCR"],
+            [9,"Oil, Gas & Refining","Mid-Cap","ATGL","Adani Total Gas","City gas distribution network"],
+            [9,"Oil, Gas & Refining","Small-Cap","MGL","Mahanagar Gas (MGL)","CNG & PNG gas supplier in Mumbai"],
+            [9,"Oil, Gas & Refining","Small-Cap","GUJGASLTD","Gujarat Gas","Largest industrial & CNG gas distributor"],
+            [9,"Oil, Gas & Refining","Small-Cap","AEGISLOG","Aegis Logistics","Oil, gas & chemical port terminals"],
+            [9,"Oil, Gas & Refining","Small-Cap","CASTROLIND","Castrol India","Automotive & industrial lubricants"],
+            [9,"Oil, Gas & Refining","Small-Cap","MRPL","MRPL","ONGC's Mangalore oil refinery"],
+            [9,"Oil, Gas & Refining","Small-Cap","CHENNPETRO","Chennai Petroleum (CPCL)","South India oil refining PSU"],
 
-            { name: "Hindustan Aeronautics (HAL)", ticker: "HAL", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fighter jets (Tejas) & helicopters (PSU)" },
-            { name: "Bharat Electronics (BEL)", ticker: "BEL", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Defence radars & electronic warfare (PSU)" },
-            { name: "Coal India", ticker: "COALINDIA", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "World's largest coal producer PSU" },
-            { name: "IRFC", ticker: "IRFC", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Indian Railways financing arm (PSU)" },
-            { name: "PFC (Power Finance Corp)", ticker: "PFC", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Power sector infrastructure lender (PSU)" },
-            { name: "REC Ltd", ticker: "RECLTD", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Electrification & green energy lender (PSU)" },
-            { name: "Mazagon Dock Shipbuilders", ticker: "MAZDOCK", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Submarines & Navy destroyers (PSU)" },
-            { name: "Bharat Dynamics (BDL)", ticker: "BDL", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Missiles & torpedoes manufacturer (PSU)" },
-            { name: "RVNL", ticker: "RVNL", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Railway tracks, bridges & metro PSU" },
-            { name: "IRCTC", ticker: "IRCTC", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Online train ticketing & catering monopoly" },
-            { name: "Zen Technologies", ticker: "ZENTEC", sectorId: 7, subCategory: "PSU Defence, Railways & Coal", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Anti-drone systems & defence simulators" },
+            // Power Generation, Transmission & Renewables
+            [9,"Power Generation, Transmission & Renewables","Large-Cap","NTPC","NTPC","India's largest power generation PSU"],
+            [9,"Power Generation, Transmission & Renewables","Large-Cap","POWERGRID","Power Grid Corp","National electricity transmission grid PSU"],
+            [9,"Power Generation, Transmission & Renewables","Large-Cap","TATAPOWER","Tata Power","Solar rooftops, EV charging & power"],
+            [9,"Power Generation, Transmission & Renewables","Large-Cap","ADANIPOWER","Adani Power","Largest private thermal power producer"],
+            [9,"Power Generation, Transmission & Renewables","Large-Cap","ADANIGREEN","Adani Green Energy","Solar & wind renewable energy developer"],
+            [9,"Power Generation, Transmission & Renewables","Large-Cap","ADANIENSOL","Adani Energy Solutions","Private power transmission & smart meters"],
+            [9,"Power Generation, Transmission & Renewables","Large-Cap","JSWENERGY","JSW Energy","Thermal, hydro & green power producer"],
+            [9,"Power Generation, Transmission & Renewables","Mid-Cap","NHPC","NHPC","Hydropower & solar generation PSU"],
+            [9,"Power Generation, Transmission & Renewables","Mid-Cap","SJVN","SJVN","Hydro & renewable power PSU"],
+            [9,"Power Generation, Transmission & Renewables","Mid-Cap","TORNTPOWER","Torrent Power","Integrated power generation & distribution"],
+            [9,"Power Generation, Transmission & Renewables","Mid-Cap","NLCINDIA","NLC India","Lignite mining & thermal/solar power PSU"],
+            [9,"Power Generation, Transmission & Renewables","Small-Cap","CESC","CESC Ltd","Kolkata & Noida power distribution"],
+            [9,"Power Generation, Transmission & Renewables","Small-Cap","IEX","Indian Energy Exchange (IEX)","India's premier electricity trading platform"],
+            [9,"Power Generation, Transmission & Renewables","Small-Cap","PTC","PTC India","Power trading & energy solutions"],
 
-            // 8. Infra, Capital Goods & Metals
-            { name: "Larsen & Toubro (L&T)", ticker: "LT", sectorId: 8, subCategory: "Infra & Construction", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 engineering & mega-infra giant" },
-            { name: "IRB Infrastructure", ticker: "IRB", sectorId: 8, subCategory: "Infra & Construction", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Highway construction & toll roads" },
-            { name: "GMR Airports", ticker: "GMRAIRPORT", sectorId: 8, subCategory: "Infra & Construction", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Delhi & Hyderabad airport operator" },
-            { name: "NCC Ltd", ticker: "NCC", sectorId: 8, subCategory: "Infra & Construction", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Buildings, water & road contractor" },
+            // ================= 10. CHEMICALS, FERTILISERS & AGRI-INPUTS =================
+            // Specialty & Fluorochemicals
+            [10,"Specialty & Fluorochemicals","Large-Cap","PIIND","PI Industries","Agrochemicals & custom synthesis"],
+            [10,"Specialty & Fluorochemicals","Large-Cap","SRF","SRF Ltd","Fluorochemicals & packaging films"],
+            [10,"Specialty & Fluorochemicals","Mid-Cap","FLUOROCHEM","Gujarat Fluorochemicals","Fluoropolymers & EV battery chemicals"],
+            [10,"Specialty & Fluorochemicals","Mid-Cap","DEEPAKNTR","Deepak Nitrite","Industrial chemical intermediates"],
+            [10,"Specialty & Fluorochemicals","Mid-Cap","TATACHEM","Tata Chemicals","Soda ash & specialty chemistry"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","NAVINFLUOR","Navin Fluorine International","Fluorine-based specialty chemicals"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","AARTIIND","Aarti Industries","Benzene-based specialty chemicals"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","ATUL","Atul Ltd","Diversified specialty chemicals"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","CLEAN","Clean Science & Technology","Eco-friendly catalytic specialty chemicals"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","FINEORG","Fine Organic Industries","Oleochemical food & plastic additives"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","VINATIORGA","Vinati Organics","Global leader in ATBS & IBB chemicals"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","ALKYLAMINE","Alkyl Amines Chemicals","Aliphatic amines for pharma & agro"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","BALAMINES","Balaji Amines","Methylamines & pharma excipients"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","PCBL","PCBL Chemical","Carbon black for tyres & specialty plastics"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","GALAXYSURF","Galaxy Surfactants","Ingredients for soaps, shampoos & home care"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","SUDARSCHEM","Sudarshan Chemical","Color pigments for paints & plastics"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","ANURAS","Anupam Rasayan India","Custom synthesis specialty chemicals"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","ROSSARI","Rossari Biotech","Textile, home & animal nutrition chemicals"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","LAXMIORG","Laxmi Organic Industries","Acetyl & fluorospecialty intermediates"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","NOCIL","NOCIL Ltd","India's largest rubber chemicals maker"],
+            [10,"Specialty & Fluorochemicals","Small-Cap","GHCL","GHCL Ltd","Soda ash for glass & detergent industries"],
 
-            { name: "UltraTech Cement", ticker: "ULTRACEMCO", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 cement manufacturer" },
-            { name: "Asian Paints", ticker: "ASIANPAINT", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 home paints brand" },
-            { name: "Grasim Industries", ticker: "GRASIM", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Birla Opus paints, cement & viscose" },
-            { name: "Ambuja Cements", ticker: "AMBUJACEM", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Adani Group's flagship cement firm" },
-            { name: "Berger Paints", ticker: "BERGEPAINT", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "2nd largest decorative paints brand" },
-            { name: "Astral Ltd", ticker: "ASTRAL", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "CPVC/PVC plumbing pipes & adhesives" },
-            { name: "Kajaria Ceramics", ticker: "KAJARIACER", sectorId: 8, subCategory: "Cement & Building Materials", cap: "Small-Cap", indices: ["Nifty 500"], desc: "India's #1 floor & wall tiles maker" },
+            // Agrochemicals & Fertilisers
+            [10,"Agrochemicals & Fertilisers","Mid-Cap","UPL","UPL Ltd","Global crop protection & seeds"],
+            [10,"Agrochemicals & Fertilisers","Mid-Cap","COROMANDEL","Coromandel International","Leading private phosphatic fertiliser firm"],
+            [10,"Agrochemicals & Fertilisers","Mid-Cap","FACT","FACT","South India PSU fertiliser producer"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","CHAMBLFERT","Chambal Fertilisers","Major private urea producer"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","GNFC","GNFC","Fertilisers & industrial chemicals"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","GSFC","GSFC","Fertilisers & nylon/caprolactam"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","RCF","Rashtriya Chemicals (RCF)","PSU urea & industrial chemicals maker"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","DEEPAKFERT","Deepak Fertilisers","Industrial chemicals & crop nutrition"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","BAYERCROP","Bayer CropScience","MNC seeds & crop protection"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","SUMICHEM","Sumitomo Chemical India","Agrochemicals & household insecticides"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","RALLIS","Rallis India","Tata Group's agrochemicals & seeds arm"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","DHANUKA","Dhanuka Agritech","Formulated pesticides & herbicides"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","SHARDACROP","Sharda Cropchem","Asset-light global agrochemical marketer"],
+            [10,"Agrochemicals & Fertilisers","Small-Cap","KAVERI","Kaveri Seed Company","Hybrid cotton, maize & rice seeds"],
 
-            { name: "Siemens Ltd", ticker: "SIEMENS", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Industrial automation & smart grids" },
-            { name: "ABB India", ticker: "ABB", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Robotics & electrification equipment" },
-            { name: "Polycab India", ticker: "POLYCAB", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's #1 electrical wires & cables" },
-            { name: "Cummins India", ticker: "CUMMINSIND", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Backup power generators & engines" },
-            { name: "KEI Industries", ticker: "KEI", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "High-voltage power cables" },
-            { name: "Triveni Turbine", ticker: "TRITURBINE", sectorId: 8, subCategory: "Capital Goods & Electricals", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Industrial steam turbines" },
+            // ================= 11. INFRA, CEMENT, REAL ESTATE, TELECOM & ETFS =================
+            // Cement & Building Materials
+            [11,"Cement & Building Materials","Large-Cap","ULTRACEMCO","UltraTech Cement","India's #1 cement manufacturer"],
+            [11,"Cement & Building Materials","Large-Cap","GRASIM","Grasim Industries","Birla Opus paints, cement & viscose"],
+            [11,"Cement & Building Materials","Large-Cap","AMBUJACEM","Ambuja Cements","Adani Group's flagship cement firm"],
+            [11,"Cement & Building Materials","Large-Cap","SHREECEM","Shree Cement","Low-cost North India cement leader"],
+            [11,"Cement & Building Materials","Mid-Cap","DALBHARAT","Dalmia Bharat","East & South India cement leader"],
+            [11,"Cement & Building Materials","Mid-Cap","ACC","ACC Ltd","Legacy pan-India cement & concrete brand"],
+            [11,"Cement & Building Materials","Mid-Cap","JKCEMENT","JK Cement","Grey & white cement / wall putty leader"],
+            [11,"Cement & Building Materials","Mid-Cap","ASTRAL","Astral Ltd","CPVC/PVC plumbing pipes & adhesives"],
+            [11,"Cement & Building Materials","Mid-Cap","SUPREMEIND","Supreme Industries","India's largest plastic pipes & products"],
+            [11,"Cement & Building Materials","Small-Cap","RAMCOCEM","The Ramco Cements","South India cement manufacturer"],
+            [11,"Cement & Building Materials","Small-Cap","BIRLACORPN","Birla Corporation","MP Birla Group cement & jute"],
+            [11,"Cement & Building Materials","Small-Cap","NUVOCO","Nuvoco Vistas Corp","East India leading cement maker"],
+            [11,"Cement & Building Materials","Small-Cap","INDIACEM","The India Cements","South India cement brand"],
+            [11,"Cement & Building Materials","Small-Cap","STARCEMENT","Star Cement","Northeast India's #1 cement brand"],
+            [11,"Cement & Building Materials","Small-Cap","HEIDELBERG","HeidelbergCement India","Central India cement producer"],
+            [11,"Cement & Building Materials","Small-Cap","FINPIPE","Finolex Industries","PVC pipes & fittings manufacturer"],
+            [11,"Cement & Building Materials","Small-Cap","PRINCEPIPE","Prince Pipes and Fittings","Plumbing & drainage piping systems"],
+            [11,"Cement & Building Materials","Small-Cap","KAJARIACER","Kajaria Ceramics","India's #1 floor & wall tiles maker"],
+            [11,"Cement & Building Materials","Small-Cap","SOMANYCERA","Somany Ceramics","Ceramic & vitrified tiles"],
+            [11,"Cement & Building Materials","Small-Cap","CERA","Cera Sanitaryware","Sanitaryware, faucets & tiles"],
+            [11,"Cement & Building Materials","Small-Cap","CENTURYPLY","Century Plyboards","Plywood, laminates & MDF"],
+            [11,"Cement & Building Materials","Small-Cap","GREENPANEL","Greenpanel Industries","India's largest MDF wood panels maker"],
 
-            { name: "JSW Steel", ticker: "JSWSTEEL", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "India's largest steel producer" },
-            { name: "Tata Steel", ticker: "TATASTEEL", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "Global integrated steelmaker" },
-            { name: "Hindalco Industries", ticker: "HINDALCO", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Aluminium & copper leader" },
-            { name: "Vedanta", ticker: "VEDL", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Zinc, aluminium, oil & silver" },
-            { name: "Hindustan Zinc", ticker: "HINDZINC", sectorId: 8, subCategory: "Metals & Mining", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Integrated zinc & silver producer" },
-            { name: "NMDC", ticker: "NMDC", sectorId: 8, subCategory: "Metals & Mining", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "India's largest iron ore mining PSU" },
-            { name: "Gravita India", ticker: "GRAVITA", sectorId: 8, subCategory: "Metals & Mining", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Lead, aluminium & plastic recycling" },
+            // Real Estate
+            [11,"Real Estate","Large-Cap","DLF","DLF Ltd","India's largest real estate developer"],
+            [11,"Real Estate","Large-Cap","LODHA","Macrotech Developers (Lodha)","Mumbai's largest housing builder"],
+            [11,"Real Estate","Mid-Cap","GODREJPROP","Godrej Properties","Pan-India residential housing builder"],
+            [11,"Real Estate","Mid-Cap","OBEROIRLTY","Oberoi Realty","Luxury apartments & malls in Mumbai"],
+            [11,"Real Estate","Mid-Cap","PRESTIGE","Prestige Estates Projects","South India housing, offices & malls"],
+            [11,"Real Estate","Mid-Cap","PHOENIXLTD","The Phoenix Mills","Largest shopping mall developer"],
+            [11,"Real Estate","Small-Cap","BRIGADE","Brigade Enterprises","Bengaluru housing & office developer"],
+            [11,"Real Estate","Small-Cap","SOBHA","Sobha Ltd","Backward-integrated luxury housing"],
+            [11,"Real Estate","Small-Cap","SUNTECK","Sunteck Realty","Mumbai luxury & mid-income developer"],
+            [11,"Real Estate","Small-Cap","SIGNATURE","Signatureglobal (India)","Delhi-NCR affordable & mid-housing"],
+            [11,"Real Estate","Small-Cap","ANANTRAJ","Anant Raj Ltd","NCR real estate & data center parks"],
 
-            // 9. Chemicals & Agri
-            { name: "Pidilite Industries", ticker: "PIDILITIND", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fevicol, M-Seal & Dr. Fixit monopoly" },
-            { name: "SRF Ltd", ticker: "SRF", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Fluorochemicals & packaging films" },
-            { name: "Deepak Nitrite", ticker: "DEEPAKNTR", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Industrial chemical intermediates" },
-            { name: "Tata Chemicals", ticker: "TATACHEM", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Soda ash & specialty chemistry" },
-            { name: "Navin Fluorine", ticker: "NAVINFLUOR", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Fluorine-based specialty chemicals" },
-            { name: "Clean Science & Tech", ticker: "CLEAN", sectorId: 9, subCategory: "Specialty Chemicals & Adhesives", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Eco-friendly specialty chemicals" },
+            // Telecom, Ports, Aviation & Logistics
+            [11,"Telecom, Ports, Aviation & Logistics","Large-Cap","BHARTIARTL","Bharti Airtel","Leading 5G telecom & enterprise fiber"],
+            [11,"Telecom, Ports, Aviation & Logistics","Large-Cap","ADANIPORTS","Adani Ports & SEZ","India's largest private port operator"],
+            [11,"Telecom, Ports, Aviation & Logistics","Large-Cap","ADANIENT","Adani Enterprises","Airports, data centers & green hydrogen"],
+            [11,"Telecom, Ports, Aviation & Logistics","Large-Cap","INDIGO","InterGlobe Aviation (IndiGo)","India's #1 airline (60%+ market share)"],
+            [11,"Telecom, Ports, Aviation & Logistics","Mid-Cap","INDUSTOWER","Indus Towers","India's largest mobile tower company"],
+            [11,"Telecom, Ports, Aviation & Logistics","Mid-Cap","IDEA","Vodafone Idea","Pan-India telecom operator"],
+            [11,"Telecom, Ports, Aviation & Logistics","Mid-Cap","TATACOMM","Tata Communications","Global subsea cables & cloud network"],
+            [11,"Telecom, Ports, Aviation & Logistics","Mid-Cap","JSWINFRA","JSW Infrastructure","2nd largest private port operator"],
+            [11,"Telecom, Ports, Aviation & Logistics","Mid-Cap","CONCOR","Container Corp of India (CONCOR)","Railway container cargo PSU"],
+            [11,"Telecom, Ports, Aviation & Logistics","Mid-Cap","GMRINFRA","GMR Airports","Delhi & Hyderabad airport operator"],
+            [11,"Telecom, Ports, Aviation & Logistics","Small-Cap","HFCL","HFCL Ltd","Optical fiber cables & 5G telecom gear"],
+            [11,"Telecom, Ports, Aviation & Logistics","Small-Cap","TEJASNET","Tejas Networks","Tata Group's 4G/5G telecom equipment"],
+            [11,"Telecom, Ports, Aviation & Logistics","Small-Cap","ITI","ITI Ltd","Telecom & defence manufacturing PSU"],
+            [11,"Telecom, Ports, Aviation & Logistics","Small-Cap","STLTECH","Sterlite Technologies","Optical fiber & digital network solutions"],
+            [11,"Telecom, Ports, Aviation & Logistics","Small-Cap","BLUEDART","Blue Dart Express","Premium air & ground courier service"],
+            [11,"Telecom, Ports, Aviation & Logistics","Small-Cap","TCIEXP","TCI Express","B2B express surface cargo logistics"],
+            [11,"Telecom, Ports, Aviation & Logistics","Small-Cap","ALLCARGO","Allcargo Logistics","Global multimodal cargo & supply chain"],
+            [11,"Telecom, Ports, Aviation & Logistics","Small-Cap","VRL","VRL Logistics","Pan-India surface goods transport fleet"],
 
-            { name: "UPL Ltd", ticker: "UPL", sectorId: 9, subCategory: "Fertilizers & Agrochemicals", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Global crop protection & seeds" },
-            { name: "Coromandel International", ticker: "COROMANDEL", sectorId: 9, subCategory: "Fertilizers & Agrochemicals", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Leading private fertilizer company" },
-            { name: "PI Industries", ticker: "PIIND", sectorId: 9, subCategory: "Fertilizers & Agrochemicals", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Agrochemicals & custom synthesis" },
-            { name: "Chambal Fertilisers", ticker: "CHAMBLFERT", sectorId: 9, subCategory: "Fertilizers & Agrochemicals", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Major private urea producer" },
-
-            // 10. Real Estate & Logistics
-            { name: "DLF Ltd", ticker: "DLF", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Large-Cap", indices: ["Nifty 500"], desc: "India's largest real estate developer" },
-            { name: "Macrotech Developers (Lodha)", ticker: "LODHA", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Large-Cap", indices: ["Nifty 500"], desc: "Mumbai's largest housing builder" },
-            { name: "Godrej Properties", ticker: "GODREJPROP", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Pan-India residential housing builder" },
-            { name: "Oberoi Realty", ticker: "OBEROIRLTY", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Luxury apartments & malls in Mumbai" },
-            { name: "Phoenix Mills", ticker: "PHOENIXLTD", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Largest shopping mall developer" },
-            { name: "Brigade Enterprises", ticker: "BRIGADE", sectorId: 10, subCategory: "Real Estate & Malls", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Bengaluru housing & office developer" },
-
-            { name: "InterGlobe Aviation (IndiGo)", ticker: "INDIGO", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's #1 airline (60%+ market share)" },
-            { name: "Adani Ports & SEZ", ticker: "ADANIPORTS", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Large-Cap", indices: ["Sensex 30", "Nifty 50", "Nifty 500"], desc: "India's largest private port operator" },
-            { name: "Adani Enterprises", ticker: "ADANIENT", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Large-Cap", indices: ["Nifty 50", "Nifty 500"], desc: "Airports, data centers & green hydrogen" },
-            { name: "Container Corp (CONCOR)", ticker: "CONCOR", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Railway container cargo PSU" },
-            { name: "Delhivery", ticker: "DELHIVERY", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Mid-Cap", indices: ["Nifty 500"], desc: "Largest e-commerce parcel & logistics firm" },
-            { name: "Blue Dart Express", ticker: "BLUEDART", sectorId: 10, subCategory: "Logistics, Ports & Aviation", cap: "Small-Cap", indices: ["Nifty 500"], desc: "Premium air & ground courier service" },
-
-            // 11. Index ETFs (Delivery Eligible)
-            { name: "NIFTYBEES (Nippon Nifty 50 ETF)", ticker: "NIFTYBEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 50"], desc: "Tracks top 50 NSE companies in 1 share (Delivery eligible)" },
-            { name: "SENSEXBEES (Nippon Sensex ETF)", ticker: "SENSEXBEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Sensex 30"], desc: "Tracks top 30 BSE Sensex companies in 1 share (Delivery eligible)" },
-            { name: "JUNIORBEES (Nifty Next 50 ETF)", ticker: "JUNIORBEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 500"], desc: "Tracks rank 51–100 future Nifty 50 leaders" },
-            { name: "MONIFTY500 (Motilal Nifty 500 ETF)", ticker: "MONIFTY500", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 500"], desc: "Tracks all 500 Nifty 500 companies in a single share" },
-            { name: "MID150BEES (Nifty Midcap 150 ETF)", ticker: "MID150BEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 500"], desc: "Tracks 150 Mid-Cap companies together" },
-            { name: "HDFCSML250 (Nifty Smallcap 250 ETF)", ticker: "HDFCSML250", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF", "Nifty 500"], desc: "Tracks 250 Small-Cap companies together" },
-            { name: "GOLDBEES (Nippon Gold ETF)", ticker: "GOLDBEES", sectorId: 11, subCategory: "Nifty, Sensex & Gold Delivery ETFs", cap: "Index ETF", indices: ["Delivery ETF"], desc: "Tracks domestic physical gold prices in Demat (Delivery eligible)" }
+            // Index & Delivery ETFs
+            [11,"Index & Delivery ETFs","Index ETF","NIFTYBEES","NIFTYBEES (Nippon Nifty 50 ETF)","Tracks top 50 NSE companies in 1 share (Delivery)"],
+            [11,"Index & Delivery ETFs","Index ETF","SENSEXBEES","SENSEXBEES (Nippon Sensex ETF)","Tracks top 30 BSE Sensex companies in 1 share (Delivery)"],
+            [11,"Index & Delivery ETFs","Index ETF","JUNIORBEES","JUNIORBEES (Nifty Next 50 ETF)","Tracks rank 51–100 future Nifty 50 leaders"],
+            [11,"Index & Delivery ETFs","Index ETF","BANKBEES","BANKBEES (Nippon Bank Nifty ETF)","Tracks top 12 Indian banking stocks in 1 share"],
+            [11,"Index & Delivery ETFs","Index ETF","ITBEES","ITBEES (Nippon Nifty IT ETF)","Tracks top Indian IT software stocks together"],
+            [11,"Index & Delivery ETFs","Index ETF","PHARMABEES","PHARMABEES (Nippon Pharma ETF)","Tracks top Indian pharma & healthcare stocks"],
+            [11,"Index & Delivery ETFs","Index ETF","AUTOBEES","AUTOBEES (Nippon Auto ETF)","Tracks top Indian automobile & EV stocks"],
+            [11,"Index & Delivery ETFs","Index ETF","MID150BEES","MID150BEES (Nifty Midcap 150 ETF)","Tracks 150 Mid-Cap companies together"],
+            [11,"Index & Delivery ETFs","Index ETF","GOLDBEES","GOLDBEES (Nippon Gold ETF)","Tracks domestic physical gold prices in Demat"],
+            [11,"Index & Delivery ETFs","Index ETF","SILVERBEES","SILVERBEES (Nippon Silver ETF)","Tracks domestic silver prices in Demat"],
+            [11,"Index & Delivery ETFs","Index ETF","MON100","MON100 (Motilal Nasdaq 100 ETF)","Tracks US tech leaders (Apple, Microsoft, Nvidia)"],
+            [11,"Index & Delivery ETFs","Index ETF","LIQUIDBEES","LIQUIDBEES (Nippon Liquid ETF)","Safe cash-parking ETF with daily dividend"]
         ];
+
+        const BASE_COMPANIES = RAW_STOCK_TUPLES.map(([sectorId, subCategory, cap, ticker, name, desc]) => {
+            const indices = [];
+            if (cap === "Index ETF") {
+                indices.push("Delivery ETF");
+                if (ticker === "NIFTYBEES") indices.push("Nifty 50");
+                if (ticker === "SENSEXBEES") indices.push("Sensex 30");
+                if (["JUNIORBEES", "MID150BEES"].includes(ticker)) indices.push("Nifty 500");
+            } else {
+                indices.push("Nifty 500");
+                if (NIFTY50_TICKERS.has(ticker)) indices.push("Nifty 50");
+                if (SENSEX_TICKERS.has(ticker)) indices.push("Sensex 30");
+            }
+            return { name, ticker, sectorId, subCategory, cap, indices, desc };
+        });
 
         // =========================================================================
         // 3. APP STATE (LOADED SAFELY FROM LOCALSTORAGE)
@@ -1649,7 +1976,6 @@
             if (capSelect) capSelect.addEventListener("change", renderCatalog);
             if (searchInput) searchInput.addEventListener("input", renderCatalog);
 
-            // Auto-save notes on typing
             const notesArea = document.getElementById("compNotesArea");
             if (notesArea) {
                 notesArea.addEventListener("input", () => {
@@ -1664,7 +1990,6 @@
             renderCatalog();
         }
 
-        // Filter static <optgroup> options inside subCategorySelect when Main Sector changes
         function filterSubCategoryDropdown(selectedSectorId) {
             const subSelect = document.getElementById("subCategorySelect");
             if (!subSelect) return;
@@ -1681,7 +2006,6 @@
                 });
             });
 
-            // Reset sub-category to "all" if currently selected option belongs to another sector
             const currentOpt = subSelect.options[subSelect.selectedIndex];
             if (currentOpt && currentOpt.disabled) {
                 subSelect.value = "all";
@@ -1723,8 +2047,9 @@
             const nonEtfCount = allStocks.filter(s => s.cap !== "Index ETF").length;
             const etfCount = allStocks.filter(s => s.cap === "Index ETF").length;
             document.getElementById("universeCounter").textContent = `11 Sectors • ${nonEtfCount} Stocks + ${etfCount} Delivery ETFs`;
+            const mobilePill = document.getElementById("mobileUniversePill");
+            if (mobilePill) mobilePill.textContent = `${allStocks.length} Picks`;
 
-            // Filter companies
             const filtered = allStocks.filter(item => {
                 if (mainVal !== "all" && String(item.sectorId) !== String(mainVal)) return false;
                 if (subVal !== "all" && item.subCategory !== subVal) return false;
@@ -1738,7 +2063,6 @@
                 return true;
             });
 
-            // Group by SectorId -> SubCategory
             const blocks = [];
             SECTORS_META.forEach(sec => {
                 if (mainVal !== "all" && String(sec.sectorId) !== String(mainVal)) return;
@@ -1811,7 +2135,7 @@
         }
 
         // =========================================================================
-        // 6. COMPANY DETAIL MODAL (OVERVIEW/NOTES, STEP 4, STEP 5)
+        // 6. COMPANY DETAIL MODAL
         // =========================================================================
         function openCompanyDetail(compName) {
             const comp = getAllCompanies().find(c => c.name === compName);
@@ -1827,13 +2151,12 @@
                           comp.cap === "Mid-Cap" ? "rgba(56,189,248,0.2);color:#38bdf8" :
                           comp.cap === "Index ETF" ? "rgba(192,132,252,0.2);color:#c084fc" : "rgba(251,191,36,0.2);color:#fbbf24";
 
+            const tickerChip = comp.ticker ? `<span class="stat-chip" style="color:#f8fafc;font-weight:700;">NSE: ${escapeHtml(comp.ticker)}</span>` : "";
             const idxTags = (comp.indices || []).map(idx => `<span class="stat-chip">${escapeHtml(idx)}</span>`).join("");
-            document.getElementById("modalBadges").innerHTML = `<span class="stat-chip" style="background:${capBg};font-weight:700;">${escapeHtml(comp.cap)}</span>${idxTags}<span class="stat-chip">NSE/BSE Delivery</span>`;
+            document.getElementById("modalBadges").innerHTML = `<span class="stat-chip" style="background:${capBg};font-weight:700;">${escapeHtml(comp.cap)}</span>${tickerChip}${idxTags}<span class="stat-chip">Delivery Eligible</span>`;
 
-            // Load Notes
             document.getElementById("compNotesArea").value = researchNotes[comp.name] || "";
 
-            // Load Step 4
             const s4 = step4Data[comp.name] || {};
             document.getElementById("s4Sales").value = s4.sales || "";
             document.getElementById("s4Profit").value = s4.profit || "";
@@ -1842,7 +2165,6 @@
             document.getElementById("s4Promoter").value = s4.promoter || "";
             document.getElementById("s4Verdict").value = s4.verdict || "Not Reviewed";
 
-            // Load Step 5
             const s5 = step5Trades[comp.name] || {};
             document.getElementById("s5Buy").value = s5.buy || "";
             document.getElementById("s5Qty").value = s5.qty || "";
@@ -2031,7 +2353,7 @@
         }
 
         // =========================================================================
-        // 8. COMPLETE BACKUP & RESTORE (DOWNLOAD .JSON + UPLOAD .JSON + PASTE)
+        // 8. COMPLETE BACKUP & RESTORE
         // =========================================================================
         function openBackupModal() {
             document.getElementById("restoreSuccessBanner").style.display = "none";
@@ -2124,14 +2446,12 @@
                     throw new Error("Invalid JSON object");
                 }
 
-                // Support both current v3 keys and earlier v2 backup keys seamlessly
                 const incomingWatchlist = Array.isArray(data.watchlist) ? data.watchlist.map(w => typeof w === "string" ? w : w.name).filter(Boolean) : [];
                 const incomingNotes = data.researchNotes || data.companyNotes || {};
                 const incomingStep4 = data.step4Data || data.companyFundamentals || {};
                 const incomingStep5 = data.step5Trades || data.companyMockTrades || {};
                 const incomingCustom = Array.isArray(data.customCompanies) ? data.customCompanies : [];
 
-                // Merge cleanly without losing existing entries
                 watchlist = Array.from(new Set([...watchlist, ...incomingWatchlist]));
                 researchNotes = { ...researchNotes, ...incomingNotes };
                 step4Data = { ...step4Data, ...incomingStep4 };
@@ -2303,7 +2623,6 @@
             return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         }
 
-        // Boot immediately whether DOMContentLoaded already fired or not
         if (document.readyState === "loading") {
             document.addEventListener("DOMContentLoaded", initApp);
         } else {
